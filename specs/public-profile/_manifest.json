@@ -1,0 +1,16 @@
+{
+  "source": "https://developers.snap.com/marketing-api/Public-Profile-API/",
+  "pages": [
+    "Announcements.md",
+    "CreatorDiscovery.md",
+    "FAQ.md",
+    "GetStarted.md",
+    "Introduction.md",
+    "Messaging.md",
+    "Metrics.md",
+    "PartnershipRoles.md",
+    "ProfileAssetManagement.md",
+    "Profiles.md",
+    "UserJourney.md"
+  ]
+}
