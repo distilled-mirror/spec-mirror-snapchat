@@ -6,6 +6,8 @@ See dedicated sections for examples on how to set up and launch [Lens Creatives]
 
 To add a poll, a countdown, or a promotional code to a Snap Ad, see [Stickers](/marketing-api/Ads-API/stickers.md) for requirements and example requests.
 
+For pharmaceutical disclosure links, see [Pharma Disclaimers](/marketing-api/Ads-API/pharma-disclaimers.md).
+
 ### Attributes[​**](#attributes "Copy to clipboard")
 
 | Attribute                   | Description                                                                                                                                                                                                                                                                                                   | Required                         | Possible Values                                                                                                                                                                                           |
