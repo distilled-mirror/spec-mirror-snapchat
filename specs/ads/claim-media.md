@@ -198,6 +198,8 @@ https://adsapi.snapchat.com/v1/tools/extract_snap_id?url={full_url}
 }
 ```
 
+How Creators Share URLs
+
 Creators can share content URLs from the Snapchat app:
 
 * **Regular URL:** Tap the three-dot icon → "Copy Link"
@@ -233,6 +235,8 @@ https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/combine_snaps?tagged_p
   "media_entity_id": "f64bc1e1-bf4d-4280-b801-a46cb3138940"
 }
 ```
+
+Combine Snaps Behavior
 
 * You only need to provide **one Snap ID per bundle**—the API automatically fetches related Snaps from the same longform content
 * All Snaps must have the **same resolution**

@@ -93,6 +93,8 @@ Custom Conversion rule keys match the Snap Pixel (SDK) parameter names. When you
 | event\_tag                 | event\_tag                         | event\_tag             |
 | page\_url                  | event\_source\_url                 | page\_url              |
 
+Common point of confusion
+
 You **send** `custom_data.status` in your CAPI payload, but you **build the rule** on `customer_status`. They refer to the same value — the API just uses a different field name than the rule key. The same pattern applies to `content_category` → `item_category`, `content_ids` → `item_id`, and `num_items` → `number_items`.
 
 ### Custom Conversion Rule Operators[​**](#custom-conversion-rule-operators "Copy to clipboard")

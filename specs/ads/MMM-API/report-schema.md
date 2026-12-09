@@ -28,4 +28,6 @@ Every MMM report (CSV or JSON) has the same fixed set of columns, regardless of 
 
 Only one of `country`, `region`, or `dma` is active per request: it's determined by the `geo_dimension` parameter you sent in [the report request](/marketing-api/Ads-API/MMM-API/request-and-download-reports.md#step-3-submit-a-report-request).
 
+Privacy-safe aggregation
+
 Snap may suppress or aggregate rows for small or highly granular segments so that only sufficiently scaled, privacy-safe results are returned.

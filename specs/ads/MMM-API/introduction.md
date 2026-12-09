@@ -2,6 +2,8 @@
 
 The Marketing Mix Modeling (MMM) API is a read-only, asynchronous reporting API for any org Snap has enabled for MMM API access. It's built primarily for MMM measurement vendors, giving them a standardized, automated feed of Snap campaign performance data, replacing fragmented workarounds like Ads Manager CSV exports, shared user tokens, or managed offline extracts.
 
+Source of truth
+
 The MMM API reads from the same pipeline that powers Ads Manager. Numbers reconcile with what advertisers see in the UI.
 
 ## Who it's for[​**](#who-its-for "Copy to clipboard")

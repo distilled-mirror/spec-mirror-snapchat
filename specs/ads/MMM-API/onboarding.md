@@ -2,6 +2,8 @@
 
 This guide covers what's specific to MMM API access: the org-level allowlist requirement, and how an advertiser grants your org access to a shared ad account.
 
+Before you start
+
 Your org must be enabled for MMM API access by your Snap point of contact. This is separate from (and required in addition to) the per-account sharing described below. If your org isn't enabled, report requests return a 404. Speak to your Snap representative to get your org allowlisted.
 
 ## Set up your org[​**](#set-up-your-org "Copy to clipboard")

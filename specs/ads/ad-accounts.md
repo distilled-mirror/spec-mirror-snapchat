@@ -249,6 +249,8 @@ curl -X PUT \
 
 This endpoint updates a specific Ad Account.
 
+An increase to `lifetime_spend_cap_micro` can fail with `E38301`. See [Update an Ad Account's Lifetime Spend Cap](#update-an-ad-accounts-lifetime-spend-cap).
+
 IMPORTANT! The API expects the entire object when updating any fields. Omitting attributes that have default values will reset those attributes to the default.
 
 ### Attributes that can be updated[​**](#attributes-that-can-be-updated "Copy to clipboard")
@@ -316,6 +318,8 @@ curl -X PUT \
 ```
 
 This endpoint updates the Lifetime Spend Limit of a specific ad account, this can only be updated for Ad Accounts where the `billing_type` is set to `IO`. Please note that once the Lifetime Spend Limit is set for a specific ad account, it can only be increased or decreased but not removed.
+
+An ad account can have a limit on how many times you can increase `lifetime_spend_cap_micro` in a rolling 24-hour window. If an increase would exceed the limit, the ad account's `sub_request_error_reason` contains error code `E38301`. Wait 24 hours after the rejection before retrying.
 
 ## Assign Funding Source[​**](#assign-funding-source "Copy to clipboard")
 

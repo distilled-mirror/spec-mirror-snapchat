@@ -22,6 +22,8 @@ All partnership workflows require a two-way approval:
 
 The partnership is not active until the creator accepts. Poll the status endpoint to detect when `role_status` changes from `PENDING` to `APPROVED`.
 
+No Webhooks
+
 The API does not currently send webhooks for partnership status changes. You must poll to detect approval.
 
 ## ProfileRole Attributes[​**](#profilerole-attributes "Copy to clipboard")
@@ -264,11 +266,17 @@ Each entry in `partnership_profiles`:
 }
 ```
 
+Reading a Creator's permissions
+
 For an approved partnership, `partnership_permission` always reflects the permissions currently granted to your brand. Use this endpoint to determine what your brand is permitted to do.
+
+Two different identifiers
 
 `creator_profile_id` and `invitee_user_id` are not interchangeable. Use `creator_profile_id` to read a Creator's profile, content, and permissions; use `invitee_user_id` to [cancel the partnership](#cancel-partnership).
 
 ## List permissions granted by Creator[​**](#list-permissions-granted-by-creator "Copy to clipboard")
+
+Deprecated
 
 This endpoint may not return the permissions that currently apply to a partnership, and can return an empty result for an approved partnership. Use [List Creator partnerships](#list-creator-partnerships) instead.
 

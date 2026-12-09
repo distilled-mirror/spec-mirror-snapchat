@@ -667,6 +667,8 @@ GET
 https://businessapi.snapchat.com/v1/snaps/{id}/stats
 ```
 
+Deprecated path
+
 The previous path `GET /v1/public_profiles/{profile_id}/snaps/{id}/stats` still works but is **deprecated**. Its `{profile_id}` path segment is overloaded (it could refer to either the creator who owns the Snap or the brand accessing it) and is no longer required, since the creator is resolved from the Snap. Prefer `GET /v1/snaps/{id}/stats` and, when accessing a Snap shared with your brand, pass the `brand_profile_id` query parameter. When calling the deprecated path, its `{profile_id}` is treated as `brand_profile_id`.
 
 **Parameters**
@@ -680,6 +682,8 @@ The previous path `GET /v1/public_profiles/{profile_id}/snaps/{id}/stats` still 
 | granularity        | O        | Default Value is LIFETIME. Granularity of the stats.                                                                                                                                                                                                                                                                                         | DAY, TOTAL, LIFETIME.                                    |
 | startTime          | O        | Start time of the stats. Required if granularity is not LIFETIME Input format : yyyy-mm-ddT00:00:00 Request Validation : String Should be in UTC yyyy-mm-ddT00:00:00 Start time must be within the past 90 days. end\_time - start\_time should be greater than 0                                                                            |                                                          |
 | endTime            | O        | End time of the stats Required if granularity is not LIFETIME Input format : yyyy-mm-ddT00:00:00 Request Validation : String Should be in UTC yyyy-mm-ddT00:00:00 End time must be within the past 90 days. end\_time - start\_time should be greater than 0                                                                                 |                                                          |
+
+Deprecated parameter
 
 `profile_id` (previously a required path segment) is **deprecated** in favor of `brand_profile_id`. It is retained only for backward compatibility with the deprecated path above.
 
@@ -1047,13 +1051,13 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/earnings
 
 **Earnings**
 
-| Name                | Description                                                                                                          | Possible Values                             |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
-| earned\_date        | UTC day the earning is attributed to, yyyy-mm-dd.                                                                    |                                             |
-| amount\_usd\_millis | Earning amount in thousandths of a US dollar; 125000 is $125.00. This is the amount earned, not the amount paid out. |                                             |
-| currency            | ISO 4217 currency code.                                                                                              | USD                                         |
-| state               | Lifecycle state of the earning. More states may be added; handle values not listed here.                             | PENDING, AVAILABLE, FORFEITED               |
-| source              | Where the earning came from. A source without a specific value is reported as OTHER.                                 | STORY, SPOTLIGHT, GIFTING, INCENTIVE, OTHER |
+| Name                | Description                                                                                                                                    | Possible Values                                                                 |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
+| earned\_date        | UTC day the earning is attributed to, yyyy-mm-dd.                                                                                              |                                                                                 |
+| amount\_usd\_millis | Earning amount in thousandths of a US dollar; 125000 is $125.00. This is the amount earned, not the amount paid out.                           |                                                                                 |
+| currency            | ISO 4217 currency code.                                                                                                                        | USD                                                                             |
+| state               | Lifecycle state of the earning. More states may be added; handle values not listed here.                                                       | PENDING, AVAILABLE, FORFEITED                                                   |
+| source              | Where the earning came from. A source without a specific value is reported as OTHER. More sources may be added; handle values not listed here. | STORY, SPOTLIGHT, GIFTING, INCENTIVE, FAN\_PASS, SNAP\_BOOST, LENS\_FUND, OTHER |
 
 **Example**
 

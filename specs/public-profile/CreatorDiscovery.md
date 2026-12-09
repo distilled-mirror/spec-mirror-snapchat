@@ -453,6 +453,8 @@ Values accepted by `creator_industries` and `brand_partnership_industries`.
 
 This endpoint returns a list of public profiles that match the search criteria.
 
+`query` is a text search, not an exact username lookup. By default the endpoint returns the profiles that rank highest for the query, so if the profile you want is not found, the response can contain a different profile with a similar name instead of an empty result. To look up a specific Creator, set `include_standard=true`, which returns only profiles whose Snap user name exactly matches `query` and also includes standard tier profiles. Either way, confirm that `snap_user_name` in the response equals the username you searched for before you use the profile.
+
 **HTTP Request**
 
 GET
@@ -463,15 +465,15 @@ https://businessapi.snapchat.com/public/v1/public_profiles/search
 
 **Parameters**
 
-| Parameter       | Required | Default                | Description                                                                                       |
-| --------------- | -------- | ---------------------- | ------------------------------------------------------------------------------------------------- |
-| query           | R        |                        | The Snap user name or profile display name to search by                                           |
-| limit           | O        | 100                    | The maximum number of profiles to return. Pagination is not currently supported for this endpoint |
-| category        | O        | CATEGORY\_BUSINESS     | The profile category; one of CATEGORY\_PERSON or CATEGORY\_BUSINESS                               |
-| tier            | O        | TIER\_PUBLIC\_OFFICIAL | The profile tier; one of TIER\_PUBLIC or TIER\_PUBLIC\_OFFICIAL                                   |
-| includeStandard | O        | true, false (default)  | Boolean whether to include standard tier public profiles                                          |
+| Parameter         | Required | Default                | Description                                                                                                         |
+| ----------------- | -------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| query             | R        |                        | The Snap user name or profile display name to search by                                                             |
+| limit             | O        | 100                    | The maximum number of profiles to return. Pagination is not currently supported for this endpoint                   |
+| category          | O        | CATEGORY\_BUSINESS     | The profile category; one of CATEGORY\_PERSON or CATEGORY\_BUSINESS                                                 |
+| tier              | O        | TIER\_PUBLIC\_OFFICIAL | The profile tier; one of TIER\_PUBLIC or TIER\_PUBLIC\_OFFICIAL                                                     |
+| include\_standard | O        | true, false (default)  | Boolean whether to include standard tier public profiles. When true, only exact Snap user name matches are returned |
 
-If a Snap user name returns no results in the search endpoint, it may belong to a standard tier profile. Try setting `includeStandard=true`.
+If a Snap user name returns no results, or a different profile, in the search endpoint, it may belong to a standard tier profile. Try setting `include_standard=true`.
 
 **HTTP Response**
 
