@@ -4,7 +4,7 @@
 
 Use `pharma_disclaimers` to add up to three disclosure links to a pharmaceutical ad creative. This field is separate from [`offer_disclaimer_id`](/marketing-api/Ads-API/offer-disclaimers.md).
 
-## Eligibility and access[​**](#eligibility-and-access "Copy to clipboard")
+## Eligibility and access
 
 * The initial integration covers Stories and Spotlight with `WEB_VIEW` creatives, including individual `WEB_VIEW` creatives used as Story Ad children. Configure each child's disclosures on that child.
 * Use a US-billed ad account and US-only targeting. Dynamic Product Ads aren't supported. Validate the ad and its placement as well as the creative: a successful creative write doesn't prove the ad can serve.
@@ -12,13 +12,13 @@ Use `pharma_disclaimers` to add up to three disclosure links to a pharmaceutical
 
 Confirm [Commercials](/marketing-api/Ads-API/commercials.md) support separately with Snap. [Sponsored Snaps](#sponsored-snaps) require separate enablement.
 
-## Create, update, and read a creative[​**](#create-update-and-read-a-creative "Copy to clipboard")
+## Create, update, and read a creative
 
 Include `pharma_disclaimers` in the `creatives` array of `POST /v1/adaccounts/{ad_account_id}/creatives`. If the creative is eligible for [Sponsored Snaps](#sponsored-snaps) and the Chat Feed CTA should open a disclosure, choose that disclosure first and set its `usage` to `CTA_DESTINATION`. Set `usage` to `STANDARD` for the other entries. If the CTA should keep its usual destination, use `STANDARD` for every entry.
 
 The following example uses `STANDARD` for a Stories or Spotlight creative. Replace the uppercase placeholders and example URLs with values for your account. See [Creatives](/marketing-api/Ads-API/creatives.md#create-a-snap-ad-with-web-view-attachment) for the other creative attributes.
 
-```
+```json
 {
   "creatives": [
     {
@@ -60,7 +60,7 @@ To update, send the full creative, including its `id` and the complete intended 
 
 Use `GET /v1/creatives/{creative_id}` to compare the saved disclaimer types, URLs, and usage values with the request. An omitted or null legacy `usage` means `STANDARD` when reading.
 
-## Sponsored Snaps[​**](#sponsored-snaps "Copy to clipboard")
+## Sponsored Snaps
 
 Use the following contract only after Snap confirms Sponsored Snaps support for your ad account and environment. Use a non-AI `WEB_VIEW` creative. Don't combine pharma disclaimers with the `AI_CHATBOT` response setting. Confirm placement eligibility with Snap before using automatic placements.
 
@@ -70,7 +70,7 @@ Use the following contract only after Snap confirms Sponsored Snaps support for 
 
 For example, add this field to the `WEB_VIEW` creative above to use the prescribing information URL as the Chat Feed CTA destination:
 
-```
+```json
 {
   "pharma_disclaimers": [
     {
@@ -87,7 +87,7 @@ For example, add this field to the `WEB_VIEW` creative above to use the prescrib
 }
 ```
 
-## Validation errors[​**](#validation-errors "Copy to clipboard")
+## Validation errors
 
 Creative writes check creative type, disclaimer fields, count, and pharma eligibility. Billing, targeting, and ad placement checks also apply when validating the associated ad.
 

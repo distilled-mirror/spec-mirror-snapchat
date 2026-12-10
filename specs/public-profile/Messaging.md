@@ -2,28 +2,28 @@
 
 The messaging API allows brands to communicate directly with creators.
 
-The messaging feature is behind a separate allowlist. You can request access through your Snap point of contact.
+> **Info:** The messaging feature is behind a separate allowlist. You can request access through your Snap point of contact.
 
-## Get Conversation Id[​**](#get-conversation-id "Copy to clipboard")
+## Get Conversation Id
 
 Before sending a message, the brand must create a conversation with the creator. This endpoint gets or creates a conversation between a brand and creator profile.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversation
 ```
 
-#### Parameters[​**](#parameters "Copy to clipboard")
+#### Parameters
 
 | Field name           | Required | Description         | Possible values |
 | -------------------- | -------- | ------------------- | --------------- |
 | `profile_id`         | R        | Brand profile id.   | UUID            |
 | `creator_profile_id` | R        | Creator profile id. | UUID            |
 
-### HTTP Response[​**](#http-response "Copy to clipboard")
+### HTTP Response
 
 | Name              | Description                                         | Possible values                                                |
 | ----------------- | --------------------------------------------------- | -------------------------------------------------------------- |
@@ -34,16 +34,16 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 | `display_message` | Display message if there is an error.               |                                                                |
 | `error_code`      | Error code if there is an error.                    |                                                                |
 
-#### Conversation Object[​**](#conversation-object "Copy to clipboard")
+#### Conversation Object
 
 | Field             | Description                           | Possible Values                                  |
 | ----------------- | ------------------------------------- | ------------------------------------------------ |
 | `conversation_id` | Unique identifier for a conversation. | UUID                                             |
 | `token`           | Token for the conversation.           | Formatted as `“SnapProfileId/”+brand_profile_id` |
 
-### Example Response[​**](#example-response "Copy to clipboard")
+### Example Response
 
-```
+```json
 {
   "request_id": "ecfe244d-0b1b-4787-9919-4ee7dd275a0a",
   "request_status": "SUCCESS",
@@ -54,21 +54,21 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 }
 ```
 
-## Send Collaboration Message[​**](#send-collaboration-message "Copy to clipboard")
+## Send Collaboration Message
 
 A brand profile can send a message to a creator to invite them for collaboration.
 
-**Prerequisite:** A Conversation Id is required to send a message. Call [Get Conversation Id](#get-conversation-id) before sending a message.
+> **Note:** **Prerequisite:** A Conversation Id is required to send a message. Call [Get Conversation Id](#get-conversation-id) before sending a message.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversation_messages
 ```
 
-#### Parameters[​**](#parameters-1 "Copy to clipboard")
+#### Parameters
 
 | Field Name                    | Required | Description                                                                                                                     | Possible Values                                  |
 | ----------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
@@ -77,7 +77,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 | `token`                       | R        | Token for the conversation.                                                                                                     | Formatted as `“SnapProfileId/”+brand_profile_id` |
 | `group_conversation_messages` | R        | List of `GroupConversationMessage` objects (see below for details) to send. Currently only supports one input object each call. | Text only                                        |
 
-#### GroupConversationMessage Object[​**](#groupconversationmessage-object "Copy to clipboard")
+#### GroupConversationMessage Object
 
 | Field          | Required | Description                    | Possible Values                                |
 | -------------- | -------- | ------------------------------ | ---------------------------------------------- |
@@ -85,7 +85,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 | `text_message` | R        | Message in text form.          |                                                |
 | `message_id`   | O        | Unique identifier for message. |                                                |
 
-### HTTP Response[​**](#http-response-1 "Copy to clipboard")
+### HTTP Response
 
 | Name                          | Description                                         | Possible Values                                         |
 | ----------------------------- | --------------------------------------------------- | ------------------------------------------------------- |
@@ -96,7 +96,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 | `display_message`             | Display message if there is an error.               |                                                         |
 | `error_code`                  | Error code if there is an error.                    |                                                         |
 
-#### GroupConversationMessageSubResponse[​**](#groupconversationmessagesubresponse "Copy to clipboard")
+#### GroupConversationMessageSubResponse
 
 | Field                        | Description                                                            | Possible Values                                                                 |
 | ---------------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -104,9 +104,9 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 | `group_conversation_message` | GroupConversationMessage object that was sent (see below for details). | See [GroupConversationMessage object](#groupconversationmessage-object) details |
 | `sub_request_error_reason`   | Error message; empty if `sub_request_status` is not ERROR.             |                                                                                 |
 
-### Example Response[​**](#example-response-1 "Copy to clipboard")
+### Example Response
 
-```
+```json
 {
   "request_id": "ecfe244d-0b1b-4787-9919-4ee7dd275a0a",
   "request_status": "SUCCESS",
@@ -124,19 +124,19 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 }
 ```
 
-## Get Collaboration Message[​**](#get-collaboration-message "Copy to clipboard")
+## Get Collaboration Message
 
 A brand profile can get conversation messages between themselves and creators.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversation_messages
 ```
 
-#### Parameters[​**](#parameters-2 "Copy to clipboard")
+#### Parameters
 
 | Field name        | Required | Description                                                             | Possible Values                                  |
 | ----------------- | -------- | ----------------------------------------------------------------------- | ------------------------------------------------ |
@@ -146,7 +146,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 | `limit`           | O        | Number of messages per page.                                            |                                                  |
 | `cursor`          | O        | Pagination encoded cursor for next page messages. The default is empty. |                                                  |
 
-### HTTP Response[​**](#http-response-2 "Copy to clipboard")
+### HTTP Response
 
 | Name                          | Description                                                       | Possible Values                                                                 |
 | ----------------------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -157,9 +157,9 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 | `display_message`             | Display message if there is an error.                             |                                                                                 |
 | `error_code`                  | Error code if there is an error.                                  |                                                                                 |
 
-### Example Response[​**](#example-response-2 "Copy to clipboard")
+### Example Response
 
-```
+```json
 {
   "request_id": "efe61f1b-4412-4c58-afa9-fb22c8b71008",
   "request_status": "SUCCESS",
@@ -186,25 +186,25 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 }
 ```
 
-## Get Unread Count of Group Conversation Message[​**](#get-unread-count-of-group-conversation-message "Copy to clipboard")
+## Get Unread Count of Group Conversation Message
 
 A brand profile can get the number of unread group conversations between themselves and creators.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversation_messages_count
 ```
 
-#### Parameters[​**](#parameters-3 "Copy to clipboard")
+#### Parameters
 
 | Field name   | Required | Description       | Possible Values |
 | ------------ | -------- | ----------------- | --------------- |
 | `profile_id` | R        | Brand profile ID. | UUID            |
 
-### HTTP Response[​**](#http-response-3 "Copy to clipboard")
+### HTTP Response
 
 | Name              | Description                                                            | Possible Values         |
 | ----------------- | ---------------------------------------------------------------------- | ----------------------- |
@@ -215,9 +215,9 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/group_conversat
 | `display_message` | Display message if there is an error.                                  |                         |
 | `error_code`      | Error code if there is an error.                                       |                         |
 
-### Example Response[​**](#example-response-3 "Copy to clipboard")
+### Example Response
 
-```
+```json
 {
   "request_id": "e08359fb-a0a6-44f2-be16-db88ada4150a",
   "request_status": "SUCCESS",

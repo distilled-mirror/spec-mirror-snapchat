@@ -22,13 +22,13 @@ Assuming you have an existing Product feed and Product set, the order of creatio
 5. Ad Squad (including product\_audiences)
 6. Ad (Story type)
 
-## Product Feed - Interaction support[​**](#product-feed---interaction-support "Copy to clipboard")
+## Product Feed - Interaction support
 
 Before setting up the Creative Elements you should ensure the chosen interaction is supported by the product feed and product set you intend to use. The Product Search method along with the parameter ELIGIBLE\_AD\_TYPE can be used to evaluate this. Refer to [Product Search](/marketing-api/Ads-API/dynamic-product-ads.md#product-search) for more details.
 
 The three Ad formats supported by product search and ELIGIBLE\_AD\_TYPE are APP\_INSTALL, DEEP\_LINK\_ATTACHMENT and REMOTE\_WEBPAGE.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -36,7 +36,7 @@ curl -X POST \
 https://adsapi.snapchat.com/v1/catalogs/82225ba6-7559-4000-9663-bace8adff5f8/product_search?limit=0
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ff70e2b00ff08056236e672d10001737e616473617069736300016275696c642d33343532666138312d312d3431312d300001013d",
@@ -53,11 +53,11 @@ https://adsapi.snapchat.com/v1/catalogs/82225ba6-7559-4000-9663-bace8adff5f8/pro
 }
 ```
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/product_search?limit=0`
 
-## Preview Creative[​**](#preview-creative "Copy to clipboard")
+## Preview Creative
 
 This Creative constitutes the tile that is used in the discover feed, it consists of the tile itself and a logo on top of the tile. The tile can either be a non-dynamic image, or the image can be fetched dynamically from a Product Set.
 
@@ -70,7 +70,7 @@ The Preview Media ID and Logo Media ID are defined in the `preview_properties` o
 
 When the preview creative is dynamic it needs to have the attribute `dynamic_render_properties` which specifies the `product_set_id` to be used, and the `dynamic_template` formulated on the Composite Creative.
 
-### Preview Media[​**](#preview-media "Copy to clipboard")
+### Preview Media
 
 This is a MEDIA creation request, the image dimension and size should be 360px x 600px PNG format, 2 MB maximum, detailed [Media spec](https://businesshelp.snapchat.com/s/article/story-ad-specs).
 
@@ -80,7 +80,7 @@ This is a MEDIA creation request, the image dimension and size should be 360px x
 | type            | Media Type    | R        | IMAGE           |
 | ad\_account\_id | Ad Account ID | R        |                 |
 
-### Logo Media[​**](#logo-media "Copy to clipboard")
+### Logo Media
 
 This is a normal MEDIA creation request, the image dimension and size should be 993px x 284px PNG format on transparent background, 2 MB maximum, detailed [Media spec](https://businesshelp.snapchat.com/s/article/story-ad-specs).
 
@@ -92,7 +92,7 @@ This is a normal MEDIA creation request, the image dimension and size should be 
 
 > Example 1 - Preview Creative that uses a preview\_media\_id (IMAGE)
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -100,7 +100,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/creatives
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "60d34e6200ff0101c629819b530001737e616473617069736300016275696c642d63616365343036622d312d3435362d3200010149",
@@ -133,7 +133,7 @@ curl -X POST \
 
 > Example 2 - Preview Creative that uses a Dynamically picked image from a Product Set ID
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -141,7 +141,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/creatives
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "611fe31700ff0e87127c39c75e0001737e616473617069736300016275696c642d39323666386331392d312d3437322d3000010108",
@@ -175,13 +175,11 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/{ad_account_id}/creatives`
 
-### Preview Creative Parameters[​**](#preview-creative-parameters "Copy to clipboard")
+### Preview Creative Parameters
 
 | Attribute                                         | Description                                                                                          | Required | Possible Values       |
 | ------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | -------- | --------------------- |
@@ -196,13 +194,13 @@ Show more▼
 | dynamic\_render\_properties.dynamic\_template\_id | Must match Dynamic Template ID set on the Composite creative, required when `render_type` is DYNAMIC | O        |                       |
 | dynamic\_render\_properties.product\_set\_id      | Must match Product Set ID set at Ad Squad level, required when `render_type` is DYNAMIC              | O        |                       |
 
-## Dynamic Creatives[​**](#dynamic-creatives "Copy to clipboard")
+## Dynamic Creatives
 
 When creating a Dynamic Story Ad you will need 10 x Dynamic Creatives, these Dynamic Creatives need to be of the same Creative type (WEB\_VIEW, APP\_INSTALL, DEEP\_LINK). It’s not possible to mix different Creative types within one Dynamic Story Ad.
 
 The Dynamic Creatives follows the creation [outlined here](https://marketingapi.snapchat.com./create-a-creative), the Dynamic Creatives will be listed in within an array of the Composite creative, even though a Dynamic Story Ad requires 10x Dynamic Creatives, at the point of serving 3-10 of these Creatives will be used to pull in Products from the Product feed.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -210,7 +208,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/creatives
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "60d4737600ff00ffde2766270dc80001737e616473617069736300016275696c642d63616365343036622d312d3435362d320001011d",
@@ -267,13 +265,11 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/{ad_account_id}/creatives`
 
-### Dynamic Creative Parameters[​**](#dynamic-creative-parameters "Copy to clipboard")
+### Dynamic Creative Parameters
 
 | Attribute                                         | Description                                              | Required | Possible Values                     |
 | ------------------------------------------------- | -------------------------------------------------------- | -------- | ----------------------------------- |
@@ -288,13 +284,13 @@ Show more▼
 | dynamic\_render\_properties.dynamic\_template\_id | Must match Dynamic Template ID set on Composite creative | R        |                                     |
 | dynamic\_render\_properties.product\_set\_id      | Must match Product Set ID set at Ad Squad level          | R        |                                     |
 
-## Non-Dynamic Creative Parameters[​**](#non-dynamic-creative-parameters "Copy to clipboard")
+## Non-Dynamic Creative Parameters
 
 When creating a Story Ad you have the option of including one non-dynamic Creative in the story, this Creative can be of the types APP\_INSTALL, WEB\_VIEW or DEEP\_LINK and should match the Dynamic Creatives type.
 
 The creation of the non-dynamic Snap follows the regular creation of a Snap Ad with the corresponding attachment [APP\_INSTALL](https://marketingapi.snapchat.com./create-a-snap-ad-with-app-install-attachment), [WEB\_VIEW](https://marketingapi.snapchat.com./create-a-snap-ad-with-web-view-attachment) and [DEEP\_LINK](https://marketingapi.snapchat.com./create-a-snap-ad-with-deep-link-attachment).
 
-## Composite Creative[​**](#composite-creative "Copy to clipboard")
+## Composite Creative
 
 The Composite creative contains information about the Tile (Preview Creative) and the Individual Snaps (Dynamic Creatives).
 
@@ -305,7 +301,7 @@ The Composite creative contains information about the Tile (Preview Creative) an
 
 The `headline` and `brand_name` attributes on the Composite Creative are required but not used.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -313,7 +309,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/creatives
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "60d46ed500ff067b3ef470a1250001737e616473617069736300016275696c642d63616365343036622d312d3435362d320001014b",
@@ -361,13 +357,11 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/{ad_account_id}/creatives`
 
-### Composite Creative Parameters[​**](#composite-creative-parameters "Copy to clipboard")
+### Composite Creative Parameters
 
 | Attribute                                         | Description                                                                                                               | Required | Possible Values |
 | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | -------- | --------------- |
@@ -382,25 +376,25 @@ Show more▼
 | dynamic\_render\_properties.product\_set\_id      | Product Set ID                                                                                                            | R        |                 |
 | composite\_properties.creative\_ids               | Array of Creative IDs used in the Story, can be 1 x non-dynamic Creative + 10 x Dynamic Creativesor10 x Dynamic Creatives | R        |                 |
 
-## Individual Dynamic Snap Ad Creatives[​**](#individual-dynamic-snap-ad-creatives "Copy to clipboard")
+## Individual Dynamic Snap Ad Creatives
 
 The individual Dynamic Snap Ads that make up the story follow the exact same requirements as [Dynamic Snap Ad Creatives](https://marketingapi.snapchat.com./create-a-creative).
 
-## Ad Squad[​**](#ad-squad "Copy to clipboard")
+## Ad Squad
 
 The Ad Squad follows the same requirements of an [Ad Squad used for Dynamic Product Ads](https://marketingapi.snapchat.com./create-the-ad-squad) with the addition of the attribute `story_ad_creative_type`, this attribute is used to determine what type of Dynamic Creatives are used within the story.
 
-### Ad Squad Additional Parameter[​**](#ad-squad-additional-parameter "Copy to clipboard")
+### Ad Squad Additional Parameter
 
 | Attribute                 | Description                                           | Required | Possible Values                     |
 | ------------------------- | ----------------------------------------------------- | -------- | ----------------------------------- |
 | story\_ad\_creative\_type | Indicates the type of Creatives used within the Story | R        | APP\_INSTALL, WEB\_VIEW, DEEP\_LINK |
 
-## Ad[​**](#ad "Copy to clipboard")
+## Ad
 
 The Ad entity links the Creative and the Ad Squad together, the `type` and `render_type` needs to use the values specified in the table below, the only attribute that differs from Dynamic Product Ads is the `type` attribute which needs to be set to the value STORY.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -408,7 +402,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adsquads/54d79fbc-8ada-47cc-ae03-c044df05db3c/ads
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "60d4765600ff0f3dbb82dac5e60001737e616473617069736300016275696c642d63616365343036622d312d3435362d3200010112",
@@ -437,7 +431,7 @@ curl -X POST \
 }
 ```
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adsquads/{ad_squad_id}/ads`
 

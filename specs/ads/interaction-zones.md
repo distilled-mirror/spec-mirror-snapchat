@@ -1,8 +1,8 @@
 # Interaction Zones
 
-## Create an Interaction Zone[​**](#create-an-interaction-zone "Copy to clipboard")
+## Create an Interaction Zone
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute          | Description                       | Required | Possible Values                                                                                                                          |
 | ------------------ | --------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
@@ -11,7 +11,7 @@
 | headline           | Headline for the interaction zone | R        | Same as all allowed call\_to\_action values for [Web View Creative](/marketing-api/Ads-API/creatives.md#create-a-creative-with-web-view) |
 | creative\_elements | Array of Creative Element IDs     | R        | Must have at least 4 creative elements.                                                                                                  |
 
-```
+```shell
 curl -X POST  \
   -d '{"interaction_zones": [{"name": "First Interaction Zone", "creative_element_ids": ["d28427e5-0604-406c-8f23-167b211a3317","dc80a56f-800c-499b-846b-78e74bd39a9d","75a98c65-1e62-4507-97fe-50cbc523523a","faefe7cd-567d-4647-bb1d-b918fb0ac98a", "f63bb5f5-471c-404f-8f0d-e5c1a003e4d9"], "headline":"MORE"}]}' \
   -H "Content-Type: application/json"  \
@@ -21,7 +21,7 @@ curl -X POST  \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5bee38df00ff00ff5858a22dbc9f0001737e616473617069736300016275696c642d33373039663463642d312d3232302d3000010154",
@@ -47,16 +47,16 @@ curl -X POST  \
 }
 ```
 
-## Get Interaction Zone using Interaction Zone Id[​**](#get-interaction-zone-using-interaction-zone-id "Copy to clipboard")
+## Get Interaction Zone using Interaction Zone Id
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/interaction_zones/{interaction_zone_id}" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "test-req-id-1a2b-3c4d-5e6f-7g8h",
@@ -85,26 +85,26 @@ curl "https://adsapi.snapchat.com/v1/interaction_zones/{interaction_zone_id}" \
 
 This endpoint retrieves Interaction Zone using Interaction Zone Id.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/interaction_zones/{interaction_zone_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter             | Description                    |
 | --------------------- | ------------------------------ |
 | interaction\_zone\_id | The ID of the Interaction Zone |
 
-## Get all Interaction Zones for an Ad Account[​**](#get-all-interaction-zones-for-an-ad-account "Copy to clipboard")
+## Get all Interaction Zones for an Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/interaction_zones" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "test-req-id-alpha-beta-gamma-delta",
@@ -150,15 +150,13 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/interaction_zone
 }
 ```
 
-Show more▼
-
 This endpoint retrieves all Interaction Zones for an Ad Account.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/interaction_zones`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description              |
 | --------------- | ------------------------ |

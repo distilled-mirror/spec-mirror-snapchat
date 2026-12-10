@@ -2,7 +2,7 @@
 
 Transactions enable businesses to manage and track all financial exchanges within the Snap Business Manager.
 
-## Attributes[​**](#attributes "Copy to clipboard")
+## Attributes
 
 | Attribute             | Description                             | Required | Possible Values                                                                                     |
 | --------------------- | --------------------------------------- | -------- | --------------------------------------------------------------------------------------------------- |
@@ -16,7 +16,7 @@ Transactions enable businesses to manage and track all financial exchanges withi
 | status                | Transaction Status                      | R        | COMPLETED, FAILED, PENDING, UNRECOGNIZED.                                                           |
 | total\_amount         | Transaction Amount                      | R        | { "amount": Number, "currency\_type": "USD"}                                                        |
 
-### Payment Item[​**](#payment-item "Copy to clipboard")
+### Payment Item
 
 | Attribute                       | Description                   | Required | Possible Values         |
 | ------------------------------- | ----------------------------- | -------- | ----------------------- |
@@ -27,16 +27,16 @@ Transactions enable businesses to manage and track all financial exchanges withi
 | subtotal\_amount.amount         | Item Amount                   | R        |                         |
 | subtotal\_amount.currency\_type | Item Amount Currency          | R        | USD, CAD, GBP, EUR, AUD |
 
-## Get all Transactions[​**](#get-all-transactions "Copy to clipboard")
+## Get all Transactions
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e0a51053/transactions" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "1f4f4b52-91cc-4d9a-9bdf-f7aa93337df2",
@@ -89,15 +89,13 @@ curl "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e
 }
 ```
 
-Show more▼
-
 The following API request retrieves all Transactions for an Organization.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/{organization_id}/transactions`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description                                                   |
 | --------------- | ------- | ------------------------------------------------------------- |

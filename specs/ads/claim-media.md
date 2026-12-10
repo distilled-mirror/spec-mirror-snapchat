@@ -13,9 +13,9 @@ Generally, the steps are:
 * [Extract Snap ID](#extract-snap-id) — Convert a Snapchat URL to a Snap ID
 * [Combine Snaps](#combine-snaps) — Merge multi-segment Stories into a single media asset
 
-*Claim media by ad code* allows callers to claim any media, whereas *Claim media by Snap Id* allows callers to claim only Snaps to which they have access.
+> **Note:** *Claim media by ad code* allows callers to claim any media, whereas *Claim media by Snap Id* allows callers to claim only Snaps to which they have access.
 
-## Claim media by ad code[​**](#claim-media-by-ad-code "Copy to clipboard")
+## Claim media by ad code
 
 Ad codes allow creators and advertisers to easily collaborate on paid partnerships content at a post level. An ad code is generated when a creator creates a piece of content on Snapchat. When this ad code is shared with an advertiser, the advertiser can then use this code to check the status of the media/content. If the content is ready, the advertiser can use it to set up a creative.
 
@@ -32,13 +32,13 @@ Using the Snapchat app Ad Codes can be set up by any Creator. There is no requir
 
 POST
 
-```
+```sh
 https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/claim_media_by_ad_code
 ```
 
 **Response**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "d8943beb-7c3c-4522-8d4e-df7b8f0dbca9",
@@ -47,7 +47,7 @@ https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/claim_media_by_ad_code
 }
 ```
 
-## Claim media by Snap Id[​**](#claim-media-by-snap-id "Copy to clipboard")
+## Claim media by Snap Id
 
 We also allow users to [Promote a Snap](https://businesshelp.snapchat.com/s/topic/0TOUf0000001Wx7OAE/promote-a-snap) in-app and in Profile Manager. Snap Promote uses the `claim_media_by_snap_reference` endpoint, which API clients can use to similar effect.
 
@@ -55,17 +55,17 @@ We also allow users to [Promote a Snap](https://businesshelp.snapchat.com/s/topi
 
 POST
 
-```
+```sh
 https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/claim_media_by_snap_reference?snap_id={snap_id}
 ```
 
 where `snap_id` is the Snapʼs id, e.g., `W7_EDlXWTBiXAEEniNoMPwAAYZXJwdnd1YWloAYu1RnTVAYu1RnRGAAAAAQ`.
 
-Callers must have permissions to both the target ad account and Snap (i.e., callers must have access to the Snapʼs profile).
+> **Note:** Callers must have permissions to both the target ad account and Snap (i.e., callers must have access to the Snapʼs profile).
 
 **Response**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "61515daf-5bc9-4487-8ca3-f8bc8d437502",
@@ -73,7 +73,7 @@ Callers must have permissions to both the target ad account and Snap (i.e., call
 }
 ```
 
-## Check media status[​**](#check-media-status "Copy to clipboard")
+## Check media status
 
 Use the `media_entity_id` received in the *claim media* step to verify its readiness.
 
@@ -81,13 +81,13 @@ Use the `media_entity_id` received in the *claim media* step to verify its readi
 
 GET
 
-```
+```sh
 https://adsapi.snapchat.com/v1/media/{media_id}
 ```
 
 **Response**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "2aa5fdca-6087-457a-aa62-23c3bb89b3f5",
@@ -112,7 +112,7 @@ https://adsapi.snapchat.com/v1/media/{media_id}
 
 `"media_status": "READY"` means the media is ready to be used for ad creation. Otherwise, it will show `"PENDING_UPLOAD"`.
 
-## Create ad[​**](#create-ad "Copy to clipboard")
+## Create ad
 
 Use the `media_id` as the `top_snap_media_id` to set up a Creative that shows the creator’s profile.
 
@@ -130,13 +130,13 @@ For comprehensive list of all parameters needed to create an ad from a creative,
 
 POST
 
-```
+```sh
 https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creatives
 ```
 
 **Response**
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "526ddba9-f082-4ea8-a93d-c313badcd5fb",
@@ -161,7 +161,7 @@ https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creatives
 }
 ```
 
-## Extract Snap ID[​**](#extract-snap-id "Copy to clipboard")
+## Extract Snap ID
 
 If a creator shares a Snapchat URL or short link instead of a `snap_id`, use this utility endpoint to extract the ID before claiming.
 
@@ -176,7 +176,7 @@ If a creator shares a Snapchat URL or short link instead of a `snap_id`, use thi
 
 GET
 
-```
+```sh
 https://adsapi.snapchat.com/v1/tools/extract_snap_id?short_url_code={code}
 ```
 
@@ -184,13 +184,13 @@ or
 
 GET
 
-```
+```sh
 https://adsapi.snapchat.com/v1/tools/extract_snap_id?url={full_url}
 ```
 
 **Response**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "c5d0792e-ef39-4e06-b476-f8bdc3fe34cd",
@@ -198,16 +198,14 @@ https://adsapi.snapchat.com/v1/tools/extract_snap_id?url={full_url}
 }
 ```
 
-How Creators Share URLs
+> **Tip:** Creators can share content URLs from the Snapchat app:
+>
+> * **Regular URL:** Tap the three-dot icon → "Copy Link"
+> * **Short URL:** Tap the share icon → "Copy" (produces `t.snapchat.com/CODE`)
+>
+> Both formats are supported by this endpoint.
 
-Creators can share content URLs from the Snapchat app:
-
-* **Regular URL:** Tap the three-dot icon → "Copy Link"
-* **Short URL:** Tap the share icon → "Copy" (produces `t.snapchat.com/CODE`)
-
-Both formats are supported by this endpoint.
-
-## Combine Snaps[​**](#combine-snaps "Copy to clipboard")
+## Combine Snaps
 
 When creator content spans multiple Snaps (common for Stories longer than 10 seconds), use this endpoint to combine them into a single ad-ready video asset.
 
@@ -222,13 +220,13 @@ When creator content spans multiple Snaps (common for Stories longer than 10 sec
 
 POST
 
-```
+```sh
 https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/combine_snaps?tagged_profile_id={profile_id}&snap_ids={snap_id_1}&snap_ids={snap_id_2}
 ```
 
 **Response**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "e4105591-61b4-42be-93d9-9ecea35c9bfd",
@@ -236,9 +234,9 @@ https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/combine_snaps?tagged_p
 }
 ```
 
-Combine Snaps Behavior
-
-* You only need to provide **one Snap ID per bundle**—the API automatically fetches related Snaps from the same longform content
-* All Snaps must have the **same resolution**
-* The returned `media_entity_id` requires the same [status check](#check-media-status) as claimed media
-* Processing time varies by total video length; if not ready after 60 minutes, retry
+> **Note:**
+>
+> * You only need to provide **one Snap ID per bundle**—the API automatically fetches related Snaps from the same longform content
+> * All Snaps must have the **same resolution**
+> * The returned `media_entity_id` requires the same [status check](#check-media-status) as claimed media
+> * Processing time varies by total video length; if not ready after 60 minutes, retry

@@ -16,7 +16,7 @@ An **Organization** owns:
 
 An **Organization** (Org A) can grant another **Organization** (Org B) permission to access one or more of their **Ad Accounts**. A common case is a *Brand* granting a *Snapchat MPP* permission to advertise on their behalf using the *Brand's* line of credit.
 
-### Ad Hierarchy[​**](#ad-hierarchy "Copy to clipboard")
+### Ad Hierarchy
 
 1. **Campaign**: The overarching container for your advertising efforts, defined by a specific objective.
 2. **Ad Squad**: Sits within a Campaign and defines targeting, budget, bid, and placement for a group of ads.

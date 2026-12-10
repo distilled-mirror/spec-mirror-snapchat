@@ -2,7 +2,7 @@
 
 This guide walks you through launching your first Snap Ad via the API—from authentication through a live ad. All requests use the base URL `https://adsapi.snapchat.com/v1`.
 
-## Before You Begin[​**](#before-you-begin "Copy to clipboard")
+## Before You Begin
 
 You'll need:
 
@@ -12,7 +12,7 @@ You'll need:
 
 See [Authentication](/marketing-api/Ads-API/authentication.md) for the full OAuth flow. The short version:
 
-```
+```shell
 # 1. Direct your user to authorize
 https://accounts.snapchat.com/login/oauth2/authorize
   ?client_id={client_id}
@@ -32,11 +32,11 @@ curl -X POST \
 
 The response includes an `access_token` (valid 60 min) and a `refresh_token` for renewal. Pass the access token in all subsequent requests as `Authorization: Bearer {access_token}`.
 
-## Step 1: Find Your Organization and Ad Account[​**](#step-1-find-your-organization-and-ad-account "Copy to clipboard")
+## Step 1: Find Your Organization and Ad Account
 
 Retrieve your Organization ID and the Ad Account ID you'll use for the campaign.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/me/organizations?with_ad_accounts=true" \
   -H "Authorization: Bearer {access_token}"
 ```
@@ -45,11 +45,11 @@ The response lists your organizations and the ad accounts under each. Note the `
 
 See [Organizations](/marketing-api/Ads-API/organizations.md) and [Ad Accounts](/marketing-api/Ads-API/ad-accounts.md) for full details.
 
-## Step 2: Create a Media Object[​**](#step-2-create-a-media-object "Copy to clipboard")
+## Step 2: Create a Media Object
 
 A **Media** object is a container for your video asset. Create it before uploading the file.
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {access_token}" \
@@ -61,11 +61,11 @@ Save the `id` from the response—this is your `{media_id}`. The `media_status` 
 
 See [Media](/marketing-api/Ads-API/media.md) for full details.
 
-## Step 3: Upload Your Video[​**](#step-3-upload-your-video "Copy to clipboard")
+## Step 3: Upload Your Video
 
 Upload your video file to the Media object. Videos must be 1080×1920px, MP4 or MOV, between 3–180 seconds, and under 32 MB (or use [chunked upload](/marketing-api/Ads-API/media.md#upload-large-media-chunked) for up to 1 GB).
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: multipart/form-data" \
   -H "Authorization: Bearer {access_token}" \
@@ -77,11 +77,11 @@ Once complete, `media_status` becomes `READY`.
 
 Again, see [Media](/marketing-api/Ads-API/media.md) for full details.
 
-## Step 4: Create a Creative[​**](#step-4-create-a-creative "Copy to clipboard")
+## Step 4: Create a Creative
 
 A **Creative** wraps your media with display metadata (headline, brand name, call-to-action). It's owned by the Ad Account and can be reused across multiple ads.
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {access_token}" \
@@ -104,11 +104,11 @@ Save the `id` as `{creative_id}`. The `review_status` starts as `PENDING_REVIEW`
 
 See [Creatives](/marketing-api/Ads-API/creatives.md) for full details.
 
-## Step 5: Create a Campaign[​**](#step-5-create-a-campaign "Copy to clipboard")
+## Step 5: Create a Campaign
 
 A **Campaign** defines your business objective and acts as the top-level container for your Ad Squads.
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {access_token}" \
@@ -131,11 +131,11 @@ Save the `id` as `{campaign_id}`.
 
 See [Campaigns](/marketing-api/Ads-API/campaigns.md) for full details, including objectives options.
 
-## Step 6: Create an Ad Squad[​**](#step-6-create-an-ad-squad "Copy to clipboard")
+## Step 6: Create an Ad Squad
 
 An **Ad Squad** lives inside a Campaign and controls targeting, budget, bid, and placement for a group of ads.
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {access_token}" \
@@ -165,11 +165,11 @@ Save the `id` as `{ad_squad_id}`.
 
 See [Ad Squads](/marketing-api/Ads-API/ad-squads.md) for full details, including targeting and bidding options.
 
-## Step 7: Create an Ad[​**](#step-7-create-an-ad "Copy to clipboard")
+## Step 7: Create an Ad
 
 An **Ad** links your Creative to an Ad Squad. It's the unit that users actually see.
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {access_token}" \
@@ -187,7 +187,7 @@ curl -X POST \
 
 The ad enters `review_status: PENDING` and goes live once approved. See [Ads](/marketing-api/Ads-API/ads.md) for full details, including ad types and the Creative type mapping.
 
-## What's Next[​**](#whats-next "Copy to clipboard")
+## What's Next
 
 | Goal                      | Start Here                                                                                                                               |
 | ------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |

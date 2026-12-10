@@ -2,7 +2,7 @@
 
 An Ad Squad is owned by a *Campaign* and contains one or more *Ads*.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                                  | Description                                                                                                                                                                                                                                                                                                              | Required                                                              | Possible Values                                                                                                                                                                                                                                                                                                                                                  |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -46,13 +46,13 @@ An Ad Squad is owned by a *Campaign* and contains one or more *Ads*.
 
 \*\* See [Reach And Frequency](/marketing-api/Ads-API/reach-and-frequency.md)
 
-## Brand Safety Config[​**](#brand-safety-config "Copy to clipboard")
+## Brand Safety Config
 
 | Attribute             | Description                                                                     | Required | Possible values                                                                  |
 | --------------------- | ------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------- |
 | brand\_safety\_config | Defines where ads are placed among Snapchat content. This attribute is mutable. | Optional | `“inventory_option”:”FULL_INVENTORY”` , `“inventory_option”:”LIMITED_INVENTORY”` |
 
-### Validations - placement\_v2[​**](#validations---placement_v2 "Copy to clipboard")
+### Validations - placement\_v2
 
 The brand\_safety\_config is applied as per the below table.
 
@@ -67,7 +67,7 @@ The brand\_safety\_config is applied as per the below table.
 | FULL\_INVENTORY                     | CAMERA                            | custom               | snapchat                | Camera                                                |
 | FULL\_INVENTORY, LIMITED\_INVENTORY | -                                 | automatic            | -                       | Automatic placement - Runs ads across all of Snapchat |
 
-### Behaviour - Brand Safety Config[​**](#behaviour---brand-safety-config "Copy to clipboard")
+### Behaviour - Brand Safety Config
 
 | Scenario                                       | Value                                                           | Behaviour                                                                                                                                             |
 | ---------------------------------------------- | --------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -75,11 +75,11 @@ The brand\_safety\_config is applied as per the below table.
 | inventory\_option is set to LIMITED\_INVENTORY | `brand_safety_config:{“inventory_option”: “LIMITED_INVENTORY”}` | Shows ads near content that has passed additional moderation filters. This may decrease reach and increase costs. Only available for Creator stories. |
 | inventory\_option is not defined on creation   | -                                                               | Same as FULL\_INVENTORY                                                                                                                               |
 
-### Example request[​**](#example-request "Copy to clipboard")
+### Example request
 
 This request creates an Ad Squad with `brand_safety_config:{“inventory_option”: “LIMITED_INVENTORY”}`
 
-```
+```text
 cURL -X POST \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     -H 'Content-Type: application/json' \
@@ -127,11 +127,9 @@ cURL -X POST \
 }
 ```
 
-Show more▼
-
 **Example response**
 
-```
+```text
 {
     "request_status": "SUCCESS",
     "request_id": "fd5a9158-3408-4ee2-8441-44db3b841418",
@@ -201,9 +199,7 @@ Show more▼
 }
 ```
 
-Show more▼
-
-## Currency specific bids[​**](#currency-specific-bids "Copy to clipboard")
+## Currency specific bids
 
 The minimum/maximum value of `bid_micro` is determined by the `currency` attribute which is set on the Ad Account entity. All values listed are in [micro-currency](/marketing-api/Ads-API/monetary-values.md).
 
@@ -228,7 +224,7 @@ The minimum/maximum value of `bid_micro` is determined by the `currency` attribu
 | SEK      | Swedish Krona      | 10,000                   | 500,000,000              |
 | USD      | US Dollar          | 10,000                   | 500,000,000              |
 
-## Multi-Format Delivery[​**](#multi-format-delivery "Copy to clipboard")
+## Multi-Format Delivery
 
 It is possible to combine Ads of different types in the same Ad Squad with some restrictions.
 
@@ -242,7 +238,7 @@ It is possible to combine Ads of different types in the same Ad Squad with some 
 
 The rules governing Multi-Format Delivery are described further in the following sections.
 
-### Eligible Ad Squad Optimization Goals[​**](#eligible-ad-squad-optimization-goals "Copy to clipboard")
+### Eligible Ad Squad Optimization Goals
 
 If you use one of the following Goal-based Bidding optimization goals, you will be able to put multiple types of ads in an Ad Squad.
 
@@ -255,7 +251,7 @@ If you use one of the following Goal-based Bidding optimization goals, you will 
 * `APP_REENGAGE_OPEN`
 * `APP_REENGAGE_PURCHASE`
 
-### Supported Ad Combinations[​**](#supported-ad-combinations "Copy to clipboard")
+### Supported Ad Combinations
 
 The following table shows which ad types can be combined in the same Ad Squad.
 
@@ -267,9 +263,9 @@ The following table shows which ad types can be combined in the same Ad Squad.
 | Lens                                           | LENS, LENS\_WEB\_VIEW, LENS\_APP\_INSTALL, LENS\_DEEP\_LINK                                                                    | YES                             | Lenses cannot be mixed with non-Lens Ad types.                                                                                                                                                                                       |
 | SKAdnetwork enrolled Ads                       | SNAP\_AD, APP\_INSTALL, DEEP\_LINK, COLLECTION, STORY, REMOTE\_WEBPAGE                                                         | YES                             | SKAdnetwork enrolled Ad Squad                                                                                                                                                                                                        |
 
-### List Ad Types in an Ad Squad[​**](#list-ad-types-in-an-ad-squad "Copy to clipboard")
+### List Ad Types in an Ad Squad
 
-```
+```shell
 curl -X GET \
 -H 'Authorization: Bearer meowmeowmeow' \
 'https://adsapi.snapchat.com/v1/adsquads/67fb5af9-b95f-413e-a998-130b4b58caad/ad_squad_ad_restrictions'
@@ -277,7 +273,7 @@ curl -X GET \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6543215600ff04cc8908e19ab30001737e616473617069736300016275696c642d62333561306232372d312d3533332d3000123123",
@@ -311,13 +307,13 @@ This API request fetches a summary of the Ad types currently in the Ad Squad. Th
 | ------------- | --------------- | ----------- |
 | ad\_squad\_id |                 | Ad Squad    |
 
-## Multi-format Ad Squad Example 1[​**](#multi-format-ad-squad-example-1 "Copy to clipboard")
+## Multi-format Ad Squad Example 1
 
 This is an example of an Ad Squad that contains a SNAP\_AD, a STORY Ad, and a REMOTE\_WEBSITE ad.
 
 > Example output from listing the ads in the ad squad
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "625f4f7500ff054633669e73350001737e616473617069736300016275696c642d66316366613233612d312d353312345697800110",
@@ -391,15 +387,13 @@ This is an example of an Ad Squad that contains a SNAP\_AD, a STORY Ad, and a RE
 }
 ```
 
-Show more▼
-
-## Multi-format Ad Squad Example 2[​**](#multi-format-ad-squad-example-2 "Copy to clipboard")
+## Multi-format Ad Squad Example 2
 
 This is an example of an Ad Squad that contains a LENS ad and a LENS\_REMOTE\_WEBPAGE ad.
 
 > Example output from listing the ads in the ad squad
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "6yh2781920ff01d69c4f55568e0001737e616473617069736300016275696c642d66316366613233612d312d3533342d392k287620",
@@ -450,13 +444,11 @@ This is an example of an Ad Squad that contains a LENS ad and a LENS\_REMOTE\_WE
 }
 ```
 
-Show more▼
-
-## Event sources[​**](#event-sources "Copy to clipboard")
+## Event sources
 
 > Example request setting the `event_sources` to Snap App ID
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -466,7 +458,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6011886c00ff09fe1978d146130001737e616473617069736300016275696c642d65386534326330362d312d3431372d3000010113",
@@ -526,15 +518,13 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
 The `event_sources` attribute defines a Snap App ID which is associated with the Ad Squad, events triggered by the App will be eligible for conversions and can also used to set up Mobile custom audiences. It is recommended that you add `event_sources` to any Ad Squad using the optimization goals APP\_INSTALLS or DEEP\_LINK.
 
 The `event_sources` attribute is a prerequisite for [App Install state targeting](/marketing-api/Ads-API/targeting.md#app-install-states).
 
-## SKAdNetwork tracking[​**](#skadnetwork-tracking "Copy to clipboard")
+## SKAdNetwork tracking
 
-### SKAdNetwork Enrollment[​**](#skadnetwork-enrollment "Copy to clipboard")
+### SKAdNetwork Enrollment
 
 As of December 2025 it's possible to define [SKAd opt-in at the Campaign level](/marketing-api/Ads-API/campaigns.md#mobile-app-properties) via the `mobile_app_properties`, this will enforce the same settings across all the Ad Squads created for that Campaign.
 
@@ -544,7 +534,7 @@ As of December 2025 it's possible to define [SKAd opt-in at the Campaign level](
 * We have deprecated the ability to [opt an Ad Squad into](/marketing-api/Ads-API/ad-squads.md#skadnetwork-example-1) SKAdnetwork tracking, and [opting an Ad Squad out of](/marketing-api/Ads-API/ad-squads.md#deprecated---skadnetwork-example-2---withdrawal-by-updating-an-ad-squad) SKAdnetwork tracking by editing it.
 * We provide two methods to aid in keeping track of available Apple Campaign IDs, a method that checks if an [Apple Campaign ID is available](#skadnetwork-campaign-id-check) , and a method that [lists all Ad Squads](#skadnetwork-adsquad-ecid-status-check) that are visible to you that have an Apple Campaign ID attached to them.
 
-### SKOverlay activation[​**](#skoverlay-activation "Copy to clipboard")
+### SKOverlay activation
 
 The Apple provided SKOverlay needs to be enabled for Ad Squads opted in to SKAdNetwork tracking given a number of conditions relating to the Ad Squad Optimization Goal and the Ad types used by the Ad Squad. The `enable_skoverlay` attribute needs to be enabled for any [App Install Creatives](/marketing-api/Ads-API/creatives.md#additional-attributes) used by the Ads in the Ad Squad.
 
@@ -565,9 +555,9 @@ The Apple provided SKOverlay needs to be enabled for Ad Squads opted in to SKAdN
 | VIDEO\_VIEWS          |             |
 | VIDEO\_VIEWS\_15\_SEC |             |
 
-## SKAdNetwork prerequisites & restrictions[​**](#skadnetwork-prerequisites--restrictions "Copy to clipboard")
+## SKAdNetwork prerequisites & restrictions
 
-### SKAdNetwork prerequisites[​**](#skadnetwork-prerequisites "Copy to clipboard")
+### SKAdNetwork prerequisites
 
 Enrolling your Ad Squad into SKAdnetwork attribution has a number of prerequisites:
 
@@ -575,23 +565,23 @@ Enrolling your Ad Squad into SKAdnetwork attribution has a number of prerequisit
 2. A SKAdnetwork Campaign ID is available for the Snap App ID.
 3. The Ad Squad has the attribute `event_sources` set to the Snap App ID and is targeting only iOS devices.
 
-### SKAdNetwork restrictions[​**](#skadnetwork-restrictions "Copy to clipboard")
+### SKAdNetwork restrictions
 
 Ad Squads that are enrolled into SKAdNetwork tracking are subject to the following restrictions:
 
 * The Optimization goals (optimization\_goal) `APP_REENGAGE_OPEN` and `APP_REENGAGE_PURCHASE` are **not** available.
 * The bid strategies (bid\_strategy) `MIN_ROAS` and `TARGET_COST` are **not** available.
 
-## SKAdNetwork Campaign ID check[​**](#skadnetwork-campaign-id-check "Copy to clipboard")
+## SKAdNetwork Campaign ID check
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/mobile_apps/fb5b83ec-c593-4a64-9c6d-a0eb9da0edba/ecid_status"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > Example - checking SKAdnetwork campaign id availability
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6000ff63ae00ff0aca494709c9440001737e616473617069736300016275696c642d32396339353666662d312d3431332d3100010117",
@@ -603,7 +593,7 @@ Before you can create an Ad Squad which is opted into SKAdnetwork tracking you s
 
 An App is limited to 38 simultaneously live Ad sets that can be measured through the SKAdNetwork, you should allow for a cool-down period between uses of the same Apple Campaign ID to ensure clean reporting of your conversions.
 
-### SKAdnetwork Campaign ID status[​**](#skadnetwork-campaign-id-status "Copy to clipboard")
+### SKAdnetwork Campaign ID status
 
 | ecid\_status                 | Description                                                                                                                                                      |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -611,17 +601,17 @@ An App is limited to 38 simultaneously live Ad sets that can be measured through
 | AVAILABLE\_IN\_GRACE\_PERIOD | An Apple Campaign ID is available but was recently attached to another campaign, some conversions might get attributed to the new Campagin for the next 48 hours |
 | NOT\_AVAILABLE               | There is no available Apple Campaign ID                                                                                                                          |
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/mobile_apps/{snap_app_id}/ecid_status`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter     | Possible values | Description |
 | ------------- | --------------- | ----------- |
 | snap\_app\_id |                 | Snap App ID |
 
-### SKAdnetwork enrollment[​**](#skadnetwork-enrollment-1 "Copy to clipboard")
+### SKAdnetwork enrollment
 
 If all the prerequisites are met an Ad Squad can be enrolled into SKAdnetwork tracking, this can happen by creating a new Ad Squad that is enrolled on creation.
 
@@ -629,16 +619,16 @@ If all the prerequisites are met an Ad Squad can be enrolled into SKAdnetwork tr
 | ------------- | --------------------- | ----------------------------- |
 | placement\_v2 | Placement for the Ads | [Placement V2](#placement-v2) |
 
-## SKAdnetwork AdSquad ecid status check[​**](#skadnetwork-adsquad-ecid-status-check "Copy to clipboard")
+## SKAdnetwork AdSquad ecid status check
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/mobile_apps/c1e6e929-acec-466f-b023-852b8cacc18f/skadnetwork_adsquads" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > Example - checking all AdSquads currently assigned an Apple Campaign ID
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "62730c8b00ff0c935616bdb0930001737e7465616d6b6f363139000161646d616e616765722d6170693a776e75636b6f6c737465737400010154",
@@ -724,40 +714,38 @@ curl "https://adsapi.snapchat.com/v1/mobile_apps/c1e6e929-acec-466f-b023-852b8ca
 }
 ```
 
-Show more▼
-
 This method returns a list of all Ad Squads that are using an Apple Campaign Id (ecid) for the Snap App ID in question.
 
 The response returns the status of that Campaign Id, the status can be either NOT\_AVAILABLE or AVAILABLE\_IN\_GRACE\_PERIOD. Since Apple Campaign IDs are platform wide, you may not have permission to see all Ad Squads that are assigned an Apple Campaign ID.
 
 Once an Apple Campaign ID has come out of it’s cool-down period it’s no longer associated with an Ad Squad and is no longer visible in the response of this request.
 
-### SKAdnetwork AdSquad status[​**](#skadnetwork-adsquad-status "Copy to clipboard")
+### SKAdnetwork AdSquad status
 
 | ecid\_status                 | Description                                                                                                                                                     |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | AVAILABLE\_IN\_GRACE\_PERIOD | The Apple Campaign ID attached to this AdSquad is in a cooldown period, if used some conversions might get attributed to the new Campagin for the next 48 hours |
 | NOT\_AVAILABLE               | This AdSquad has an Apple Campaign ID attached to it                                                                                                            |
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/mobile_apps/{{mobile_app_id}}/skadnetwork_adsquads`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter     | Possible values | Description |
 | ------------- | --------------- | ----------- |
 | snap\_app\_id |                 | Snap App ID |
 
-## SKAdnetwork example 1[​**](#skadnetwork-example-1 "Copy to clipboard")
+## SKAdnetwork example 1
 
 This method will be deprecated on the 7 September 2022 , SKAdnetwork enrollment will only be possible at the point of Ad Squad creation.
 
-### Deprecated- SKAdNetwork enrollement by updating an Ad Squad[​**](#deprecated--skadnetwork-enrollement-by-updating-an-ad-squad "Copy to clipboard")
+### Deprecated- SKAdNetwork enrollement by updating an Ad Squad
 
 > Example - Updating an Ad Squad to be enrolled in the SKAdnetwork tracking
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -767,7 +755,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6006dd1400ff04d29d47769a7c0001737e616473617069736300016275696c642d34343839623532342d312d3431342d3000010141",
@@ -837,21 +825,19 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
 ~~By updating the Ad Squad and including the attribute enroll\_action with the value OPT\_IN the Ad Squad will be enrolled into SKAdnetwork tracking.~~
 
 `skadnetwork_properties":{"enroll_action":"OPT_IN"}}]}`
 
-## Deprecated - SKAdnetwork example 2 - withdrawal by updating an Ad Squad[​**](#deprecated---skadnetwork-example-2---withdrawal-by-updating-an-ad-squad "Copy to clipboard")
+## Deprecated - SKAdnetwork example 2 - withdrawal by updating an Ad Squad
 
 This method will be deprecated on the 7 September 2022 , please manage SKAdNetwork tracking by using the `ecid_status`.
 
-### SKAdNetwork withdrawal by updating an Ad Squad[​**](#skadnetwork-withdrawal-by-updating-an-ad-squad "Copy to clipboard")
+### SKAdNetwork withdrawal by updating an Ad Squad
 
 > Example - Updating an Ad Squad to be withdrawn from the SKAdnetwork tracking
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -865,7 +851,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6006dd1400ff04d29d47769a7c0001737e616473617069736300016275696c642d34343839623532342d312d3431342d3000010141",
@@ -935,15 +921,13 @@ curl -X PUT \
 }
 ```
 
-Show more▼
+## SKAdnetwork example 3
 
-## SKAdnetwork example 3[​**](#skadnetwork-example-3 "Copy to clipboard")
-
-### SKAdNetwork enrollement at Ad Squad creation including SKOverlay[​**](#skadnetwork-enrollement-at-ad-squad-creation-including-skoverlay "Copy to clipboard")
+### SKAdNetwork enrollement at Ad Squad creation including SKOverlay
 
 > Example - Creating an Ad Squad opted in to the SKAdnetwork tracking and SKOverlay (App Install Snap Ads/Story Ads)
 
-```
+```shell
 curl -X POST \
   -d '{"adsquads":[{"name":"SKAdNetwork Example - Creation Opt in with SKOverlay enabled","status":"ACTIVE","campaign_id":"46fb184a-d371-49f0-8384-ea533cef217a","bid_micro":"200000000","bid_strategy":"LOWEST_COST_WITH_MAX_BID","daily_budget_micro":"2000000000","start_time":"2021-08-15T12:16:17.444-07:00","end_time":"2021-08-19T12:16:17.444-07:00","optimization_goal":"APP_INSTALLS","event_sources":{"MOBILE_APP":["fb5b83ec-c593-4a64-9c6d-a0eb9da0edba"]},"skadnetwork_properties":{"enroll_action":"OPT_IN", "enable_skoverlay": true},"placement_v2":{"config":"AUTOMATIC"},"targeting":{"regulated_content":"false","demographics":[{"min_age":"21","max_age":"24"}],"geos":[{"country_code":"us"}],"devices":[{"os_type":"iOS"},"os_version_min":"11.3"]}}]}' \
   -H "Content-Type: application/json" \
@@ -953,7 +937,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6006dd1400ff04d29d47769a7c0001737e616473617069736300016275696c642d34343839623532342d312d3431342d3000010141",
@@ -1022,22 +1006,20 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
 By creating an Ad Squad and including the attribute enroll\_action with the value OPT\_IN the Ad Squad will be enrolled into SKAdnetwork tracking, this this assumes an Apple Campaign ID is available. This Ad Squad also makes use of the SKOverlay which assumes the Creative and Ad used will be an [App Install Creative](/marketing-api/Ads-API/creatives.md#additional-attributes) where the SKOverlay also is enabled.
 
-```
+```text
 "skadnetwork_properties":{"enroll_action":"OPT_IN"}}]},
 "enable_skoverlay": true
 ```
 
-## SKAdnetwork example 4[​**](#skadnetwork-example-4 "Copy to clipboard")
+## SKAdnetwork example 4
 
-### SKAdNetwork enrollement at Ad Squad creation[​**](#skadnetwork-enrollement-at-ad-squad-creation "Copy to clipboard")
+### SKAdNetwork enrollement at Ad Squad creation
 
 > Example - Creating an Ad Squad opted in to SKAdnetwork tracking only (Deep Link Ad, Collection Ad, Remote webpage Ad, Lens Ad)
 
-```
+```shell
 curl -X POST \
   -d '{"adsquads":[{"name":"SKAdNetwork Example - Creation Opt in","status":"ACTIVE","campaign_id":"91fb184a-d371-49f0-8384-ea533cef217a","bid_micro":"200000000","bid_strategy":"LOWEST_COST_WITH_MAX_BID","daily_budget_micro":"3000000000","start_time":"2023-08-15T12:16:17.444-07:00","end_time":"2023-08-19T12:16:17.444-07:00","optimization_goal":"USES","event_sources":{"MOBILE_APP":["fb5b83ec-c593-4a64-9c6d-a0eb9da0edba"]},"skadnetwork_properties":{"enroll_action":"OPT_IN"},"placement_v2":{"config":"AUTOMATIC"},"targeting":{"regulated_content":"false","demographics":[{"min_age":"18","max_age":"30"}],"geos":[{"country_code":"us"}],"devices":[{"os_type":"iOS"},"os_version_min":"11.3"]}}]}' \
   -H "Content-Type: application/json" \
@@ -1047,7 +1029,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6006dd1400ff04d29d47769a7c0001737e616473617069736300016275696c642d34343839623532342d312d3431342d3000010141",
@@ -1115,19 +1097,17 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
 By creating an Ad Squad and including the attribute enroll\_action with the value OPT\_IN the Ad Squad will be enrolled into SKAdnetwork tracking, but this assumes an Apple Campaign ID is available.
 
 `skadnetwork_properties":{"enroll_action":"OPT_IN"}}]}`
 
-## SKAdnetwork example 5[​**](#skadnetwork-example-5 "Copy to clipboard")
+## SKAdnetwork example 5
 
-### SKAdNetwork detaching an Apple Campaign ID[​**](#skadnetwork-detaching-an-apple-campaign-id "Copy to clipboard")
+### SKAdNetwork detaching an Apple Campaign ID
 
 > Example - detaching an Apple Campaign ID (ecid)
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -1137,7 +1117,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6006dd1400ff04d29d47769a7c0001737e616473617069736300016275696c642d34343839623532342d312d3431342d3000010141",
@@ -1206,21 +1186,19 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
 To detach an Apple Campaign ID from an Opted-in Ad Squad in order to free it up for use elsewhere you will need to detach the Apple Campaign ID and pause the Ad Squad in question.
 
 You can detach the Campaign ID via `ecid_enroll_action` and so withdraw the Ad Squad from SKAd tracking, it's possible to set the Ad Squad to paused and to detach the Campaign ID with the same API request. Note that it's not possible to set an Ad Squad live once the Apple Campaign ID has been detached.
 
 `“skadnetwork_properties”:{“ecid_enroll_action”:”DETACH”}`
 
-## SKAdnetwork example 6[​**](#skadnetwork-example-6 "Copy to clipboard")
+## SKAdnetwork example 6
 
-### SKAdNetwork re-attaching an Apple Campaign ID[​**](#skadnetwork-re-attaching-an-apple-campaign-id "Copy to clipboard")
+### SKAdNetwork re-attaching an Apple Campaign ID
 
 > Example - Re-attaching an Apple Campaign ID (ecid)
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -1230,7 +1208,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6006dd1400ff04d29d47769a7c0001737e616473617069736300016275696c642d34343839623532342d312d3431342d3000010141",
@@ -1299,8 +1277,6 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
 To re-enable a withdrawn Ad Squad into SKAdnetwork tracking again you need to attach a free Apple Campaign ID (ecid) to the Ad Squad.
 
 The two methods [SKAdNetwork Campaign ID check](#skadnetwork-campaign-id-check) and [SKAdNetwork AdSquad ecid status check](#skadnetwork-adsquad-ecid-status-check) will allow you to find out if a Campaign ID is available, or if you need to free one up by detaching it from an AdSquad.
@@ -1309,7 +1285,7 @@ Once you have a free Campaign ID you can attach it by updating the Ad Squad usin
 
 `“skadnetwork_properties”:{“ecid_enroll_action”:”ATTACH”}`
 
-## Bid Strategy[​**](#bid-strategy "Copy to clipboard")
+## Bid Strategy
 
 On the 20th of March 2020 we announced the deprecation of the attributes `auto_bid` and `target_bid`, please ensure that you have switched to using only `bid_strategy` by the 20th of June 2020. Creation of AdSquads and updating of AdSquads should only use the `bid_strategy` attribute.
 
@@ -1334,7 +1310,7 @@ The `bid_strategy` attribute defines the bid strategy used for the Ad Squad, `bi
 
 \*\* The MIN\_ROAS bid strategy and `roas_value_micro` were deprecated 10 February 2025
 
-### Bid Strategy to Optimization Goal mapping[​**](#bid-strategy-to-optimization-goal-mapping "Copy to clipboard")
+### Bid Strategy to Optimization Goal mapping
 
 | bid\_strategy                | Optimization goals                                                                                                                                                                                                                                                                      |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1342,11 +1318,11 @@ The `bid_strategy` attribute defines the bid strategy used for the Ad Squad, `bi
 | LOWEST\_COST\_WITH\_MAX\_BID | No restrictions                                                                                                                                                                                                                                                                         |
 | TARGET\_COST                 | APP\_INSTALLS, SWIPES, USES, VIDEO\_VIEWS\_15\_SEC, PIXEL\_PURCHASE, PIXEL\_SIGNUP, PIXEL\_PAGE\_VIEW, PIXEL\_ADD\_TO\_CART, APP\_PURCHASE, APP\_SIGNUP, APP\_ADD\_TO\_CART, APP\_REENGAGE\_PURCHASE, APP\_REENGAGE\_OPEN, STORY\_OPENS, LANDING\_PAGE\_VIEW                            |
 
-### Example - bid\_strategy[​**](#example---bid_strategy "Copy to clipboard")
+### Example - bid\_strategy
 
 > Example request setting `bid_strategy` and `bid_micro`
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -1356,7 +1332,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "60118f4f00ff026a940c321500ff0001737e616473617069736300016275696c642d65386534326330362d312d3431372d3000010143",
@@ -1417,9 +1393,7 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
-## MIN\_ROAS examples[​**](#min_roas-examples "Copy to clipboard")
+## MIN\_ROAS examples
 
 The minimum ROAS (MIN\_ROAS) bid strategy was deprecated on the 10 February 2025, this section is preserved purely for informational purposes and may be removed in the future.
 
@@ -1433,15 +1407,15 @@ Examples using "bid\_strategy":"MIN\_ROAS";
 * A `roas_value_micro` 500000 in an Ad Account using the currency GBP, optimizes to deliver £0.50 for every £1 in spend.
 * A `roas_value_micro` 1500000 in an Ad Account using the currency EUR, optimizes to deliver €1.50 for every €1 in spend.
 
-## Bid Recommendation[​**](#bid-recommendation "Copy to clipboard")
+## Bid Recommendation
 
 The Bid Recommendation endpoint provides a recommended bid range when using the `TARGET_COST` bid strategy.
 
-#### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+#### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{{ad_account_id}}/spend_guidance/?signal_type=PIXEL&signal_id={pixel_id}&optimization_goal={optimization_goal}`
 
-#### Request Parameters[​**](#request-parameters "Copy to clipboard")
+#### Request Parameters
 
 | Attribute          | Description                                                                                                                                                  | Required | Possible Values                                                                                                    |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -1450,18 +1424,18 @@ The Bid Recommendation endpoint provides a recommended bid range when using the 
 | optimization\_goal |                                                                                                                                                              | R        | PIXEL\_PURCHASE, PIXEL\_ADD\_TO\_CART, PIXEL\_PAGE\_VIEW, PIXEL\_SIGNUP, LANDING\_PAGE\_VIEW, SWIPES, STORY\_OPENS |
 | conversion\_window | Can be used to surface recommendations for a specific conversion\_window, if this parameter is not used the request will return all valid conversion windows | O        | SWIPE\_28DAY\_VIEW\_1DAY, SWIPE\_7DAY                                                                              |
 
-### Example 1 - Bid Recommendation PIXEL\_PURCHASE[​**](#example-1---bid-recommendation-pixel_purchase "Copy to clipboard")
+### Example 1 - Bid Recommendation PIXEL\_PURCHASE
 
 A request using the PIXEL\_PURCHASE optimization\_goal, no conversion\_window is specified so recommendations for all conversion windows are returned.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f8/spend_guidance/?signal_type=PIXEL&signal_id=8eda10b7-a5fe-4ac6-80f4-417e68d748fb&optimization_goal=PIXEL_PURCHASE" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "c9a2a25e-5543-4cef-af88-47cc301d43d5",
@@ -1510,20 +1484,18 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-Show more▼
-
-### Example 2 - Bid Recommendation PIXEL\_ADD\_TO\_CART[​**](#example-2---bid-recommendation-pixel_add_to_cart "Copy to clipboard")
+### Example 2 - Bid Recommendation PIXEL\_ADD\_TO\_CART
 
 A request using the PIXEL\_ADD\_TO\_CART optimization\_goal and the conversion\_window SWIPE\_7DAY.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/897979f0-ed17-4971-8288-054883f1cbca/spend_guidance/?signal_type=PIXEL&signal_id=5002a7fc-70d2-4258-b9e2-ae28fec318c6&conversion_window=SWIPE_7DAY&optimization_goal=PIXEL_ADD_TO_CART" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "b109bc6d-f249-4330-84d4-73afbfe65c5c",
@@ -1552,7 +1524,7 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/897979f0-ed17-4971-8288-054883f1
 }
 ```
 
-## Placement V2[​**](#placement-v2 "Copy to clipboard")
+## Placement V2
 
 Starting February 15, 2027, we are consolidating the placement\_v2 snapchat positions `INTERSTITIAL_CONTENT` and `INTERSTITIAL_SPOTLIGHT` values into a single value, `INTERSTITIAL_CONTENT`, representing the combined Publisher & Creator Stories & Spotlight placement.
 
@@ -1572,7 +1544,7 @@ If your application uses the `INTERSTITIAL_SPOTLIGHT` you should take these two 
 
 * You may want to rename the `INTERSTITIAL_CONTENT` placement by February 15, 2027 to reflect that it represents the combined Publisher & Creator Stories & Spotlight placement.
 
-### placement / placement\_v2[​**](#placement--placement_v2 "Copy to clipboard")
+### placement / placement\_v2
 
 The below table outlines the relationship between `placement` and `placement_v2`.
 
@@ -1596,14 +1568,14 @@ The below table outlines the relationship between `placement` and `placement_v2`
 
 Placement v2 gives advertisers more options and control over the location and context of where ads are placed, and includes all the advanced placement options that Snapchat has to offer. The `inclusion` and `exclusion` attributes within `placement_v2` replaces the previously used `included_content_types` and `included_content_types` attributes which were defined at Ad Squad level.
 
-### config[​**](#config "Copy to clipboard")
+### config
 
 | Value     | Description                                                                                                                                  |
 | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | AUTOMATIC | Snapchat will choose the optimal placement for your ad across all of Snapchat, none of the other properties in placement\_v2 can be provided |
 | CUSTOM    | Advertiser will chose all the settings for the placement. `platforms` must contain a value and `snapchat_positions` must not be empty        |
 
-### snapchat\_positions[​**](#snapchat_positions "Copy to clipboard")
+### snapchat\_positions
 
 When config is set to AUTOMATIC, the `snapchat_positions` where the Ad shows will be automatically set based on the Ad type and type Optimization Goal. If you want to edit to any `snapchat_positions`, the `config` must be set to CUSTOM.
 
@@ -1627,7 +1599,7 @@ When config is set to AUTOMATIC, the `snapchat_positions` where the Ad shows wil
 
 \*\*\*\* Only Lens Media that fulfill [specific criteria](/marketing-api/Ads-API/lenses.md#lens-package-attributes-lens_package_metadata) as indicated per the `lens_applicable_types` qualifies a lens to run in the POST\_CAPTURE\_CAROUSEL placement
 
-### snapchat\_positions Ad Squad type / Ad type[​**](#snapchat_positions-ad-squad-type--ad-type "Copy to clipboard")
+### snapchat\_positions Ad Squad type / Ad type
 
 This table outlines the Ad Squad and Ad availability per placement position.
 
@@ -1650,9 +1622,9 @@ This table outlines the Ad Squad and Ad availability per placement position.
 
 \*\*\* Ads serving in the INTERSTITIAL\_SPOTLIGHT placement are required to have the Top Snap Media type VIDEO (IMAGE media is not allowed), Dynamic Ads are not allowed in the INTERSTITIAL\_SPOTLIGHT placement
 
-### Example[​**](#example "Copy to clipboard")
+### Example
 
-```
+```shell
 {
  "config": "CUSTOM",
  "platforms": [
@@ -1671,21 +1643,21 @@ This table outlines the Ad Squad and Ad availability per placement position.
 
 placement\_v2 config Examples for different types of Ad Squads based on Ad type
 
-## Example 1[​**](#example-1 "Copy to clipboard")
+## Example 1
 
-### Snap Ads running with Automatic placement[​**](#snap-ads-running-with-automatic-placement "Copy to clipboard")
+### Snap Ads running with Automatic placement
 
-```
+```json
 "placement_v2": {
   "config": "AUTOMATIC"
 },
 ```
 
-## Example 2[​**](#example-2 "Copy to clipboard")
+## Example 2
 
-### Snap Ads running between User stories only[​**](#snap-ads-running-between-user-stories-only "Copy to clipboard")
+### Snap Ads running between User stories only
 
-```
+```json
 "placement_v2": {
   "config": "CUSTOM",
   "platforms": [
@@ -1697,11 +1669,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Example 3[​**](#example-3 "Copy to clipboard")
+## Example 3
 
-### Snap Ads running between User stories and Curated content[​**](#snap-ads-running-between-user-stories-and-curated-content "Copy to clipboard")
+### Snap Ads running between User stories and Curated content
 
-```
+```json
 "placement_v2": {
   "config": "CUSTOM",
   "platforms": [
@@ -1714,11 +1686,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Example 4[​**](#example-4 "Copy to clipboard")
+## Example 4
 
-### Snap Ads running inside of curated content[​**](#snap-ads-running-inside-of-curated-content "Copy to clipboard")
+### Snap Ads running inside of curated content
 
-```
+```json
 "placement_v2": {
   "config": "CUSTOM",
   "platforms": [
@@ -1730,11 +1702,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Example 5[​**](#example-5 "Copy to clipboard")
+## Example 5
 
-### Snap Ads running as commercials via premium content bundle[​**](#snap-ads-running-as-commercials-via-premium-content-bundle "Copy to clipboard")
+### Snap Ads running as commercials via premium content bundle
 
-```
+```json
 "placement_v2":{
   "config":"CUSTOM",
   "platforms":[
@@ -1750,11 +1722,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Example 6[​**](#example-6 "Copy to clipboard")
+## Example 6
 
-### Story Ad running in the Stories tab[​**](#story-ad-running-in-the-stories-tab "Copy to clipboard")
+### Story Ad running in the Stories tab
 
-```
+```json
 "placement_v2": {
   "config": "CUSTOM",
   "platforms": [
@@ -1766,11 +1738,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Example 7[​**](#example-7 "Copy to clipboard")
+## Example 7
 
-### Story Ad running in the Stories tab, between User stories and between Curated content[​**](#story-ad-running-in-the-stories-tab-between-user-stories-and-between-curated-content "Copy to clipboard")
+### Story Ad running in the Stories tab, between User stories and between Curated content
 
-```
+```json
 "placement_v2": {
   "config": "CUSTOM",
   "platforms": [
@@ -1784,11 +1756,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Example 8[​**](#example-8 "Copy to clipboard")
+## Example 8
 
-### Lens Ad placed in the Camera[​**](#lens-ad-placed-in-the-camera "Copy to clipboard")
+### Lens Ad placed in the Camera
 
-```
+```json
 "placement_v2": {
   "config": "CUSTOM",
   "platforms": [
@@ -1800,11 +1772,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Example 9[​**](#example-9 "Copy to clipboard")
+## Example 9
 
-### Story Ad running in the Stories tab and placed in between public Snaps from the community.[​**](#story-ad-running-in-the-stories-tab-and-placed-in-between-public-snaps-from-the-community "Copy to clipboard")
+### Story Ad running in the Stories tab and placed in between public Snaps from the community.
 
-```
+```json
 "placement_v2": {
   "config": "CUSTOM",
   "platforms": [
@@ -1817,11 +1789,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Example 10[​**](#example-10 "Copy to clipboard")
+## Example 10
 
-### Snap Ad running between User stories and the Chat feed[​**](#snap-ad-running-between-user-stories-and-the-chat-feed "Copy to clipboard")
+### Snap Ad running between User stories and the Chat feed
 
-```
+```json
 "placement_v2": {
   "config": "CUSTOM",
   "platforms": [
@@ -1834,11 +1806,11 @@ placement\_v2 config Examples for different types of Ad Squads based on Ad type
 },
 ```
 
-## Sponsored Snaps[​**](#sponsored-snaps "Copy to clipboard")
+## Sponsored Snaps
 
 "Sponsored Snaps" are Creatives that deliver in the Chat tab, this placement is only available to Ad Squads that conform to a specific set of conditions. Only a specific set of Creatives are eligible to serve in the Chat tab, the user experience of these Creatives can be tailored via the chat properties attribute.
 
-### CHAT\_FEED requirement - Optimization goals[​**](#chat_feed-requirement---optimization-goals "Copy to clipboard")
+### CHAT\_FEED requirement - Optimization goals
 
 The CHAT\_FEED placement is automatically included when an Ad Squads specifies certain individual placements via a custom configuration. For lower funnel optimization goals the CHAT\_FEED has to be bundled with at least one of the following placements INTERSTITIAL\_CONTENT, INTERSTITIAL\_USER, from the 6 May 2026 those placements will also include the FEED placement.
 
@@ -1865,13 +1837,13 @@ Note that if your application is using only the Automatic placement configuratio
 
 **Example - Automatic configuration for placement\_v2** (no changes required)
 
-```
+```text
 "placement_v2": {
  "config": "AUTOMATIC"
 }
 ```
 
-### CHAT\_FEED recommendations - Optimization goals[​**](#chat_feed-recommendations---optimization-goals "Copy to clipboard")
+### CHAT\_FEED recommendations - Optimization goals
 
 The below table outlines the CHAT\_FEED availability for combinations of Campaign objectives and the optimization goals IMPRESSIONS and STORY\_OPENS.
 
@@ -1882,7 +1854,7 @@ These settings are not enforced, but are recommended if you want to mimic the bu
 | AWARENESS\_AND\_ENGAGEMENT,APP\_PROMOTION,SALES | IMPRESSIONS       | The CHAT\_FEED placement can be used on its own or in combination with any other placements.    | Chat Feed is not selected, but available. |
 | AWARENESS\_AND\_ENGAGEMENT                      | STORY\_OPENS      | The CHAT\_FEED placement is not allowed and cannot be selected in conjunction with STORY\_OPENS | Chat feed is not selected and locked      |
 
-### Pixel combinations[​**](#pixel-combinations "Copy to clipboard")
+### Pixel combinations
 
 The below combinations of `optimization_goal` and `conversion_window` can be used with the Creative `type` WEB\_VIEW and the Ad `type` REMOTE\_WEBPAGE.
 
@@ -1896,7 +1868,7 @@ The below combinations of `optimization_goal` and `conversion_window` can be use
 | PIXEL\_SIGNUP        | SWIPE\_7DAY              |
 | PIXEL\_PAGE\_VIEW    | SWIPE\_28DAY\_VIEW\_1DAY |
 
-### App combinations[​**](#app-combinations "Copy to clipboard")
+### App combinations
 
 The below combinations of `optimization_goal` and `conversion_window` can be used with the Creative `type` APP\_INSTALL and the Ad `type` APP\_INSTALL.
 
@@ -1911,7 +1883,7 @@ The below combinations of `optimization_goal` and `conversion_window` can be use
 | Skad APP\_PURCHASE | SWIPE\_28DAY\_VIEW\_1DAY | "status": "ENROLLED"    |
 | Skad APP\_PURCHASE | -                        | "status": "ENROLLED"    |
 
-### Country targeting[​**](#country-targeting "Copy to clipboard")
+### Country targeting
 
 On the 27 July 2026 we expanded the list of countries where Sponsored Snaps are delivered, Ad Squads targeting the following countries can use the CHAT\_FEED placement.
 
@@ -1992,7 +1964,7 @@ On the 27 July 2026 we expanded the list of countries where Sponsored Snaps are 
 | Uruguay                              | UY   |
 | South Africa                         | ZA   |
 
-### Creatives for Sponsored Snaps[​**](#creatives-for-sponsored-snaps "Copy to clipboard")
+### Creatives for Sponsored Snaps
 
 | Title                               | Ad type         | Creative type | Description                                                                                                                                                                                                                                                                                   |
 | ----------------------------------- | --------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2001,13 +1973,13 @@ On the 27 July 2026 we expanded the list of countries where Sponsored Snaps are 
 | Snap ad with Deep Link attachment   | DEEP\_LINK      | DEEP\_LINK    | `chat_properties` can be used to configure message response, message background and other attributes.                                                                                                                                                                                         |
 | Story Ad                            | STORY           | COMPOSITE     | Story ads with APP\_INSTALL, DEEP\_LINK and/or WEB\_VIEW creatives are eligible to serve in the CHAT\_FEED placement. In this case the composite creative can hold the `chat_properties`, none of the snap ads that make up the story are allowed to contain the `chat_properties` attribute. |
 
-### Chat properties[​**](#chat-properties "Copy to clipboard")
+### Chat properties
 
 Creatives that contain the `chat_properties` can tailor the experience for users that get served the ad in the chat feed, see [Chat Properties](/marketing-api/Ads-API/creatives.md#chat-properties). More information on "Sponsored Snaps" can be found in our [Business Help Centre](https://businesshelp.snapchat.com/s/article/ads-in-chat).
 
-## Pacing Types[​**](#pacing-types "Copy to clipboard")
+## Pacing Types
 
-### Validations[​**](#validations "Copy to clipboard")
+### Validations
 
 If `pacing_type` is set to `ACCELERATED` for accelerated delivery the following validations apply:
 
@@ -2017,7 +1989,7 @@ If `pacing_type` is set to `ACCELERATED` for accelerated delivery the following 
 
 `pacing_type` is immutable and can be changed given the correct validations are in place.
 
-## Squad Optimization Goals[​**](#squad-optimization-goals "Copy to clipboard")
+## Squad Optimization Goals
 
 Goal-Based Bidding (GBB) allows a squad to be optimized toward a specific outcome, use the [eligibility endpoint](/marketing-api/Ads-API/ad-squads.md#pixel-and-app-optimization-goal-and-conversion-window-eligibility-check) to find out which Optimization Goals a specific Pixel/Snap App/Ad Account is eligible to use.
 
@@ -2048,7 +2020,7 @@ Note: No matter what Optimization Goal is selected, the Billing Event will still
 
 † These optimization goals require [App Install State targeting](/marketing-api/Ads-API/targeting.md#app-install-states) for the App where the re-engagement takes place, see [targeting example](/marketing-api/Ads-API/example-targeting-specs.md#example-20)
 
-## Squad Optimization Goal Per Ad Type[​**](#squad-optimization-goal-per-ad-type "Copy to clipboard")
+## Squad Optimization Goal Per Ad Type
 
 This table outlines the Optimization Goals availability per Ad Type. Since October 2024 the availability of Story Ads is also dependent on the `conversion_window` options that are available for a specific `optimization_goal`, this is outlined in the [Delivery Window Optimization](/marketing-api/Ads-API/ad-squads.md#delivery-optimization-windows) table.
 
@@ -2075,7 +2047,7 @@ This table outlines the Optimization Goals availability per Ad Type. Since Octob
 
 \*For these Optimization Goals both STORY ads that have a Preview Creative and STORY Ads without a Preview Creative ("Tileless" Story Ads) are supported. When an Ad Squad uses the CHAT\_FEED placement the STORY Ad may contain DEEP\_LINK Ads<br />\*\*For these Optimization Goals only STORY ads without a Preview Creative ("Tileless" Story Ads) are supported
 
-## Squad Optimization Goal for Housing Credit Employment (HCE)[​**](#squad-optimization-goal-for-housing-credit-employment-hce "Copy to clipboard")
+## Squad Optimization Goal for Housing Credit Employment (HCE)
 
 Ad Squads created under a Campaigns promoting Housing, Credit and Employment have a limited set of Optimization Goals available to them. Campaigns targeting HCE will have the setting `"regulations": {"restricted_delivery_signals": true}`, this indicates they can only use the Optimization Goals listed below.
 
@@ -2083,7 +2055,7 @@ Ad Squads created under a Campaigns promoting Housing, Credit and Employment hav
 | ------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `"regulations": {"restricted_delivery_signals": true}` | PIXEL\_PURCHASE, PIXEL\_ADD\_TO\_CART, PIXEL\_PAGE\_VIEW, PIXEL\_SIGNUP, LANDING\_PAGE\_VIEW, LEAD\_FORM\_SUBMISSIONS, APP\_INSTALLS, IMPRESSIONS, SWIPES |
 
-## Ads on web[​**](#ads-on-web "Copy to clipboard")
+## Ads on web
 
 Snap Ads with Webview attachment can be delivered on the web version of Snapchat (<https://web.snapchat.com>) provided certain conditions are in place. When ads serve on the Web version of Snapchat they appear between friend stories. It’s not possible to target the Web version of Snapchat on it’s own; at least one of iOS or Android targeting is required.
 
@@ -2107,7 +2079,7 @@ Ads will only serve on <https://web.snapchat.com> given the following configurat
 | Device targeting set to all os\_types                | `"devices": [ { "os_type": "ANDROID", "operation": "INCLUDE" }, { "os_type": "iOS", "operation": "INCLUDE" }, { "os_type": "WEB", "operation": "INCLUDE" } ]` | Ad serves on: ANDROID, iOS and WEB, assuming Optimization Goal, Ad, Creative type match the correct conditions |
 | Device targeting set to mobile only ( ANDROID , iOS) | `“devices”:[ { "os_type": "ANDROID", "operation": "INCLUDE" }, { "os_type": "iOS", "operation": "INCLUDE" } ]`                                                | Ad serves on: ANDROID, iOS                                                                                     |
 
-## Pixel and App Optimization goal and conversion window eligibility check[​**](#pixel-and-app-optimization-goal-and-conversion-window-eligibility-check "Copy to clipboard")
+## Pixel and App Optimization goal and conversion window eligibility check
 
 The eligibility check is made against a Pixel ID or a Snap App ID, in combination with an Ad Account, it produces a response which lists all valid optimization goals and conversion windows for an Ad Squad.
 
@@ -2117,7 +2089,7 @@ If you maintain a user interface as part of your application, it’s recommended
 
 The response from the eligibility check falls into three different categories **ELIGIBLE**, **ELIGIBLE\_WARNING** and **INELIGIBLE**, outlining the options available to the user when setting up a new Ad Squad.
 
-### Optimization Goal and Conversion Window combinations[​**](#optimization-goal-and-conversion-window-combinations "Copy to clipboard")
+### Optimization Goal and Conversion Window combinations
 
 The `conversion_window` attribute specifies the delivery optimisation window to be used for the Ad Squad, further information on the delivery optimization window can be found in our [Business Help Centre](https://businesshelp.snapchat.com/s/article/delivery-optimization-window).
 
@@ -2153,13 +2125,13 @@ Conversion window eligibility is tied to events reported to Snap via the Snap Pi
 
 \*For these Optimization Goals both STORY ads that have a Preview Creative and STORY Ads without a Preview Creative ("Tileless" Story Ads) are supported<br />\*\*For these Optimization Goals only STORY ads without a Preview Creative ("Tileless" Story Ads) are supported
 
-## Delivery Optimisation window example[​**](#delivery-optimisation-window-example "Copy to clipboard")
+## Delivery Optimisation window example
 
-### Using conversion\_window with PIXEL\_PURCHASE[​**](#using-conversion_window-with-pixel_purchase "Copy to clipboard")
+### Using conversion\_window with PIXEL\_PURCHASE
 
 > Example - Using PIXEL\_PURCHASE optimization goal with SWIPE\_7DAY
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -2169,7 +2141,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "25356d15-e8b1-4757-9a93-92fda600f861",
@@ -2233,11 +2205,9 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
 Creating an Ad Squad using the optimisation goal PIXEL\_PURCHASE in combination with the delivery window SWIPE\_7DAY , optimising delivery towards users that will click on the ad and convert within 7 days of swiping on the ad.
 
-## Conversion Window Eligibility[​**](#conversion-window-eligibility "Copy to clipboard")
+## Conversion Window Eligibility
 
 The eligibility API endpoints allows you to check if a specific Pixel or Snap App is allowed to use a specific Optimization goal and the conversion windows that are available for the optimization goal.
 
@@ -2251,7 +2221,7 @@ The response body contains the attribute `eligibility_status` which indicates wh
 | ELIGIBLE\_WARNING   | The Pixel/Snap App is may use the 7-0 conversion optimization but is at risk of losing this status. |
 | INELIGIBLE          | The Pixel/Snap App is not eligible to use the 7-0 conversion optimization                           |
 
-## Unified Attribution Eligibility[​**](#unified-attribution-eligibility "Copy to clipboard")
+## Unified Attribution Eligibility
 
 The eligibility response from the API for a Snap App will let you know whether the App can be used with the Unified Attribution logic, eligibility depends on Ad Account activity and signal readiness.
 
@@ -2261,15 +2231,15 @@ The eligibility response from the API for a Snap App will let you know whether t
 | ELIGIBLE\_WARNING   | The Snap App may use Unified Attribution logic but is at risk of losing this status |
 | INELIGIBLE          | The Snap App is not eligible to use Unified Attribution logic                       |
 
-## Pixel ID - Conversion Window availability[​**](#pixel-id---conversion-window-availability "Copy to clipboard")
+## Pixel ID - Conversion Window availability
 
 This endpoint returns all possible combinations of Optimization Goals and Conversion Windows for the Pixel ID and Ad Account ID.
 
-#### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+#### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/pixels/{pixel_id}/campaign_eligibilities`
 
-#### Request Parameters[​**](#request-parameters-1 "Copy to clipboard")
+#### Request Parameters
 
 | Attribute          | Description                                                                        | Required | Possible values                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------- |
@@ -2277,11 +2247,11 @@ This endpoint returns all possible combinations of Optimization Goals and Conver
 | conversion\_window |                                                                                    | O        | SWIPE\_7DAY, SWIPE\_28DAY\_VIEW\_1DAY                                                        |
 | ad\_account\_id    | Ad Account ID to be checked for eligible optimization goals and conversion windows | O        |                                                                                              |
 
-### Example 1 - No parameters[​**](#example-1---no-parameters "Copy to clipboard")
+### Example 1 - No parameters
 
 This request uses no parameters and so returns all the available Optimisation goals and conversion window combinations available for Pixel Id 3eda10b7-a5fe-4ac6-80f4-417e68d748fb.
 
-```
+```text
 cURL \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     https://adsapi.snapchat.com/v1/pixels/3eda10b7-a5fe-4ac6-80f4-417e68d748fb/campaign_eligibilities
@@ -2289,7 +2259,7 @@ cURL \
 
 **Example response**
 
-```
+```text
 {
    "request_status": "SUCCESS",
    "request_id": "544bd102-d639-4eaa-aa94-192d9b5e0903",
@@ -2356,13 +2326,11 @@ cURL \
 }
 ```
 
-Show more▼
-
-### Example 2 - Using a Parameter[​**](#example-2---using-a-parameter "Copy to clipboard")
+### Example 2 - Using a Parameter
 
 This request returns the conversion windows available for Pixel Id 3eda10b7-a5fe-4ac6-80f4-417e68d748fb when using the PIXEL\_PURCHASE optimization goal.
 
-```
+```text
 cURL \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     https://adsapi.snapchat.com/v1/pixels/3eda10b7-a5fe-4ac6-80f4-417e68d748fb/campaign_eligibilities?optimization_goal=PIXEL_PURCHASE
@@ -2370,7 +2338,7 @@ cURL \
 
 **Example response**
 
-```
+```text
 {
     "request_status": "SUCCESS",
     "request_id": "5a10c853-6f2e-4695-a562-7b8a3794aafd",
@@ -2399,11 +2367,11 @@ cURL \
 }
 ```
 
-### Example 3 - Ad Account ID[​**](#example-3---ad-account-id "Copy to clipboard")
+### Example 3 - Ad Account ID
 
 This request uses no parameters and so returns all the available Optimisation goals and conversion window combinations available for Pixel Id 78dadff3-7ee8-4482-95fa-f5d65d524503, additionally it passes in an Ad Account ID which returns any Optimization Goals unlocked at the Ad Account level.
 
-```
+```text
 cURL \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     https://adsapi.snapchat.com/v1/pixels/78dadff3-7ee8-4482-95fa-f5d65d524503/campaign_eligibilities?ad_account_id=5597211d-2cf7-40e6-ad57-ee7369cadb13
@@ -2411,7 +2379,7 @@ cURL \
 
 **Example response**
 
-```
+```text
 {
    "request_status": "SUCCESS",
    "request_id": "1ca39aa4-0a98-4708-b551-a85aa126e412",
@@ -2486,17 +2454,15 @@ cURL \
 }
 ```
 
-Show more▼
-
-## Snap App ID - Conversion Window availability[​**](#snap-app-id---conversion-window-availability "Copy to clipboard")
+## Snap App ID - Conversion Window availability
 
 This endpoint returns all possible combinations of Optimization Goals and Conversion Windows for the Snap App ID and Ad Account ID.
 
-#### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+#### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/mobile_apps/{snap_app_id}/campaign_eligibilities`
 
-#### Request Parameters[​**](#request-parameters-2 "Copy to clipboard")
+#### Request Parameters
 
 | Attribute          | Description                                                                        | Required | Possible values                                                                                              |
 | ------------------ | ---------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------ |
@@ -2504,7 +2470,7 @@ This endpoint returns all possible combinations of Optimization Goals and Conver
 | conversion\_window |                                                                                    | O        | SWIPE\_7DAY, SWIPE\_28DAY\_VIEW\_1DAY                                                                        |
 | ad\_account\_id    | Ad Account ID to be checked for eligible optimization goals and conversion windows | O        |                                                                                                              |
 
-### Example 1 - No parameters[​**](#example-1---no-parameters-1 "Copy to clipboard")
+### Example 1 - No parameters
 
 This example doesn't use parameters to check the status of a specific combination, for this reason the response in the `campaign_eligibilities` will contain all possible combinations of Optimization goals and Conversion windows.
 
@@ -2514,7 +2480,7 @@ Additionally an ad\_account\_id is passed in order to check if any optimization 
 
 This response is ideal to use when building a menu for a user offering all available configurations.
 
-```
+```text
 cURL \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     https://adsapi.snapchat.com/v1/mobile_apps/51be7ed8-8593-4c08-8def-d23fb3531ct4/campaign_eligibilities?ad_account_id=8739f891-2fd6-46cd-bc70-18c0cd57a561
@@ -2522,7 +2488,7 @@ cURL \
 
 **Example response**
 
-```
+```text
 {
     "request_status": "SUCCESS",
     "request_id": "6700e664-91cc-4218-b125-7aff4e5a5e56",
@@ -2699,9 +2665,7 @@ cURL \
 }
 ```
 
-Show more▼
-
-### Example 2 - Using parameters[​**](#example-2---using-parameters "Copy to clipboard")
+### Example 2 - Using parameters
 
 This request uses parameters to check the status of the **APP\_PURCHASE** optimization goal in combination with the **SWIPE\_7DAY** conversion window, for this reason the response in the `campaign_eligibilities` will only contain the status of that Optimization goal and that Conversion window.
 
@@ -2709,7 +2673,7 @@ Since this request is checking a Snap App ID the response also contains the elig
 
 Because the
 
-```
+```text
 cURL \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     https://adsapi.snapchat.com/v1/mobile_apps/84be7ed8-8593-4c08-8def-d23fb3531ca8/campaign_eligibilities?conversion_window=SWIPE_7DAY&optimization_goal=APP_PURCHASE
@@ -2717,7 +2681,7 @@ cURL \
 
 **Example response**
 
-```
+```text
 {
     "request_status": "SUCCESS",
     "request_id": "49b5a3b3-1d5e-4d75-82f4-3573f48a2a2f",
@@ -2751,9 +2715,7 @@ cURL \
 }
 ```
 
-Show more▼
-
-## Frequency Cap Spec[​**](#frequency-cap-spec "Copy to clipboard")
+## Frequency Cap Spec
 
 The Frequency cap spec **cap\_and\_exclusion\_config** allows you to specify the maximum number of times a user should be exposed to an ad over a period of time.
 
@@ -2766,9 +2728,9 @@ Ad Squads that are [delivering ads of multiple formats](#multi-format-delivery) 
 | time\_interval           | Interval during which the frequency cap rule is applied. frequency\_cap\_count is reset at the end of the interval. (Max 30 days or 720 hours) | integer |                 |
 | frequency\_cap\_interval | Unit for time\_interval                                                                                                                        | string  | HOURS, DAYS     |
 
-### Example 1 - Four impressions every 48 hours[​**](#example-1---four-impressions-every-48-hours "Copy to clipboard")
+### Example 1 - Four impressions every 48 hours
 
-```
+```shell
 "cap_and_exclusion_config": {
     "frequency_cap_config": [
         {
@@ -2781,9 +2743,9 @@ Ad Squads that are [delivering ads of multiple formats](#multi-format-delivery) 
 }
 ```
 
-### Example 2 - Five impressions every two days[​**](#example-2---five-impressions-every-two-days "Copy to clipboard")
+### Example 2 - Five impressions every two days
 
-```
+```shell
                 "cap_and_exclusion_config": {
                     "frequency_cap_config": [
                         {
@@ -2796,7 +2758,7 @@ Ad Squads that are [delivering ads of multiple formats](#multi-format-delivery) 
                 }
 ```
 
-## Third-Party Tracking Tags[​**](#third-party-tracking-tags "Copy to clipboard")
+## Third-Party Tracking Tags
 
 Snap partners with select vendors are able to use a “tagless” integration, where measurement can be set at the ad squad level, which will then apply to all child ad units within the ad Squad.
 
@@ -2804,7 +2766,7 @@ Snap partners with select vendors are able to use a “tagless” integration, w
 | -------------------- | ------------ |
 | Viewability          | DoubleVerify |
 
-### How to Apply Third Party Tracking[​**](#how-to-apply-third-party-tracking "Copy to clipboard")
+### How to Apply Third Party Tracking
 
 To apply third-party tracking for tagless integrations at the ad squad level, set the following value for the appropriate attribute:
 
@@ -2812,7 +2774,7 @@ To apply third-party tracking for tagless integrations at the ad squad level, se
 | ---------------------------- | -------------------------------------------------------------------------------------------------- | -------- | --------------- |
 | measurement\_provider\_names | Flag denotes auto-tagging of all child ads in the ad squad when set to the approved vendor’s enum. | O        | DOUBLEVERIFY    |
 
-## Ad Scheduling[​**](#ad-scheduling "Copy to clipboard")
+## Ad Scheduling
 
 With **ad\_scheduling\_config**, you can explicitly set which days of the week and, to what hours within each day your ads should run.
 
@@ -2823,9 +2785,9 @@ With **ad\_scheduling\_config**, you can explicitly set which days of the week a
 5. Ad scheduling is mutable
 6. Ad scheduling config can supoort multiple ranges per day
 
-### Usage[​**](#usage "Copy to clipboard")
+### Usage
 
-```
+```shell
 "ad_scheduling_config": {
     "monday": {
         "hour_of_day": [1, 2, 3, 8, 9, 10]
@@ -2842,11 +2804,11 @@ This would describe an ad running on Monday from 1am - 3am && 8am - 10am and Tue
 | ------------- | --------------------------------------------- | ----------------- | --------------- |
 | hour\_of\_day | array of integers specifying the times of day | array of integers | 0-23            |
 
-## Targeting Spec Examples[​**](#targeting-spec-examples "Copy to clipboard")
+## Targeting Spec Examples
 
 See the [Targeting Spec Examples](/marketing-api/Ads-API/example-targeting-specs.md)
 
-## Content Type[​**](#content-type "Copy to clipboard")
+## Content Type
 
 **included\_content\_types** and **excluded\_content\_types** can be used to specify more granular placement depending on the type of content.
 
@@ -2859,25 +2821,25 @@ Depending on the **placement**, **included\_content\_types** and **excluded\_con
 | USER\_STORIES  | Cannot be specified      | Cannot be specified      |
 | DISCOVER\_FEED | Cannot be specified      | Cannot be specified      |
 
-## Create an Ad Squad[​**](#create-an-ad-squad "Copy to clipboard")
+## Create an Ad Squad
 
 This endpoint creates an Ad Squad within a Campaign.
 
 On the 15 September 2026 we will introduce a new warning attribute in the response for Ad Squads named `sub_request_warnings`. This warning does not prevent creation of the Ad Squads, it just warns the user of missing settings - [read more about the sub\_request\_warnings response](/marketing-api/Ads-API/ad-squads.md#ad-squad-sub_request_warnings).
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/adsquads`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter    | Possible values | Description |
 | ------------ | --------------- | ----------- |
 | campaign\_id |                 | Campaign ID |
 
-### Example - Creating an Ad Squad[​**](#example---creating-an-ad-squad "Copy to clipboard")
+### Example - Creating an Ad Squad
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adsquads": [{"campaign_id": "6cf25572-048b-4447-95d1-eb48231751be", "name": "Ad Squad Uno", "type": "SNAP_ADS", "placement_v2":{"config": "AUTOMATIC"}, "optimization_goal": "IMPRESSIONS", "bid_micro": 1000000, "daily_budget_micro": 1000000000, "bid_strategy": "LOWEST_COST_WITH_MAX_BID", "billing_event": "IMPRESSION", "targeting": {"geos": [{"country_code": "us"}]}, "start_time": "2026-08-11T22:03:58.869Z"}]}' \
@@ -2886,7 +2848,7 @@ curl -X POST -H "Content-Type: application/json" \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b007e000ff09058b02a9e0220001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010110",
@@ -2925,28 +2887,26 @@ curl -X POST -H "Content-Type: application/json" \
 }
 ```
 
-Show more▼
-
-## Update an Ad Squad (PUT)[​**](#update-an-ad-squad-put "Copy to clipboard")
+## Update an Ad Squad (PUT)
 
 This endpoint will update a specified ad squad, see this section for a list of [attributes that can be added/edited/removed](/marketing-api/Ads-API/ad-squads.md#ad-squad---editable-attributes).
 
 IMPORTANT! The API expects the entire object when updating any fields. Omitting attributes that have default values will reset those attributes to the default.
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/adsquads`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter     | Possible values | Description                                                                        |
 | ------------- | --------------- | ---------------------------------------------------------------------------------- |
 | campaign\_id  |                 | Campaign ID                                                                        |
 | targeting\_v2 | ENABLED         | Optional parameter, Returns the `targeting` part of the Ad Squad in compact format |
 
-### Example - Updating an Ad Squad[​**](#example---updating-an-ad-squad "Copy to clipboard")
+### Example - Updating an Ad Squad
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -2956,7 +2916,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "status": "success",
   "request_id": "5792746b00019a287b52009b",
@@ -2983,26 +2943,26 @@ curl -X PUT \
 }
 ```
 
-## Patch an Ad Squad (PATCH)[​**](#patch-an-ad-squad-patch "Copy to clipboard")
+## Patch an Ad Squad (PATCH)
 
 This endpoint partially updates a specified ad squad. Only the fields targeted by patch operations are modified; all other fields remain unchanged. See [Patch a Single Entity](/marketing-api/Ads-API/api-patterns.md#patch-a-single-entity) for supported operations and restrictions.
 
 See this section for a list of [attributes that can be added/edited/removed](/marketing-api/Ads-API/ad-squads.md#ad-squad---editable-attributes).
 
-### HTTP Request[​**](#http-request-7 "Copy to clipboard")
+### HTTP Request
 
 `PATCH https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/adsquads/{ad_squad_id}`
 
-### Parameters[​**](#parameters-4 "Copy to clipboard")
+### Parameters
 
 | Parameter     | Default | Description |
 | ------------- | ------- | ----------- |
 | campaign\_id  |         | Campaign ID |
 | ad\_squad\_id |         | Ad Squad ID |
 
-### Example - PATCH an Ad Squad[​**](#example---patch-an-ad-squad "Copy to clipboard")
+### Example - PATCH an Ad Squad
 
-```
+```shell
 curl -X PATCH \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json-patch+json" \
@@ -3012,7 +2972,7 @@ curl -X PATCH \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5792746b00019a287b52009b",
@@ -3042,7 +3002,7 @@ curl -X PATCH \
 }
 ```
 
-## Ad Squad - Editable attributes[​**](#ad-squad---editable-attributes "Copy to clipboard")
+## Ad Squad - Editable attributes
 
 These attributes can be updated/added via the PATCH request. Attributes that are required (R) cannot be removed from the Ad Squad, attributes that are optional (O) can be removed from an Ad squad in most cases.
 
@@ -3071,7 +3031,7 @@ Updating the targeting of an Ad Squad will push the ads back into review and for
 
 Micro-currency conversion: 1.00 local currency unit = 1000000 Micro-currency. See [monetary values](/marketing-api/Ads-API/monetary-values.md) for more details.
 
-### Ad Squad - Non-editable attributes[​**](#ad-squad---non-editable-attributes "Copy to clipboard")
+### Ad Squad - Non-editable attributes
 
 | Name                                                                                     | Why                                        |
 | ---------------------------------------------------------------------------------------- | ------------------------------------------ |
@@ -3080,15 +3040,15 @@ Micro-currency conversion: 1.00 local currency unit = 1000000 Micro-currency. Se
 | billing\_event                                                                           | Immutable on creation for auction products |
 | optimization\_goal                                                                       | Immutable on creation                      |
 
-## Fetch All Ad Squads under a Campaign[​**](#fetch-all-ad-squads-under-a-campaign "Copy to clipboard")
+## Fetch All Ad Squads under a Campaign
 
 This endpoint retrieves all ad squads within a specified campaign, the Ad Squads can be sorted either in the order they were created or by when they were last updated.
 
-### HTTP Request[​**](#http-request-8 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/adsquads`
 
-### Parameters[​**](#parameters-5 "Copy to clipboard")
+### Parameters
 
 | Parameter             | Possible values                    | Description                                                                                                                               |
 | --------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3097,16 +3057,16 @@ This endpoint retrieves all ad squads within a specified campaign, the Ad Squads
 | sort                  | updated\_at-desc, created\_at-desc | optional parameter, sorts the resulting Ad Squads in descending order, either by when they were last updated or by when they were created |
 | return\_placement\_v2 | true                               | optional parameter for retrieving placement\_v2 attribute                                                                                 |
 
-### Example - Fetch all Ad Squads under a Campaign[​**](#example---fetch-all-ad-squads-under-a-campaign "Copy to clipboard")
+### Example - Fetch all Ad Squads under a Campaign
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/adsquads?return_placement_v2=true" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b00b1500ff0476bcfb96faa20001737e616473617069736300016275696c642d35396264653638322d312d31312d370001010b",
@@ -3174,17 +3134,15 @@ curl "https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/adsquads?return_pla
 }
 ```
 
-Show more▼
-
-## Fetch All Ad Squads under an Ad Account[​**](#fetch-all-ad-squads-under-an-ad-account "Copy to clipboard")
+## Fetch All Ad Squads under an Ad Account
 
 This endpoint retrieves all ad squads within a specified ad account, the Ad Squads can be sorted either in the order they were created or by when they were last updated.
 
-### HTTP Request[​**](#http-request-9 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/adsquads`
 
-### Parameters[​**](#parameters-6 "Copy to clipboard")
+### Parameters
 
 | Parameter               | Possible values                    | Description                                                                                                                                                                                                                               |
 | ----------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3194,16 +3152,16 @@ This endpoint retrieves all ad squads within a specified ad account, the Ad Squa
 | return\_placement\_v2   | true                               | optional parameter for retrieving placement\_v2 attribute                                                                                                                                                                                 |
 | read\_deleted\_entities | true                               | optional parameter, this param will return the `deleted` attribute on deleted Ad Squad entities                                                                                                                                           |
 
-### Example - Fetch all Ad Squads under an Ad Account[​**](#example---fetch-all-ad-squads-under-an-ad-account "Copy to clipboard")
+### Example - Fetch all Ad Squads under an Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/8cf88872-048b-4447-95d1-eb48231788be/adsquads?return_placement_v2=true" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b00b1500ff0476bcfb96faa20001737e616473617069736300016275696c642d35396264653638322d312d31312d370001010b",
@@ -3271,18 +3229,16 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/8cf88872-048b-4447-95d1-eb482317
 }
 ```
 
-Show more▼
+## Get a Specific Ad Squad
 
-## Get a Specific Ad Squad[​**](#get-a-specific-ad-squad "Copy to clipboard")
-
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adsquads/23995202-bfbc-45a0-9702-dd6841af52fe?return_placement_v2=true" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b00bd200ff0a1092e59e2ec90001737e616473617069736300016275696c642d35396264653638322d312d31312d370001010d",
@@ -3321,15 +3277,13 @@ curl "https://adsapi.snapchat.com/v1/adsquads/23995202-bfbc-45a0-9702-dd6841af52
 }
 ```
 
-Show more▼
-
 This endpoint retrieves a specific ad squad.
 
-### HTTP Request[​**](#http-request-10 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adsquads/{ad_squad_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter               | Possible values | Description                                                                                     |
 | ----------------------- | --------------- | ----------------------------------------------------------------------------------------------- |
@@ -3338,23 +3292,23 @@ This endpoint retrieves a specific ad squad.
 | read\_deleted\_entities | true            | optional parameter, this param will return the `deleted` attribute on deleted Ad Squad entities |
 | targeting\_v2           | ENABLED         | optional parameter, returns the `targeting` part of the Ad Squad in compact format              |
 
-## Fetch Multiple Ad Squads (POST)[​**](#fetch-multiple-ad-squads-post "Copy to clipboard")
+## Fetch Multiple Ad Squads (POST)
 
 This endpoint allows you to request up to 2,000 specific Ad Squads from the same Ad Account by using the POST request body.
 
-### HTTP Request[​**](#http-request-11 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/{ad_account_id}/get_adsquads_by_ids`
 
-### Body Parameters[​**](#body-parameters "Copy to clipboard")
+### Body Parameters
 
 | Parameter   | Description                                            |
 | ----------- | ------------------------------------------------------ |
 | entity\_ids | Array of up to 2000 entries of `{"id":"{adsquad_id}"}` |
 
-### Example - Fetch Multiple Ad Squads (POST)[​**](#example---fetch-multiple-ad-squads-post "Copy to clipboard")
+### Example - Fetch Multiple Ad Squads (POST)
 
-```
+```shell
 curl -X POST \
   -d '{"entity_ids":[{"id":"16274a22-81d6-49b3-a549-08e680ce72d3"},{"id":"49034f97-22b9-4370-9e13-690a041ddce2"},{"id":"97c3b4be-8bcc-4aa3-a342-cf8cb80f78f3"}]}' \
   -H "Content-Type: application/json" \
@@ -3364,7 +3318,7 @@ curl -X POST \
 
 > The above command fetches three Ad Squads and returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "1e4106cd-1fa1-4b88-a8e4-b4b9d5cef0e3",
@@ -3466,32 +3420,30 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Delete an Ad Squad[​**](#delete-an-ad-squad "Copy to clipboard")
+## Delete an Ad Squad
 
 This endpoint deletes a specific ad squad, deleted ad squads cannnot be retrieved via the API.
 
-### HTTP Request[​**](#http-request-12 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/adsquads/<ID>`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter | Description                     |
 | --------- | ------------------------------- |
 | ID        | The ID of the adsquad to delete |
 
-### Example - Ad Squad deletion[​**](#example---ad-squad-deletion "Copy to clipboard")
+### Example - Ad Squad deletion
 
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/adsquads/0633e159-0f41-4675-a0ba-224fbd70ac4d" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b00c6a00ff068aea0cfe17bd0001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010109",
@@ -3499,7 +3451,7 @@ curl -X DELETE "https://adsapi.snapchat.com/v1/adsquads/0633e159-0f41-4675-a0ba-
 }
 ```
 
-## Ad Squad sub\_request\_warnings[​**](#ad-squad-sub_request_warnings "Copy to clipboard")
+## Ad Squad sub\_request\_warnings
 
 On the 15 September 2026 we will introduce an additional attribute in the response (`sub_request_warnings`) when setting up an Ad Squad, the warning will surface in these different scenarios:
 

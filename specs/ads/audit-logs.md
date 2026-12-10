@@ -4,16 +4,16 @@ For certain entities you can retrieve change logs which allows you to see all th
 
 Entities supported right now are Campaign, AdSquad, Ad, Creative and Dynamic Templates. Change logs are only availabe from the 16 July 2019 and onwards.
 
-## Fetch the change logs for a Campaign[​**](#fetch-the-change-logs-for-a-campaign "Copy to clipboard")
+## Fetch the change logs for a Campaign
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/external_changelogs?limit=50" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5d2f4a2e00ff0b2d2797e383a20001737e616473617069736300016275696c642d32613361333938642d312d3237332d3100010126",
@@ -68,30 +68,28 @@ curl "https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/external_changelogs
 }
 ```
 
-Show more▼
-
 This endpoint retrieves the latest 50 changes to the Campaign entity.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/external_changelogs?limit=50`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter    | Default | Description |
 | ------------ | ------- | ----------- |
 | campaign\_id |         | Campaign ID |
 
-## Fetch the change logs for an AdSquad[​**](#fetch-the-change-logs-for-an-adsquad "Copy to clipboard")
+## Fetch the change logs for an AdSquad
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adsquads/{adsquad_id}/external_changelogs?limit=50" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5d2f495400ff05e47e72eb0f710001737e616473617069736300016275696c642d32613361333938642d312d3237332d310001011a",
@@ -126,26 +124,26 @@ curl "https://adsapi.snapchat.com/v1/adsquads/{adsquad_id}/external_changelogs?l
 
 This endpoint retrieves the latest 50 changes to the AdSquad entity.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adsquads/{adsquad_id}/external_changelogs?limit=50`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | adsquad\_id |         | AdSquad ID  |
 
-## Fetch the change logs for an Ad[​**](#fetch-the-change-logs-for-an-ad "Copy to clipboard")
+## Fetch the change logs for an Ad
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/ads/{ad_id}/external_changelogs?limit=50" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5d39e22900ff08cd2599670abb0001737e616473617069736300016275696c642d30633939333234362d312d3237352d300001014c",
@@ -180,26 +178,26 @@ curl "https://adsapi.snapchat.com/v1/ads/{ad_id}/external_changelogs?limit=50" \
 
 This endpoint retrieves the latest 50 changes to the Ad entity.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/ads/{ad_id}/external_changelogs?limit=50`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | ad\_id    |         | Ad ID       |
 
-## Fetch the change logs for a Creative[​**](#fetch-the-change-logs-for-a-creative "Copy to clipboard")
+## Fetch the change logs for a Creative
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/creatives/{creative_id}/external_changelogs?limit=50" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5d39de6000ff01c2268bd5c37b0001737e616473617069736300016275696c642d30633939333234362d312d3237352d300001010a",
@@ -249,30 +247,28 @@ curl "https://adsapi.snapchat.com/v1/creatives/{creative_id}/external_changelogs
 }
 ```
 
-Show more▼
-
 This endpoint retrieves the latest 50 changes to the Creative entity.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/creatives/{creative_id}/external_changelogs?limit=50`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter    | Default | Description |
 | ------------ | ------- | ----------- |
 | creative\_id |         | Creative ID |
 
-## Fetch the change logs for a Dynamic Template[​**](#fetch-the-change-logs-for-a-dynamic-template "Copy to clipboard")
+## Fetch the change logs for a Dynamic Template
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/dynamic_templates/{dynamic_template_id}/external_changelogs?limit=50" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5d39e22900ff08cd2599670abb0001737e616473617069736300016275696c642d30633939333234362d312d3237352d300001014c",
@@ -300,11 +296,11 @@ curl "https://adsapi.snapchat.com/v1/dynamic_templates/{dynamic_template_id}/ext
 
 This endpoint retrieves the latest 50 changes to the Dynamic Template entity.
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/dynamic_templates/{dynamic_template_id}/external_changelogs?limit=50`
 
-### Parameters[​**](#parameters-4 "Copy to clipboard")
+### Parameters
 
 | Parameter             | Default | Description         |
 | --------------------- | ------- | ------------------- |

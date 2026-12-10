@@ -2,7 +2,7 @@
 
 Website Custom Audiences require that you have the Snap Pixel installed on your website, or that you are passing back the equivalent information via the Snapchat Conversions API. This audience is event-based and constructed out of Snapchatters who have triggered the corresponding events on your website, it's updated dynamically as Snapchatters trigger events over time.
 
-## Attributes[​**](#attributes "Copy to clipboard")
+## Attributes
 
 | Attribute           | Description                                                | Required | Possible Values                      |
 | ------------------- | ---------------------------------------------------------- | -------- | ------------------------------------ |
@@ -62,11 +62,11 @@ Website Custom Audiences require that you have the Snap Pixel installed on your 
   * CUSTOM\_EVENT\_4
   * CUSTOM\_EVENT\_5
 
-## Example request[​**](#example-request "Copy to clipboard")
+## Example request
 
 In this example an audience is created out of Snapchatters that have triggered a PURCHASE or START\_CHECKOUT event in the past 99 days.
 
-```
+```text
 curl -X POST 'https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments' \
 --header 'Authorization: Bearer meowmeowmeow' \
 --header 'Content-Type: application/json' \

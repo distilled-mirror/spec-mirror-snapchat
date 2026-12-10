@@ -2,9 +2,9 @@
 
 This section covers metrics for Profile Content.
 
-These stats endpoints are also available publicly. Try prefixing them with `/public` (e.g., `/public/v1/public_profiles/{profile_id}/stats`) to see publicly available metrics.
+> **Tip:** These stats endpoints are also available publicly. Try prefixing them with `/public` (e.g., `/public/v1/public_profiles/{profile_id}/stats`) to see publicly available metrics.
 
-## Profile Stats[​**](#profile-stats "Copy to clipboard")
+## Profile Stats
 
 The profile stats endpoint is a single endpoint to retrieve stats for all assets related to a profile. This includes the Profile, Lenses, Stories and Saved Stories. The API can also retrieve stats for different granularities and supports multiple different breakdowns. This endpoint retrieves all available stats for a profile.
 
@@ -12,7 +12,7 @@ The profile stats endpoint is a single endpoint to retrieve stats for all assets
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stats
 ```
 
@@ -82,14 +82,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stats
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stats" \
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "ecfe244d-0b1b-4787-9919-4ee7dd275a0a",
   "request_status": "SUCCESS",
@@ -146,19 +146,21 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stats" \
 }
 ```
 
-Show more▼
-
 **API Usage** This API can be used to
 
 * Read lifetime stats of a profile : [https://businessapi.snapchat.com/v1/public\_profiles/{profile\_Id}/stats](https://businessapi.snapchat.com/v1/public_profiles/%7Bprofile_Id%7D/stats)
 * Read lifetime stats of all assets of a specific type under a profile by specifying the assetType parameter. For example, if assetType=LENS is specified in the request, then the response contains stats of all the lenses under the profile : [https://businessapi.snapchat.com/v1/public\_profiles/{profile\_Id}/stats?assetType=\[](https://businessapi.snapchat.com/v1/public_profiles/%7Bprofile_Id%7D/stats?assetType=%5B) LENS /STORY / SAVED\_STORY ]
 * Get daily or total stats within a specified start and end date. If granularity=DAY is provided in the request, then the response contains separate stats for each day : [https://businessapi.snapchat.com/v1/public\_profiles/{profile\_Id}/stats?startTime=yyyy-mm-ddT00:00:00Z\&endTime=yyyy-mm-ddT00:00:00Z\&granularity=\[](https://businessapi.snapchat.com/v1/public_profiles/%7Bprofile_Id%7D/stats?startTime=yyyy-mm-ddT00:00:00Z\&endTime=yyyy-mm-ddT00:00:00Z\&granularity=%5B) TOTAL / DAY ]
 
-Profile-level metrics do not update when an underlying asset is deleted. E.g., total `SAVED_STORY_VIEWS` on the profile will *not* be reduced if a saved story is deleted.
+> **Info:** Profile-level metrics do not update when an underlying asset is deleted. E.g., total `SAVED_STORY_VIEWS` on the profile will *not* be reduced if a saved story is deleted.
 
 **Retrieving specific Metrics** If you would like to retrieve just a few specific metrics, then you can provide the fields parameter with a comma separated list of all metrics that are needed.<br />E.g.: [https://businessapi.snapchat.com/v1/public\_profiles/{profile\_Id}/stats?fields=VIEWS,STORY\_VIEWS,LENS\_UNIQUES](https://businessapi.snapchat.com/v1/public_profiles/%7Bprofile_Id%7D/stats?fields=VIEWS,STORY_VIEWS,LENS_UNIQUES)
 
 Please refer to the Metrics section for all the fields, their descriptions and supported asset types for each metric.
+
+If the fields parameter includes a field that is not listed in the Metrics section, or is not supported for the requested asset type, the request fails with a validation error (invalid field) and no stats are returned. Unsupported fields are never silently omitted from the response.
+
+> **Warning:** This applies to `RETURNING_USER_RATE`, `RETURNING_USER_COUNT` and `RETURNING_USER_RATE_PERCENTILE`, which are not listed in the Metrics section. Previously, if one of these fields was included in the fields parameter, it was ignored and the remaining fields were returned. Such a request now fails with a validation error (invalid field). If your integration passes these fields explicitly, remove them from the fields parameter. Requests that omit the fields parameter are unaffected.
 
 **Breakdown Dimensions** Stats can be broken down into dimensions using the breakdownDimensions parameter. The breakdownDimensions parameter accepts a comma separated list of dimensions. Example : [https://businessapi.snapchat.com/v1/public\_profiles/{profile\_Id}/stats?breakdownDimensions=AGE,AGE\_GENDER,COUNTRY](https://businessapi.snapchat.com/v1/public_profiles/%7Bprofile_Id%7D/stats?breakdownDimensions=AGE,AGE_GENDER,COUNTRY)
 
@@ -174,7 +176,7 @@ If you want the audience breakdown by country you can provide "breakdown\_dimens
 
 The next page of lens stats can be requested by specifying the cursor parameter in the request : [https://businessapi.snapchat.com/v1/public\_profiles/{profile\_Id}/stats?assetType=LENS\&limit=2\&cursor=c9dd5567-975a-4e1e-9415-559b821d7ba9](https://businessapi.snapchat.com/v1/public_profiles/%7Bprofile_Id%7D/stats?assetType=LENS\&limit=2\&cursor=c9dd5567-975a-4e1e-9415-559b821d7ba9)
 
-## Saved Story Stats[​**](#saved-story-stats "Copy to clipboard")
+## Saved Story Stats
 
 This endpoint retrieves all available stats for a saved story.
 
@@ -182,7 +184,7 @@ This endpoint retrieves all available stats for a saved story.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories/{id}/stats
 ```
 
@@ -256,14 +258,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories/{
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories/{id}/stats" \
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "ecfe244d-0b1b-4787-9919-4ee7dd275a0a",
   "request_status": "SUCCESS",
@@ -320,9 +322,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_sto
 }
 ```
 
-Show more▼
-
-## Story Stats[​**](#story-stats "Copy to clipboard")
+## Story Stats
 
 This endpoint retrieves all available stats for a story.
 
@@ -330,7 +330,7 @@ This endpoint retrieves all available stats for a story.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories/{id}/stats
 ```
 
@@ -355,7 +355,7 @@ We **highly recommend** including `created_at` and `ended_at` <!-- -->in the req
 
 To get the `created_at` and `ended_at` values, first [get the profileʼs stories](./ProfileAssetManagement#stories). In the response, each story has a `created_at` and `ended_at` timestamp, which can be used to get the storyʼs stats:
 
-```
+```text
 GET https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories
 
 {
@@ -439,14 +439,14 @@ Without `created_at` and `ended_at`, the stats request may timeout for popular p
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories/{id}/stats" \
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "ecfe244d-0b1b-4787-9919-4ee7dd275a0a",
   "request_status": "SUCCESS",
@@ -503,9 +503,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories/{
 }
 ```
 
-Show more▼
-
-## Spotlight Stats[​**](#spotlight-stats "Copy to clipboard")
+## Spotlight Stats
 
 This endpoint retrieves all available stats for a spotlight.
 
@@ -513,7 +511,7 @@ This endpoint retrieves all available stats for a spotlight.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{id}/stats
 ```
 
@@ -587,14 +585,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{id}
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{id}/stats" \
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "ecfe244d-0b1b-4787-9919-4ee7dd275a0a",
   "request_status": "SUCCESS",
@@ -651,9 +649,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlight
 }
 ```
 
-Show more▼
-
-## Snap Stats[​**](#snap-stats "Copy to clipboard")
+## Snap Stats
 
 This endpoint retrieves all available stats for a Snap by its Snap id. The creator who owns the Snap is resolved from the Snap itself, so you only need the Snap id — you do not need to know the creator's profile id.
 
@@ -663,13 +659,11 @@ Access is granted when any of the following holds for the caller: they own the S
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/snaps/{id}/stats
 ```
 
-Deprecated path
-
-The previous path `GET /v1/public_profiles/{profile_id}/snaps/{id}/stats` still works but is **deprecated**. Its `{profile_id}` path segment is overloaded (it could refer to either the creator who owns the Snap or the brand accessing it) and is no longer required, since the creator is resolved from the Snap. Prefer `GET /v1/snaps/{id}/stats` and, when accessing a Snap shared with your brand, pass the `brand_profile_id` query parameter. When calling the deprecated path, its `{profile_id}` is treated as `brand_profile_id`.
+> **Note:** The previous path `GET /v1/public_profiles/{profile_id}/snaps/{id}/stats` still works but is **deprecated**. Its `{profile_id}` path segment is overloaded (it could refer to either the creator who owns the Snap or the brand accessing it) and is no longer required, since the creator is resolved from the Snap. Prefer `GET /v1/snaps/{id}/stats` and, when accessing a Snap shared with your brand, pass the `brand_profile_id` query parameter. When calling the deprecated path, its `{profile_id}` is treated as `brand_profile_id`.
 
 **Parameters**
 
@@ -683,9 +677,7 @@ The previous path `GET /v1/public_profiles/{profile_id}/snaps/{id}/stats` still 
 | startTime          | O        | Start time of the stats. Required if granularity is not LIFETIME Input format : yyyy-mm-ddT00:00:00 Request Validation : String Should be in UTC yyyy-mm-ddT00:00:00 Start time must be within the past 90 days. end\_time - start\_time should be greater than 0                                                                            |                                                          |
 | endTime            | O        | End time of the stats Required if granularity is not LIFETIME Input format : yyyy-mm-ddT00:00:00 Request Validation : String Should be in UTC yyyy-mm-ddT00:00:00 End time must be within the past 90 days. end\_time - start\_time should be greater than 0                                                                                 |                                                          |
 
-Deprecated parameter
-
-`profile_id` (previously a required path segment) is **deprecated** in favor of `brand_profile_id`. It is retained only for backward compatibility with the deprecated path above.
+> **Note:** `profile_id` (previously a required path segment) is **deprecated** in favor of `brand_profile_id`. It is retained only for backward compatibility with the deprecated path above.
 
 **Not found responses**
 
@@ -696,14 +688,14 @@ This endpoint returns `404` (`RESOURCE_NOT_FOUND`) in two distinct cases, distin
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/snaps/{id}/stats" \
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "4a7f9b8c-1234-5678-abcd-9876543210ef",
   "request_status": "SUCCESS",
@@ -1012,9 +1004,7 @@ curl "https://businessapi.snapchat.com/v1/snaps/{id}/stats" \
 }
 ```
 
-Show more▼
-
-## Earnings[​**](#earnings "Copy to clipboard")
+## Earnings
 
 This endpoint retrieves a creator's daily earnings for a profile over a date range. Each row is one day's earning from one source. The date range selects earnings by the UTC day they were recorded, so a row's `earned_date` can be earlier than `start_date`. The creator who owns the profile can read its earnings through an access token issued on the creator's behalf. A user with the Manager role on the profile, or with the Admin role on the organization that owns the profile, can also read them. Other callers receive a permission error.
 
@@ -1022,7 +1012,7 @@ This endpoint retrieves a creator's daily earnings for a profile over a date ran
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/earnings
 ```
 
@@ -1061,14 +1051,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/earnings
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/earnings?start_date=2026-06-01&end_date=2026-06-07&limit=2" \
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "5f1c2a8e-3b7d-4c11-9a2e-6d0f8b9e4c21",
   "request_status": "SUCCESS",
@@ -1096,7 +1086,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/earnings?
 }
 ```
 
-## Core Metrics[​**](#core-metrics "Copy to clipboard")
+## Core Metrics
 
 | Field Name                            | Is Public | Field Description                                                                                                                                                   |
 | ------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -1167,7 +1157,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/earnings?
 | SPOTLIGHT\_SHARES                     | Y         | Number of times a spotlight has been shared                                                                                                                         |
 | SPOTLIGHT\_SUBSCRIBERS\_GAINED        |           | Incremental spotlight subscribers gained - only available at TOTAL & DAILY granularity - PLACEMENT LEVEL ONLY INSIGHTS                                              |
 
-## Combined Metrics[​**](#combined-metrics "Copy to clipboard")
+## Combined Metrics
 
 | **Metric Name**                       | **Description**                                                                     |
 | ------------------------------------- | ----------------------------------------------------------------------------------- |
@@ -1186,7 +1176,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/earnings?
 | SAVED\_STORY\_SNAP\_COMBINED\_VIEWS   | The combined value of SAVED\_STORY\_SNAP\_PAID\_VIEWS and SAVED\_STORY\_SNAP\_VIEWS |
 | SAVED\_STORY\_SNAP\_COMBINED\_UNIQUES | The combined value of SAVED\_STORY\_SNAP\_PAID\_UNIQUES and SAVED\_STORY\_UNIQUES   |
 
-## Metrics By Asset Type[​**](#metrics-by-asset-type "Copy to clipboard")
+## Metrics By Asset Type
 
 | Field Name                            | PROFILE | STORY | SAVED\_STORY | SNAP | LENS | SPOTLIGHT |
 | ------------------------------------- | ------- | ----- | ------------ | ---- | ---- | --------- |
@@ -1270,7 +1260,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/earnings?
 | SPOTLIGHT\_SHARES                     |         |       |              |      | X    | X         |
 | SPOTLIGHT\_SUBSCRIBERS\_GAINED        |         |       |              |      | X    | X         |
 
-## Metrics and Supported Granularities[​**](#metrics-and-supported-granularities "Copy to clipboard")
+## Metrics and Supported Granularities
 
 The following table lists any metric not supported with a particular granularity.
 

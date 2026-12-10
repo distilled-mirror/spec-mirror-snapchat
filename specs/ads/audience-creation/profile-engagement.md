@@ -4,7 +4,7 @@ Profile Engagement audiences allow brands to target users based on their engagem
 
 Profile Engagement audiences require an active AD\_LEVEL partnership with the creator. See<!-- --> <!-- -->[Partnership Setup](/marketing-api/Creator-Ads/PartnershipSetup.md) <!-- -->for establishing creator relationships.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                  | Description                                    | Required  | Possible Values                    |
 | -------------------------- | ---------------------------------------------- | --------- | ---------------------------------- |
@@ -17,7 +17,7 @@ Profile Engagement audiences require an active AD\_LEVEL partnership with the cr
 | status                     | Status of the segment                          | Read Only | ACTIVE, PENDING                    |
 | targetable\_status         | Status of whether this segment can be targeted | Read Only | NOT\_READY, TOO\_FEW\_USERS, READY |
 
-### Creation Spec[​**](#creation-spec "Copy to clipboard")
+### Creation Spec
 
 | Attribute           | Description                                 | Required | Possible Values       |
 | ------------------- | ------------------------------------------- | -------- | --------------------- |
@@ -25,16 +25,16 @@ Profile Engagement audiences require an active AD\_LEVEL partnership with the cr
 | source\_profile\_id | The creator's Public Profile ID             | R        | UUID                  |
 | retention\_in\_days | Optional retention override                 | O        | Integer (days)        |
 
-#### Engagement Types[​**](#engagement-types "Copy to clipboard")
+#### Engagement Types
 
 | Type        | Description                                                                                           |
 | ----------- | ----------------------------------------------------------------------------------------------------- |
 | SUBSCRIBERS | All users who follow/subscribe to the creator's Public Profile                                        |
 | ENGAGERS    | Users who viewed, interacted with, or engaged with the creator's content (Stories, Spotlight, Lenses) |
 
-## Create a Profile Engagement Audience[​**](#create-a-profile-engagement-audience "Copy to clipboard")
+## Create a Profile Engagement Audience
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -55,7 +55,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "57e18036000733c0f1abd670",
@@ -91,19 +91,19 @@ Profile Engagement audiences require an AD\_LEVEL partnership with the creator. 
 
 for establishing partnerships.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Prerequisites[​**](#prerequisites "Copy to clipboard")
+## Prerequisites
 
-### Active AD\_LEVEL Partnership Required[​**](#active-ad_level-partnership-required "Copy to clipboard")
+### Active AD\_LEVEL Partnership Required
 
 Before creating Profile Engagement audiences, you must:
 
@@ -118,14 +118,14 @@ Before creating Profile Engagement audiences, you must:
 
 **To verify partnership status:**
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/public_profiles/{profile_id}/ad_partner_profiles" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 The creator must appear in the response with `partnership_status: "ACCEPTED"` before you can create audiences from their profile.
 
-## Minimum Audience Size[​**](#minimum-audience-size "Copy to clipboard")
+## Minimum Audience Size
 
 Profile Engagement audiences must meet minimum size thresholds to be targetable:
 
@@ -136,7 +136,7 @@ Profile Engagement audiences must meet minimum size thresholds to be targetable:
 
 If a creator's audience is below 1,000 users, the segment will have targetable\_status: TOO\_FEW\_USERS and cannot be used for ad targeting. However, it can still be used as a seed for lookalike audiences.
 
-## Segment Status[​**](#segment-status "Copy to clipboard")
+## Segment Status
 
 | Status  | Description              |
 | ------- | ------------------------ |
@@ -149,11 +149,11 @@ If a creator's audience is below 1,000 users, the segment will have targetable\_
 | TOO\_FEW\_USERS   | This segment doesn't have enough users to target (< 1,000) |
 | READY             | Segment is ready to target                                 |
 
-## Example: Targeting Engagers[​**](#example-targeting-engagers "Copy to clipboard")
+## Example: Targeting Engagers
 
 To target users who have engaged with a creator's content (Stories, Spotlight, Lenses):
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -172,16 +172,16 @@ curl -X POST \
   "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments"
 ```
 
-## Get All Audience Segments[​**](#get-all-audience-segments "Copy to clipboard")
+## Get All Audience Segments
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "57ae554a00ff0487459c8ac85c",
@@ -211,21 +211,21 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments" \
 
 This endpoint retrieves all audience segments within a specified ad account, including Profile Engagement segments.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Using Profile Engagement as Lookalike Seeds[​**](#using-profile-engagement-as-lookalike-seeds "Copy to clipboard")
+## Using Profile Engagement as Lookalike Seeds
 
 Profile Engagement audiences can be used as seed segments for [Lookalike Audiences](/marketing-api/Ads-API/audience-creation/lookalikes.md).
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -247,9 +247,9 @@ curl -X POST \
 
 See [Lookalike Audiences](/marketing-api/Ads-API/audience-creation/lookalikes.md) for full documentation.
 
-## Additional Notes[​**](#additional-notes "Copy to clipboard")
+## Additional Notes
 
-### Automatic Audience Refresh[​**](#automatic-audience-refresh "Copy to clipboard")
+### Automatic Audience Refresh
 
 Profile Engagement audiences automatically update as the creator's follower base changes:
 
@@ -257,7 +257,7 @@ Profile Engagement audiences automatically update as the creator's follower base
 * When users engage with new content, they're added to ENGAGERS audiences
 * The `retention_in_days` parameter controls how long users remain in the audience
 
-### Partnership Expiration Impact[​**](#partnership-expiration-impact "Copy to clipboard")
+### Partnership Expiration Impact
 
 If the AD\_LEVEL partnership with the creator expires:
 
@@ -268,7 +268,7 @@ If the AD\_LEVEL partnership with the creator expires:
 
 **Recommendation:** Monitor partnership `expires_at` timestamps and renew partnerships before expiration. See [Partnership Setup - Managing Partnerships](/marketing-api/Creator-Ads/PartnershipSetup.md#managing-partnerships).
 
-### Audience Sizing Considerations[​**](#audience-sizing-considerations "Copy to clipboard")
+### Audience Sizing Considerations
 
 | Factor                 | Impact on Size                                 |
 | ---------------------- | ---------------------------------------------- |
@@ -276,7 +276,7 @@ If the AD\_LEVEL partnership with the creator expires:
 | Retention window       | Longer windows = larger engager audiences      |
 | Geographic targeting   | Country restrictions reduce available audience |
 
-## Related Documentation[​**](#related-documentation "Copy to clipboard")
+## Related Documentation
 
 * [Creator Audience Targeting](/marketing-api/Creator-Ads/AudienceTargeting.md) — Complete implementation guide for Profile Engagement audiences
 * [Partnership Setup](/marketing-api/Creator-Ads/PartnershipSetup.md) — How to establish AD\_LEVEL partnerships
@@ -284,7 +284,7 @@ If the AD\_LEVEL partnership with the creator expires:
 * [Lookalike Audiences](/marketing-api/Ads-API/audience-creation/lookalikes.md) — Expand reach using Profile Engagement as seeds
 * [Ad Partnerships](/marketing-api/Creator-Ads/AdPartnerships.md) — Run ads as creator's profile
 
-## Error Handling[​**](#error-handling "Copy to clipboard")
+## Error Handling
 
 Common errors when creating Profile Engagement audiences:
 

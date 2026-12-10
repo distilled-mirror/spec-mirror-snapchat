@@ -2,20 +2,20 @@
 
 Snap Pixel provides an entity that advertisers can use to build a correlation between the ads that the users viewed and the conversions that happened on advertiser's website.
 
-## Create a Pixel[​**](#create-a-pixel "Copy to clipboard")
+## Create a Pixel
 
 You can create a Snap Pixel for your Ad Account on [Ad Manager](https://ads.snapchat.com/)
 
-## Get the Pixel associated with an Ad Account[​**](#get-the-pixel-associated-with-an-ad-account "Copy to clipboard")
+## Get the Pixel associated with an Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/pixels" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5a0253c100ff013af0e5dd11d40001737e616473617069736300016275696c642d61306563656639392d312d3131392d3300010124",
@@ -39,26 +39,26 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/pixels" \
 
 This endpoint retrieves the pixel associated with the specified Ad Account.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/pixels`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Get all Pixels under an Organization[​**](#get-all-pixels-under-an-organization "Copy to clipboard")
+## Get all Pixels under an Organization
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/organizations/{organization_id}/pixels" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5a0253c100ff013af0e5dd11d40001737e616473617069736300016275696c642d61306563656639392d312d3131392d3300010124",
@@ -82,30 +82,30 @@ curl "https://adsapi.snapchat.com/v1/organizations/{organization_id}/pixels" \
 
 This endpoint retrieves all pixels associated with the specified Organization.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/{organization_id}/pixels`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter        | Description                |
 | ---------------- | -------------------------- |
 | organization\_id | The ID of the organization |
 
-## Implementing the Snap Pixel[​**](#implementing-the-snap-pixel "Copy to clipboard")
+## Implementing the Snap Pixel
 
 Please check [Business Help Center](https://businesshelp.snapchat.com/en-US/article/snap-pixel) for steps to implement the pixel on your website.
 
-## Get a Specific Pixel[​**](#get-a-specific-pixel "Copy to clipboard")
+## Get a Specific Pixel
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/pixels/sf6f3815-3527-49e3-a5a7-b9681b31daf4" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5a025dac00ff011af30b6a01d00001737e616473617069736300016275696c642d61306563656639392d312d3131392d3300010162",
@@ -129,19 +129,19 @@ curl "https://adsapi.snapchat.com/v1/pixels/sf6f3815-3527-49e3-a5a7-b9681b31daf4
 
 This endpoint retrieves a pixel associated with a specific Ad Account.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/pixels/<PIXEL_ID>`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter | Description                     |
 | --------- | ------------------------------- |
 | ID        | The ID of the Pixel to retrieve |
 
-## Update a Pixel - Organization level[​**](#update-a-pixel---organization-level "Copy to clipboard")
+## Update a Pixel - Organization level
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -151,7 +151,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "589a3df500ff035b6c6fefa6340001737e616473617069736300016275696c642d62666138636139332d312d33392d3400010123",
@@ -182,7 +182,7 @@ curl -X PUT \
 
 This endpoint retrieves a pixel associated with a specific Organization.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute        | Description       | Required | Possible Values |
 | ---------------- | ----------------- | -------- | --------------- |
@@ -190,25 +190,25 @@ This endpoint retrieves a pixel associated with a specific Organization.
 | name             | Name of the Pixel | R        |                 |
 | organization\_id | Organization ID   | R        |                 |
 
-### Attributes that can be updated[​**](#attributes-that-can-be-updated "Copy to clipboard")
+### Attributes that can be updated
 
 | Attribute | Description       |
 | --------- | ----------------- |
 | name      | Name of the Pixel |
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/organizations/{{organization_id}}/pixels`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Update a Pixel - Ad Account level[​**](#update-a-pixel---ad-account-level "Copy to clipboard")
+## Update a Pixel - Ad Account level
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -218,7 +218,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "589a3df500ff035b6c6fefa6340001737e616473617069736300016275696c642d62666138636139332d312d33392d3400010123",
@@ -244,7 +244,7 @@ curl -X PUT \
 
 This endpoint will update a specified pixel.
 
-### Attributes[​**](#attributes-1 "Copy to clipboard")
+### Attributes
 
 | Attribute       | Description       | Required | Possible Values |
 | --------------- | ----------------- | -------- | --------------- |
@@ -252,27 +252,27 @@ This endpoint will update a specified pixel.
 | name            | Name of the Pixel | R        |                 |
 | ad\_account\_id | Ad Account ID     | R        |                 |
 
-### Attributes that can be updated[​**](#attributes-that-can-be-updated-1 "Copy to clipboard")
+### Attributes that can be updated
 
 | Attribute | Description       |
 | --------- | ----------------- |
 | name      | Name of the Pixel |
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/adaccounts/{{ad_account_id}}/pixels`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Associate a Pixel to an Ad Squad[​**](#associate-a-pixel-to-an-ad-squad "Copy to clipboard")
+## Associate a Pixel to an Ad Squad
 
 To track conversions, the pixel\_id parameter must be set in the Ad Squad creation call.
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adsquads": [{"name": "Ad Squad with Pixel", "status": "PAUSED", "campaign_id": "84dc65d7-2745-45c3-a2b7-2d616dbb7fff", "type": "SNAP_ADS", "placement": "SNAP_ADS", "billing_event": "IMPRESSION", "bid_micro": "5000000", "daily_budget_micro": "100000000", "start_time": "2017-03-31T15:00:00.444-07:00", "end_time": "2017-04-30T12:16:17.444-07:00", "optimization_goal": "IMPRESSIONS", "targeting": {"regulated_content": false, "geos": [{"country_code": "us"}]}, "pixel_id": "6c9d82ca-4a3a-4391-98ba-0317a8471233"}]}' \
@@ -281,7 +281,7 @@ curl -X POST -H "Content-Type: application/json" \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "58e8246700ff03be1041ca773d0001737e616473617069736300016275696c642d39663230313762372d312d35362d3300010111",
@@ -318,36 +318,34 @@ curl -X POST -H "Content-Type: application/json" \
 }
 ```
 
-Show more▼
-
-## Conversion Event Stats[​**](#conversion-event-stats "Copy to clipboard")
+## Conversion Event Stats
 
 For conversion metrics and reporting endpoints for campaigns, Ad Squads, and ads, see [Measurement](/marketing-api/Ads-API/measurement.md#conversion-event-stats).
 
-## Get Pixel Domains[​**](#get-pixel-domains "Copy to clipboard")
+## Get Pixel Domains
 
 This endpoint retrieves the domains that have fired the pixel in the past 7 days.
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/pixels/{pixel-id}/domains/stats`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | pixel-id  |         | Pixel ID    |
 
-### Example - Get Pixel Domains[​**](#example---get-pixel-domains "Copy to clipboard")
+### Example - Get Pixel Domains
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/pixels/57ad1ad-600076e-58fa375-e19284/domains/stats" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "59b1e63000ff0aeee681bf3ac50001737e616473617069736300016275696c642d64333736306564362d312d39382d3100010123",
@@ -383,23 +381,21 @@ curl "https://adsapi.snapchat.com/v1/pixels/57ad1ad-600076e-58fa375-e19284/domai
 }
 ```
 
-Show more▼
-
-## Get Pixel Stats for a specific domain[​**](#get-pixel-stats-for-a-specific-domain "Copy to clipboard")
+## Get Pixel Stats for a specific domain
 
 This endpoint retrieves the pixel stats for a specified domain. You can retrieve stats for a specific domain looking back 28 days from current time.
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/pixels/{pixel-id}/stats`
 
-### Parameters[​**](#parameters-4 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | pixel-id  |         | Pixel ID    |
 
-### Query Parameters[​**](#query-parameters "Copy to clipboard")
+### Query Parameters
 
 | Query Parameter | Description                                | Required | Possible Values                      |
 | --------------- | ------------------------------------------ | -------- | ------------------------------------ |
@@ -409,16 +405,16 @@ This endpoint retrieves the pixel stats for a specified domain. You can retrieve
 | domain          | Domain name                                | Yes      | Valid domain name                    |
 | fields          | Comma-separated list of fields to retrieve | Yes      | EVENT\_TYPE, OS\_TYPE, BROWSER\_TYPE |
 
-### Example - Get Pixel Stats[​**](#example---get-pixel-stats "Copy to clipboard")
+### Example - Get Pixel Stats
 
-```
+```shell
 curl "https://adsapi.snapchat.com//v1/pixels/57ad1ad-600076e-58fa375-e19284/stats?start_time=2017-08-31T18:00:00.000-07:00&end_time=2017-09-07T18:00:00.000-07:00&granularity=DAY&domain=abc.snapchat.com&fields=event_type,os_type,browser_type" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "59b1eac600ff088c614606e13d0001737e616473617069736300016275696c642d64333736306564362d312d39382d3100010157",
@@ -509,5 +505,3 @@ curl "https://adsapi.snapchat.com//v1/pixels/57ad1ad-600076e-58fa375-e19284/stat
     ]
 }
 ```
-
-Show more▼

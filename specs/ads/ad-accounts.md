@@ -2,7 +2,7 @@
 
 An Ad Account is owned by an *Organization* and contains *Ad Campaigns*. Ad Accounts have one or more *Funding Sources* (Credit card, Paypal, Lines of Credit etc).
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                    | Description                                                                                                                                                                                                                                                    | Required  | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -27,9 +27,9 @@ An Ad Account is owned by an *Organization* and contains *Ad Campaigns*. Ad Acco
 
 Ad Accounts need to conform to certain attributes given their intended use (political advertising, ads aimed at credit, housing employment, ad agencies representing clients in France), not conforming to these requirements may result in the Ad Account being suspended.<!-- -->
 
-## Create an Ad Account[​**](#create-an-ad-account "Copy to clipboard")
+## Create an Ad Account
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adaccounts": [{"name": "Example Ad Account","type": "PARTNER","status": "ACTIVE","organization_id": "7fdeefec-f502-4ca8-9a84-6411e0a51058","funding_source_ids": ["6ca1687a-f2b4-437d-8554-a85403a714c5"],"currency": "USD","billing_type": "IO","billing_center_id": "9b8db2a8-2b48-42f0-858a-88901a782b27","lifetime_spend_cap_micro": "200000000000","timezone": "America\/Los_Angeles","advertiser": "Example Advertiser Inc"}]}' \
@@ -38,7 +38,7 @@ curl -X POST -H "Content-Type: application/json" \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5e7b42c900ff0e76f111031c2c0001737e616473617069736300016275696c642d62313763613636652d312d3333372d3200010122",
@@ -84,26 +84,26 @@ This endpoint creates an Ad Account within the specified Organization. When sett
   * The attribute `client_based_in_country` needs to be set to `fr`
   * The attribute `agency_client_metadata` needs to be set using the attributes `name`, `email`, `address_line_1` , `city`, `administrative_district_level_1`, `country`, `zipcode` and `tax_id`
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/organizations/{organization_id}/adaccounts`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Get All Ad Accounts[​**](#get-all-ad-accounts "Copy to clipboard")
+## Get All Ad Accounts
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/organizations/{organization_id}/adaccounts" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b0015e00ff07d5c0c38928ad0001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010107",
@@ -144,30 +144,28 @@ curl "https://adsapi.snapchat.com/v1/organizations/{organization_id}/adaccounts"
 }
 ```
 
-Show more▼
-
 This endpoint retrieves all ad accounts for the specified Organization.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/{organization-id}/adaccounts`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Get a Specific Ad Account[​**](#get-a-specific-ad-account "Copy to clipboard")
+## Get a Specific Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b0021900ff06bbfeb44f77240001737e616473617069736300016275696c642d35396264653638322d312d31312d370001010e",
@@ -194,19 +192,19 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d226636
 
 This endpoint retrieves a specific Ad Account.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description                                 |
 | --------------- | ------------------------------------------- |
 | ad\_account\_id | Ad Account ID of the ad account to retrieve |
 
-## Update Ad Account[​**](#update-ad-account "Copy to clipboard")
+## Update Ad Account
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -216,7 +214,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5eac3e0c00ff07836d9acd3b2a0001737e616473617069736300016275696c642d38653566343030352d312d3334382d3000010137",
@@ -253,7 +251,7 @@ An increase to `lifetime_spend_cap_micro` can fail with `E38301`. See [Update an
 
 IMPORTANT! The API expects the entire object when updating any fields. Omitting attributes that have default values will reset those attributes to the default.
 
-### Attributes that can be updated[​**](#attributes-that-can-be-updated "Copy to clipboard")
+### Attributes that can be updated
 
 | Attribute                                 | Required |
 | ----------------------------------------- | -------- |
@@ -268,19 +266,19 @@ IMPORTANT! The API expects the entire object when updating any fields. Omitting 
 | client\_based\_in\_country                | O        |
 | agency\_client\_metadata                  | O        |
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/organizations/{organization_id}/adaccounts`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter        | Description                                                         |
 | ---------------- | ------------------------------------------------------------------- |
 | organization\_id | Organization ID of the Organization to which the Ad Account belongs |
 
-## Update an Ad Account's Lifetime Spend Cap[​**](#update-an-ad-accounts-lifetime-spend-cap "Copy to clipboard")
+## Update an Ad Account's Lifetime Spend Cap
 
-```
+```shell
 curl -X PUT \
   -H 'Authorization: Bearer meowmeowmeow' \
   -H 'Content-Type: application/json' \
@@ -291,7 +289,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b0021900ff06bbfeb44f77240001737e616473617069736300016275696c642d35396264653638322d312d31312d370001010e",
@@ -321,15 +319,15 @@ This endpoint updates the Lifetime Spend Limit of a specific ad account, this ca
 
 An ad account can have a limit on how many times you can increase `lifetime_spend_cap_micro` in a rolling 24-hour window. If an increase would exceed the limit, the ad account's `sub_request_error_reason` contains error code `E38301`. Wait 24 hours after the rejection before retrying.
 
-## Assign Funding Source[​**](#assign-funding-source "Copy to clipboard")
+## Assign Funding Source
 
 Assigning funding sources to ad accounts can be done in [Business Manager](https://businesshelp.snapchat.com/s/article/payment-methods?language=en_US#SwitchPayment). Please reach out to your partner manager for further assistance.
 
-## Ad Account creation - Example 1[​**](#ad-account-creation---example-1 "Copy to clipboard")
+## Ad Account creation - Example 1
 
-### Ad Account - Used for Political advertising[​**](#ad-account---used-for-political-advertising "Copy to clipboard")
+### Ad Account - Used for Political advertising
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adaccounts": [{"name": "Votes for Dogs Account","type": "PARTNER","organization_id": "8fdeefec-f502-4ca8-9a84-6411e0a51053","funding_source_ids": ["5ca1687a-f2b4-437d-8554-a85403a714c5"],"currency": "GBP","timezone": "Europe/London","advertiser_organization_id": "8fdeefec-f502-4ca8-9a84-6411e0a51053","billing_center_id": "8b8db2a8-2b48-42f0-858a-88901a782b27","billing_type": "REVOLVING","agency_representing_client": false,"client_paying_invoices": false,"paying_advertiser_name": "The Pugs & Poodle Alliance","regulations": {"restricted_delivery_signals": false}}]}' \
@@ -338,7 +336,7 @@ curl -X POST -H "Content-Type: application/json" \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5eac0cdb00ff06d4845e8997c40001737e616473617069736300016275696c642d38653566343030352d312d3334382d300001015f",
@@ -373,11 +371,11 @@ curl -X POST -H "Content-Type: application/json" \
 
 This request creates an Ad account that will be used for Political or Advocacy Ads, it contains the attribute `paying_advertiser_name`.
 
-## Ad Account creation - Example 2[​**](#ad-account-creation---example-2 "Copy to clipboard")
+## Ad Account creation - Example 2
 
-### Ad Account - Used for Credit, Housing, Employment Ads[​**](#ad-account---used-for-credit-housing-employment-ads "Copy to clipboard")
+### Ad Account - Used for Credit, Housing, Employment Ads
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adaccounts": [{"name": "Account for Credit Housing Employment Ads","type": "PARTNER","organization_id": "8fdeefec-f502-4ca8-9a84-6411e0a51053","funding_source_ids": ["5ca1687a-f2b4-437d-8554-a85403a714c5"],"currency": "EUR","timezone": "Europe/Paris","advertiser_organization_id": "8fdeefec-f502-4ca8-9a84-6411e0a51053","billing_center_id": "8b8db2a8-2b48-42f0-858a-88901a782b27","billing_type": "REVOLVING","agency_representing_client": false,"client_paying_invoices": false,"regulations": {"restricted_delivery_signals": true}}]}' \
@@ -386,7 +384,7 @@ curl -X POST -H "Content-Type: application/json" \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5eac0e1600ff0abfa792ff005a320001737e616473617069736300016275696c642d38653566343030352d312d3334382d3000010153",
@@ -420,11 +418,11 @@ curl -X POST -H "Content-Type: application/json" \
 
 This request creates an Ad account that can be used for housing, credit and employment ads, the `restricted_delivery_signals` within the `regulations` attribute has been set to `true`.
 
-## Ad Account creation - Example 3[​**](#ad-account-creation---example-3 "Copy to clipboard")
+## Ad Account creation - Example 3
 
-### Ad Account - Agency representing client, client based in France or targeting France[​**](#ad-account---agency-representing-client-client-based-in-france-or-targeting-france "Copy to clipboard")
+### Ad Account - Agency representing client, client based in France or targeting France
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{ "adaccounts": [{"name": "délicieux aliments pour chiens","type": "PARTNER","organization_id": "8fdeefec-f502-4ca8-9a84-6411e0a51053","funding_source_ids": ["5ca1687a-f2b4-437d-8554-a85403a714c5"],"currency": "EUR","timezone": "Europe/Paris","advertiser_organization_id": "1fdeefec-f502-4ca8-9a84-6411e0a51053","billing_center_id": "8b8db2a8-2b48-42f0-858a-88901a782b27","billing_type": "REVOLVING","agency_representing_client": true,"client_based_in_country": "FR","client_paying_invoices": false,"agency_client_metadata": {"name": "Madamemoiselle Poodle","email": "poodle_client@example.com","address_line_1": "101 Boulevard la Fayette","city": "Paris","administrative_district_level_1": "FR-O","country": "FR","zipcode": "62100","tax_id": "FR12345678900"},"regulations": {"restricted_delivery_signals": false}}]}' \
@@ -433,7 +431,7 @@ curl -X POST -H "Content-Type: application/json" \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5eab157200ff07dcbf0737d8790001737e616473617069736300016275696c642d63386238336332372d312d3334372d3100010128",
@@ -476,8 +474,6 @@ curl -X POST -H "Content-Type: application/json" \
 }
 ```
 
-Show more▼
-
 This request creates an Ad Account that is owned by an Agency representing a client, where the Advertiser is paying the invoices and where the Advertiser is based in France, or where the Ad Account will target ads to audience in France.
 
 * `agency_representing_client` has been set to `true`
@@ -485,11 +481,11 @@ This request creates an Ad Account that is owned by an Agency representing a cli
 * `client_paying_invoices` has been set to `false` as the Advertiser is paying the invoices (note that this should be set to `true` if the Agency pays the invoices)
 * `agency_client_metadata` has been filled out with the address of the Advertiser and their French Tax ID
 
-## Ad Account creation - Example 4[​**](#ad-account-creation---example-4 "Copy to clipboard")
+## Ad Account creation - Example 4
 
-### Ad Account - Setting up a test Ad Account[​**](#ad-account---setting-up-a-test-ad-account "Copy to clipboard")
+### Ad Account - Setting up a test Ad Account
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adaccounts": [{"name":"The Dalmatian Test Account","type":"PARTNER","status":"ACTIVE","organization_id": "8fdeefec-f502-4ca8-9a84-6411e0a51058","currency": "EUR","timezone": "Europe\/London","advertiser":"Dalmatian Retail",  "billing_type":"REVOLVING","billing_center_id":"7b8db2a8-2b48-42f0-858a-88901a782b27","agency_representing_client":false,  "client_paying_invoices": false,"test":true}]}' \
@@ -498,7 +494,7 @@ curl -X POST -H "Content-Type: application/json" \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f68d35200ff0864c8d10ae0dd0001737e616473617069736300016275696c642d35373264613164312d312d3338362d300001013d",

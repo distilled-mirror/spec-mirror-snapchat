@@ -1,13 +1,13 @@
 # Public Profile API
 
-## Overview[​**](#overview "Copy to clipboard")
+## Overview
 
 The Snapchat Public Profile API is a powerful tool that gives clients the ability to retrieve metadata and statistics about Public Profiles and their content. There are two primary functions: Creator Discovery and Content Management.
 
 * **Creator Discovery:** Enables partners to find the right creators for their brands to partner with. This function provides public metrics accessible to all Public Profiles. Additionally, it offers a more comprehensive range of metrics and audience insights to creators who choose to opt-in to data sharing or OAuth into partner platforms.
 * **Content Management:** Allows partners to post various content types on behalf of brands or creators, view analytics for the content, and promote the content with paid media.
 
-### Public Profiles[​**](#public-profiles "Copy to clipboard")
+### Public Profiles
 
 A Snapchat [Public Profile](https://help.snapchat.com/hc/en-us/articles/7012347065876-What-is-a-Public-Profile-on-Snapchat) is the home for public brand and creator content within the Snapchat app, allowing for discovery and evergreen content. Public Profiles support creators and businesses, and can be both verified (public official tier) or unverified (standard / public tier). Official Public Profiles are manually verified and referred to as [Snap Stars](https://help.snapchat.com/hc/en-us/articles/7012369735316-What-is-a-Snap-Star#:~:text=Snap%20Stars%20are%20public%20figures,%2C%20gaming%2C%20music%20and%20more.) or Official Businesses.
 
@@ -21,7 +21,7 @@ A Snapchat [Public Profile](https://help.snapchat.com/hc/en-us/articles/70123470
 
 **Lenses** [Lenses](https://help.snapchat.com/hc/en-us/articles/7012348332052-How-do-I-use-Lenses-on-Snapchat) are AR experiences that are viewable from the camera screen.
 
-### Categories & Tiers of Public Profiles[​**](#categories--tiers-of-public-profiles "Copy to clipboard")
+### Categories & Tiers of Public Profiles
 
 A Public Profile has both a **category** and a **tier**. Following described each category and tier-
 

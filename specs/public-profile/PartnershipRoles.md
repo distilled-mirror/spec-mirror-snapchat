@@ -2,7 +2,7 @@
 
 Partnership Roles enable brands to establish formal collaborations with creators on Snapchat. Unlike [Organization and Ad Account Roles](/marketing-api/Ads-API/roles.md), Partnership Roles govern the relationship between brands and external creators—allowing brands to invite creators to tag them in organic content or grant permission for ads to run as the creator's profile.
 
-## Permission Levels[​**](#permission-levels "Copy to clipboard")
+## Permission Levels
 
 The two permission levels that previously existed have now been replaced with a model where the `AD_LEVEL` permission covers both levels, the Creator is also prompted to set a number of permissions at the point of accepting the partnership.
 
@@ -11,9 +11,9 @@ The two permission levels that previously existed have now been replaced with a 
 | ~~`BRAND_LEVEL`~~ | ~~Brand Partner~~ | ~~Creator can tag the brand in organic posts using the "Paid Partnership" label~~                                                         | ~~Organic-to-paid workflows where brands boost creator content~~                                                                   |
 | `AD_LEVEL`        | Ad Partner        | Creator can tag the brand in organic posts using the "Paid Partnership" label, the brand can run ads that appear as the creator's profile | Organic-to-paid workflows where brands boost creator content and paid-first workflows where the ad shows the creator as the sender |
 
-`AD_LEVEL` includes all capabilities of the previous `BRAND_LEVEL` permission. A creator with `AD_LEVEL` permission can also tag the brand in organic posts.
+> **Note:** `AD_LEVEL` includes all capabilities of the previous `BRAND_LEVEL` permission. A creator with `AD_LEVEL` permission can also tag the brand in organic posts.
 
-## The Partnership Handshake[​**](#the-partnership-handshake "Copy to clipboard")
+## The Partnership Handshake
 
 All partnership workflows require a two-way approval:
 
@@ -22,11 +22,9 @@ All partnership workflows require a two-way approval:
 
 The partnership is not active until the creator accepts. Poll the status endpoint to detect when `role_status` changes from `PENDING` to `APPROVED`.
 
-No Webhooks
+> **Warning:** The API does not currently send webhooks for partnership status changes. You must poll to detect approval.
 
-The API does not currently send webhooks for partnership status changes. You must poll to detect approval.
-
-## ProfileRole Attributes[​**](#profilerole-attributes "Copy to clipboard")
+## ProfileRole Attributes
 
 | Attribute              | Type   | Required  | Description                                                                       | Possible Values                                                        |
 | ---------------------- | ------ | --------- | --------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
@@ -38,7 +36,7 @@ The API does not currently send webhooks for partnership status changes. You mus
 | `role_status`          | Enum   | Read-only | Invite role status (only populated in response)                                   | `PENDING`, `APPROVED`, `EXPIRED`, `REJECTED`                           |
 | `partnership_level`    | String | Yes       | The partnership level the invitee Snapchat user will be assigned                  | `AD_LEVEL`                                                             |
 
-## Invite Creator for collaboration[​**](#invite-creator-for-collaboration "Copy to clipboard")
+## Invite Creator for collaboration
 
 Using the Public Profile of the Advertiser, this endpoint is used to invite a Creator for a collaboration, if the Creator accepts the invite they become a pre-approved Creator.
 
@@ -55,7 +53,7 @@ Attributes
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles
 ```
 
@@ -68,7 +66,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles
 
 **Request Body**
 
-```
+```json
 {
   "roles": [
     {
@@ -95,7 +93,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles
 
 **Response**
 
-```
+```json
 {
   "request_id": "fbab20ad-75c5-4f46-a81f-4b4e02607bf0",
   "request_status": "SUCCESS",
@@ -112,7 +110,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles
 }
 ```
 
-## Check status of Creators[​**](#check-status-of-creators "Copy to clipboard")
+## Check status of Creators
 
 This endpoint will retrieve all creators which have been invited for a collaboration with the advertiser, the `role_status` in the response indicates whether the partnership is `APPROVED`, `PENDING`, `EXPIRED` or `REJECTED`. A creator with `role_status`: `APPROVED` is a pre-approved Creator
 
@@ -120,7 +118,7 @@ This endpoint will retrieve all creators which have been invited for a collabora
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles?role_type=business_account_story_contributor
 ```
 
@@ -135,7 +133,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles?rol
 
 **Response**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "roles": [
@@ -180,9 +178,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles?rol
 }
 ```
 
-Show more▼
-
-## List Creator partnerships[​**](#list-creator-partnerships "Copy to clipboard")
+## List Creator partnerships
 
 Returns your brand's Creator partnerships, each with the Creator's display details, the partnership status, and the permissions that currently apply to the partnership. This is the recommended endpoint for checking what a Creator has granted your brand.
 
@@ -192,7 +188,7 @@ The caller must be authorized on the brand profile (Profile Admin, or a role wit
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/creator_partnerships
 ```
 
@@ -236,7 +232,7 @@ Each entry in `partnership_profiles`:
 
 **Response**
 
-```
+```json
 {
   "request_id": "acc7d86f-28ef-4844-9570-fabc6de57713",
   "request_status": "SUCCESS",
@@ -266,19 +262,13 @@ Each entry in `partnership_profiles`:
 }
 ```
 
-Reading a Creator's permissions
+> **Tip:** For an approved partnership, `partnership_permission` always reflects the permissions currently granted to your brand. Use this endpoint to determine what your brand is permitted to do.
 
-For an approved partnership, `partnership_permission` always reflects the permissions currently granted to your brand. Use this endpoint to determine what your brand is permitted to do.
+> **Note:** `creator_profile_id` and `invitee_user_id` are not interchangeable. Use `creator_profile_id` to read a Creator's profile, content, and permissions; use `invitee_user_id` to [cancel the partnership](#cancel-partnership).
 
-Two different identifiers
+## List permissions granted by Creator
 
-`creator_profile_id` and `invitee_user_id` are not interchangeable. Use `creator_profile_id` to read a Creator's profile, content, and permissions; use `invitee_user_id` to [cancel the partnership](#cancel-partnership).
-
-## List permissions granted by Creator[​**](#list-permissions-granted-by-creator "Copy to clipboard")
-
-Deprecated
-
-This endpoint may not return the permissions that currently apply to a partnership, and can return an empty result for an approved partnership. Use [List Creator partnerships](#list-creator-partnerships) instead.
+> **Warning:** This endpoint may not return the permissions that currently apply to a partnership, and can return an empty result for an approved partnership. Use [List Creator partnerships](#list-creator-partnerships) instead.
 
 This endpoint allows you to list the permissions granted by a Creator that has agreed to a collaboration, this is a Creator with the `role_status`: `APPROVED`.
 
@@ -286,7 +276,7 @@ This endpoint allows you to list the permissions granted by a Creator that has a
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/brand_partnership_permissions?creator_profile_ids={creator_profile_id}
 ```
 
@@ -301,7 +291,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/brand_par
 
 In this example the Creator has shared all four options with the Brand/Advertiser.
 
-```
+```json
 {
   "request_id": "acc7d86f-28ef-4844-9570-fabc6de57713",
   "request_status": "SUCCESS",
@@ -318,7 +308,7 @@ In this example the Creator has shared all four options with the Brand/Advertise
 }
 ```
 
-### Creator permissions[​**](#creator-permissions "Copy to clipboard")
+### Creator permissions
 
 | Permission                    | Value                            | What it enables                                                                                                                                                                                                            | What happens if it’s inactive                                                                                                                                                 |
 | ----------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -327,7 +317,7 @@ In this example the Creator has shared all four options with the Brand/Advertise
 | `share_content_for_ads`       | `CONFIGURED_STATUS_ACTIVE`       | Use Shared Content for Paid Advertising Allows the brand to view and use content that the creator has shared directly with the brand's profile.                                                                            | Metadata Only You can see information about the shared content, but you cannot use that content to build or run paid ad campaigns.                                            |
 | `shared_public_profile_level` | `SHARED_PUBLIC_PROFILE_LEVEL_AD` | Using the Creator's Public Profile The brand is permitted to use the Creator’s Public Profile in Creatives.                                                                                                                | Brand-Only Creative Any ads created can only use the Brand/Advertiser Public Profile.                                                                                         |
 
-## Cancel Partnership[​**](#cancel-partnership "Copy to clipboard")
+## Cancel Partnership
 
 This endpoint cancels a partnership, this revokes the creator's ability to tag your brand and your ability to access their content and to run Ads using their profile. When you cancel a partnership you need to use the `invitee_user_id` for the Creator.
 
@@ -335,7 +325,7 @@ This endpoint cancels a partnership, this revokes the creator's ability to tag y
 
 DELETE
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles/{creator_role_id}?role_type=business_account_story_contributor&partnership_level=AD_LEVEL
 ```
 
@@ -350,17 +340,17 @@ https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles/{cr
 
 **Response**
 
-```
+```json
 {
   "request_status": "SUCCESS"
 }
 ```
 
-## Role Status Transitions[​**](#role-status-transitions "Copy to clipboard")
+## Role Status Transitions
 
 <!-- -->
 
-## Common Errors[​**](#common-errors "Copy to clipboard")
+## Common Errors
 
 | Error                             | Cause                                       | Resolution                                                       |
 | --------------------------------- | ------------------------------------------- | ---------------------------------------------------------------- |
@@ -369,7 +359,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{brand_profile_id}/roles/{cr
 | `INVALID_USER_ID`                 | `invitee_user_id` does not exist            | Verify the creator's User ID via Creator Discovery               |
 | `RESOURCE_NOT_FOUND`              | `profile_id` or `role_id` is incorrect      | Double-check IDs in the request                                  |
 
-## Related Documentation[​**](#related-documentation "Copy to clipboard")
+## Related Documentation
 
 * [Creator Discovery](/marketing-api/Public-Profile-API/CreatorDiscovery.md) — Find creators and retrieve their User IDs
 * [Shared Snaps](/marketing-api/Public-Profile-API/CreatorDiscovery.md#retrieve-collaboration-snaps) — Retrieve content where creators tagged your brand

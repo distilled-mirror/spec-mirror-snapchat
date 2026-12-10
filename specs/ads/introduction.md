@@ -8,7 +8,7 @@ Welcome to the Ads API, where you can:
 * Connect with users through formats they actively engage with, not just scroll past
 * Optimize for the outcomes that matter: app installs, purchases, video views, leads, or brand awareness
 
-## What You Can Build[​**](#what-you-can-build "Copy to clipboard")
+## What You Can Build
 
 The API gives you programmatic control over the full advertising lifecycle:
 
@@ -21,7 +21,7 @@ The API gives you programmatic control over the full advertising lifecycle:
 | **Measurement & Reporting** | Pull real-time performance stats with hourly, daily, or total granularity                                              |
 | **Lead Generation**         | Collect leads directly within Snapchat using customizable forms                                                        |
 
-## Next Steps[​**](#next-steps "Copy to clipboard")
+## Next Steps
 
 | If you want to...           | Start here                                                                                                                 |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
@@ -29,7 +29,7 @@ The API gives you programmatic control over the full advertising lifecycle:
 | Launch your first ad        | [Quick Start](/marketing-api/Ads-API/quick-start.md) — Step-by-step guide to running a Snap Ad                             |
 | Authorize your app          | [Authorization](/marketing-api/Ads-API/authentication.md) — Configure OAuth and authorize your app to act on users' behalf |
 
-## Related APIs[​**](#related-apis "Copy to clipboard")
+## Related APIs
 
 | API                                                                     | Purpose                                                       |
 | ----------------------------------------------------------------------- | ------------------------------------------------------------- |

@@ -4,13 +4,13 @@ The Offer Disclaimers feature enables the ability to show additional *offer deta
 
 ![Offer Details Example](/assets/images/offer_details-3ba46bc569a5477bcc1a91a6ce798620.svg)
 
-## Overview[​**](#overview "Copy to clipboard")
+## Overview
 
-### Who is this for?[​**](#who-is-this-for "Copy to clipboard")
+### Who is this for?
 
 Advertisements in regulated verticals (e.g., Auto, Pharma, FinServ) often need to include terms, conditions or disclaimers in their ad campaigns. With Offer Disclaimers, Snapchatters get a better ad viewing experience without extensive on-screen text, and advertisers remain complaint while reserving more space for the ad creative.
 
-### Compatability Matrix[​**](#compatability-matrix "Copy to clipboard")
+### Compatability Matrix
 
 | Ad Format                        | Non-DPA | DPA |
 | -------------------------------- | ------- | --- |
@@ -20,9 +20,9 @@ Advertisements in regulated verticals (e.g., Auto, Pharma, FinServ) often need t
 | Collection ads                   | ✅      | ❌  |
 | Spotlight                        | ❌      | ❌  |
 
-[Spotlight placement](/marketing-api/Ads-API/ad-squads.md#:~:text=INTERSTITIAL_SPOTLIGHT) is not supported i.e. "See Offer Details" pill will not render.
+> **Warning:** [Spotlight placement](/marketing-api/Ads-API/ad-squads.md#:~:text=INTERSTITIAL_SPOTLIGHT) is not supported i.e. "See Offer Details" pill will not render.
 
-### Offer Sources[​**](#offer-sources "Copy to clipboard")
+### Offer Sources
 
 There are two potential sources that the ad delivery system will reference from when producing the text observed *Offer Details*:
 
@@ -34,47 +34,47 @@ There are two potential sources that the ad delivery system will reference from 
 | Dynamic Product Ad (DPA) | Product Catalog (field: offer\_details)    | `DYNAMIC`                    |
 | Traditional, Non-DPA     | Offer Disclaimer (field: disclaimer\_text) | `STATIC`                     |
 
-Regardless of the source an Offer Disclaimer Entity must always exist & be [correctly associated.](#getting-started)
+> **Warning:** Regardless of the source an Offer Disclaimer Entity must always exist & be [correctly associated.](#getting-started)
 
-## Getting Started[​**](#getting-started "Copy to clipboard")
+## Getting Started
 
-### Dynamic Product Ads (DPA)[​**](#dynamic-product-ads-dpa "Copy to clipboard")
+### Dynamic Product Ads (DPA)
 
 In short, the [Dynamic Product Ad](/marketing-api/Ads-API/dynamic-product-ads.md#overview) generates ads on-the-fly and relies on data from a [Product Catalog](/marketing-api/Ads-API/dynamic-product-ads.md#update-a-catalog). The data fed to the Product Catalog may include an optional [new field](https://businesshelp.snapchat.com/s/article/product-catalog-specs?language=en_US) `offer_details`.
 
-#### 1. Get Access[​**](#1-get-access "Copy to clipboard")
+#### 1. Get Access
 
 For DPA offer details, please notify your account team that you’d like to utilize Offer Details, and Snap will make sure to provide you appropriate access.
 
-#### 2. Update Catalog[​**](#2-update-catalog "Copy to clipboard")
+#### 2. Update Catalog
 
 The `offer_details` - only within the context of Product Catalogs - may be up to 10,000 characters.
 
 Update your [Product Catalog](https://businesshelp.snapchat.com/s/article/product-catalog-specs?language=en_US) to include **offer\_details** as a new field, and \[publish the changes]
 
-```
+```csv
     name             , offer_details, ... , other_fields
     "cool insurnance", "supports 10,000 characters", .... ,
 ```
 
-#### 3. Setup Offer Disclaimer[​**](#3-setup-offer-disclaimer "Copy to clipboard")
+#### 3. Setup Offer Disclaimer
 
 Once the data feed is pushing products that contain the `offer_details`; [create](#example-create-request-for-dpa) an Offer Disclaimer Entity that must be:
 
 1. `DYNAMIC`, and have it's `disclaimer_text` be `null`
 2. associated the [creative](/marketing-api/Ads-API/creatives.md#managing-offer-disclaimers) to this Offer Disclaimer.
 
-#### 4. Disable Spotlight & Wrap[​**](#4-disable-spotlight--wrap "Copy to clipboard")
+#### 4. Disable Spotlight & Wrap
 
 Ensure your ad stays compliant w/ the type of ads Offer Disclaimers support and disable [spotlight](/marketing-api/Ads-API/ad-squads.md#:~:text=INTERSTITIAL_SPOTLIGHT).
 
 Wrap it up! Offer details should now auto populate for relevant products that have the field in their product catalog.
 
-#### Non-DPA[​**](#non-dpa "Copy to clipboard")
+#### Non-DPA
 
 For any traditional snap advertisement - anything but a dynamic product ad - you'll operate directly with the **Offer Disclaimer** Entity which is generally available.
 
-#### 1. Setup Offer Disclaimer[​**](#1-setup-offer-disclaimer "Copy to clipboard")
+#### 1. Setup Offer Disclaimer
 
 The `disclaimer_text` of the **Offer Disclaimer** Entity may be up to 5,000 characters.
 
@@ -83,7 +83,7 @@ Once you've prepared your disclaimer, and within the context of non-DPA only, [c
 1. STATIC, and have it's `disclaimer_text` be non `null`
 2. associate the [creative](/marketing-api/Ads-API/creatives.md#managing-offer-disclaimers) to this Offer Disclaimer
 
-#### 2. Disable Spotlight & Wrap[​**](#2-disable-spotlight--wrap "Copy to clipboard")
+#### 2. Disable Spotlight & Wrap
 
 Ensure your ad stays compliant w/ the type of ads Offer Disclaimers support and disable [spotlight](/marketing-api/Ads-API/ad-squads.md#:~:text=INTERSTITIAL_SPOTLIGHT).
 
@@ -91,7 +91,7 @@ Ensure your ad stays compliant w/ the type of ads Offer Disclaimers support and 
 
 An *Offer Disclaimer* is a reusable piece of text owned by an *Ad Account*. It can be associated with one or more *Creatives* to display legal text, terms, or other required disclosures as part of an ad.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                    | Description                                         | Required  | Possible Values                                                                                                                                       |
 | ---------------------------- | --------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -103,19 +103,19 @@ An *Offer Disclaimer* is a reusable piece of text owned by an *Ad Account*. It c
 | **created\_at**              | The timestamp when the disclaimer was created.      | Read-Only | ISO 8601 formatted date-time string.                                                                                                                  |
 | **updated\_at**              | The timestamp when the disclaimer was last updated. | Read-Only | ISO 8601 formatted date-time string.                                                                                                                  |
 
-## HTTP Methods[​**](#http-methods "Copy to clipboard")
+## HTTP Methods
 
-### Create an Offer Disclaimer (POST)[​**](#create-an-offer-disclaimer-post "Copy to clipboard")
+### Create an Offer Disclaimer (POST)
 
 Creates one or more new Offer Disclaimers under a specified Ad Account.
 
 `POST /v1/adaccounts/{ad_account_id}/offer_disclaimers`
 
-#### Example Create Request for non-DPA[​**](#example-create-request-for-non-dpa "Copy to clipboard")
+#### Example Create Request for non-DPA
 
 > The following example creates a single Offer Disclaimer with render type STATIC for non-DPA.
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
@@ -132,7 +132,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "a1b2c3d4-e5f6-7890-1234-fedcba987654",
@@ -153,11 +153,11 @@ curl -X POST \
 }
 ```
 
-#### Example Create Request for DPA[​**](#example-create-request-for-dpa "Copy to clipboard")
+#### Example Create Request for DPA
 
 > The following example creates a single Offer Disclaimer with render type DYNAMIC for DPA.
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
@@ -174,7 +174,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "a1b2c3d4-e5f6-7890-1234-fedcba987654",
@@ -197,17 +197,17 @@ curl -X POST \
 
 ***
 
-### Get a Specific Offer Disclaimer (GET)[​**](#get-a-specific-offer-disclaimer-get "Copy to clipboard")
+### Get a Specific Offer Disclaimer (GET)
 
 Retrieves the details for a single Offer Disclaimer by its ID.
 
 `GET /v1/adaccounts/{ad_account_id}/offer_disclaimers/{offer_disclaimer_id}`
 
-#### Example Request[​**](#example-request "Copy to clipboard")
+#### Example Request
 
 > The following example gets an Offer Disclaimer with a specific ID.
 
-```
+```shell
 curl -X GET \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
@@ -216,7 +216,7 @@ curl -X GET \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "b2c3d4e5-f6a7-8901-2345-edcba9876543",
@@ -236,24 +236,24 @@ curl -X GET \
 
 ***
 
-### List Offer Disclaimers (GET)[​**](#list-offer-disclaimers-get "Copy to clipboard")
+### List Offer Disclaimers (GET)
 
 Retrieves a paginated list of all Offer Disclaimers belonging to an Ad Account.
 
 `GET /v1/adaccounts/{ad_account_id}/offer_disclaimers`
 
-#### Parameters[​**](#parameters "Copy to clipboard")
+#### Parameters
 
 | Attribute  | Description                                                   | Required | Possible Values                                           |
 | ---------- | ------------------------------------------------------------- | -------- | --------------------------------------------------------- |
 | **limit**  | The maximum number of disclaimers to return in a single page. | O        | Integer between 1 and 1000. Default: 50.                  |
 | **cursor** | A pointer to a specific page of results.                      | O        | String returned in the `next_link` of a previous request. |
 
-#### Example Request[​**](#example-request-1 "Copy to clipboard")
+#### Example Request
 
 > The following example lists all Offer Disclaimers for an Ad Account.
 
-```
+```shell
 curl -X GET \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
@@ -262,7 +262,7 @@ curl -X GET \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "c3d4e5f6-a7b8-9012-3456-dcba98765432",
@@ -294,17 +294,17 @@ curl -X GET \
 
 ***
 
-### Delete an Offer Disclaimer (DELETE)[​**](#delete-an-offer-disclaimer-delete "Copy to clipboard")
+### Delete an Offer Disclaimer (DELETE)
 
 Permanently deletes a specific Offer Disclaimer.
 
 `DELETE /v1/adaccounts/{ad_account_id}/offer_disclaimers/{offer_disclaimer_id}`
 
-#### Example Request[​**](#example-request-2 "Copy to clipboard")
+#### Example Request
 
 > The following example deletes an Offer Disclaimer with a specific ID.
 
-```
+```shell
 curl -X DELETE \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
@@ -313,7 +313,7 @@ curl -X DELETE \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "d4e5f6a7-b8c9-0123-4567-cba987654321"

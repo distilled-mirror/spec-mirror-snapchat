@@ -2,7 +2,7 @@
 
 Ad is a light weight entity that contains all the information needed to display the ad. It also contains a third party measurement URL if needed.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                                      | Description                                                                                                       | Required  | Possible Values                                                                                                                                                                                                      |
 | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -19,7 +19,7 @@ Ad is a light weight entity that contains all the information needed to display 
 | delivery\_status                               | Delivery status                                                                                                   | Read-only | See [Delivery status](/marketing-api/Ads-API/delivery-status.md)                                                                                                                                                     |
 | deleted                                        | Indicates whether the entity has been deleted or not, only shown when using the parameter `read_deleted_entities` | Read-only | true                                                                                                                                                                                                                 |
 
-### Ad Type <-> Creative Type Mapping[​**](#ad-type---creative-type-mapping "Copy to clipboard")
+### Ad Type <-> Creative Type Mapping
 
 | Ad Type               | Allowed Creative Type        |
 | --------------------- | ---------------------------- |
@@ -39,15 +39,15 @@ Ad is a light weight entity that contains all the information needed to display 
 | LEAD\_GENERATION      | LEAD\_GENERATION             |
 | REMINDER              | REMINDER                     |
 
-## Create an Ad[​**](#create-an-ad "Copy to clipboard")
+## Create an Ad
 
 This endpoint creates an Ad within an Ad Squad.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adsquads/{ad_squad_id}/ads`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter     | Default | Description |
 | ------------- | ------- | ----------- |
@@ -55,9 +55,9 @@ This endpoint creates an Ad within an Ad Squad.
 
 There are rate limits on creating ads with the same creative consecutively within a second. If the response is 429 and you are using same creative id to create ads, please consider using bulk requests.
 
-### Example - Create an Ad[​**](#example---create-an-ad "Copy to clipboard")
+### Example - Create an Ad
 
-```
+```shell
 curl -X POST \
   -d '{"ads":[{"ad_squad_id": "23995202-bfbc-45a0-9702-dd6841af52fe", "creative_id":"c1e6e929-acec-466f-b023-852b8cacc18f", "name": "Ad One", "type": "SNAP_AD", "status": "PAUSED"}]}' \
   -H "Content-Type: application/json" \
@@ -67,7 +67,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b018c500ff0d22d3cefd730d0001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010107",
@@ -89,13 +89,13 @@ curl -X POST \
 }
 ```
 
-## Update an Ad (PUT)[​**](#update-an-ad-put "Copy to clipboard")
+## Update an Ad (PUT)
 
 This endpoint updates an Ad, see this section for a list of [attributes that can be added/edited/removed](/marketing-api/Ads-API/ads.md#ad---editable-attributes).
 
 IMPORTANT! The API expects the entire object when updating any fields. Omitting attributes that have default values will reset those attributes to the default.
 
-### Attributes that can be updated[​**](#attributes-that-can-be-updated "Copy to clipboard")
+### Attributes that can be updated
 
 | Attribute                                      | Description                 | Required | Possible Values |
 | ---------------------------------------------- | --------------------------- | -------- | --------------- |
@@ -104,19 +104,19 @@ IMPORTANT! The API expects the entire object when updating any fields. Omitting 
 | third\_party\_on\_swipe\_tracking\_urls        | Third-party swipe-up tags   | O        |                 |
 | third\_party\_paid\_impression\_tracking\_urls | Third-party impression tags | O        |                 |
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/adsquads/{ad_squad_id}/ads`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter     | Default | Description |
 | ------------- | ------- | ----------- |
 | ad\_squad\_id |         | Ad Squad ID |
 
-### Example - Update an Ad[​**](#example---update-an-ad "Copy to clipboard")
+### Example - Update an Ad
 
-```
+```shell
 curl -X PUT \
   -d '{"ads":[{"id": "e8d6217f-32ab-400f-9e54-39a86a7963e4", "ad_squad_id": "23995202-bfbc-45a0-9702-dd6841af52fe", "creative_id":"c1e6e929-acec-466f-b023-852b8cacc18f", "name": "Ad One", "type": "SNAP_AD", "status": "ACTIVE"}]}' \
   -H "Content-Type: application/json" \
@@ -126,7 +126,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b01a6300ff0c09d23a7706470001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010108",
@@ -148,26 +148,26 @@ curl -X PUT \
 }
 ```
 
-## Patch an Ad (PATCH)[​**](#patch-an-ad-patch "Copy to clipboard")
+## Patch an Ad (PATCH)
 
 This endpoint partially updates a specified ad. Only the fields targeted by patch operations are modified; all other fields remain unchanged. See [Patch a Single Entity](/marketing-api/Ads-API/api-patterns.md#patch-a-single-entity) for supported operations and restrictions.
 
 See this section for a list of [attributes that can be added/edited/removed](/marketing-api/Ads-API/ads.md#ad---editable-attributes).
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `PATCH https://adsapi.snapchat.com/v1/adsquads/{ad_squad_id}/ads/{ad_id}`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter     | Default | Description |
 | ------------- | ------- | ----------- |
 | ad\_squad\_id |         | Ad Squad ID |
 | ad\_id        |         | Ad ID       |
 
-### Example 1 - Updating the status of an Ad[​**](#example-1---updating-the-status-of-an-ad "Copy to clipboard")
+### Example 1 - Updating the status of an Ad
 
-```
+```shell
 curl -X PATCH \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json-patch+json" \
@@ -177,7 +177,7 @@ curl -X PATCH \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b01a6300ff0c09d23a7706470001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010108",
@@ -199,9 +199,9 @@ curl -X PATCH \
 }
 ```
 
-### Example 2 - Adding an Impression tracking url to an Ad[​**](#example-2---adding-an-impression-tracking-url-to-an-ad "Copy to clipboard")
+### Example 2 - Adding an Impression tracking url to an Ad
 
-```
+```shell
 curl -X PATCH \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json-patch+json" \
@@ -211,7 +211,7 @@ curl -X PATCH \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "c68225f6-c3de-4975-8ded-dcbdeceb4491",
@@ -243,7 +243,7 @@ curl -X PATCH \
 }
 ```
 
-## Ad - Editable attributes[​**](#ad---editable-attributes "Copy to clipboard")
+## Ad - Editable attributes
 
 These attributes can be updated/added via the PATCH request. Attributes that are required (R) cannot be removed from the Ad, attributes that are optional (O) can be removed from an ad in most cases.
 
@@ -256,15 +256,15 @@ These attributes can be updated/added via the PATCH request. Attributes that are
 | third\_party\_paid\_impression\_tracking\_urls | Third-party impression tags, executed on ad impression  | O        | List of approved values                      |
 | third\_party\_on\_swipe\_tracking\_urls        | Third-party swipe tags, executed on swipe of attachment | O        | List of approved values                      |
 
-## Get all Ads under an Ad Squad[​**](#get-all-ads-under-an-ad-squad "Copy to clipboard")
+## Get all Ads under an Ad Squad
 
 This endpoint retrieves all ads within a specified ad squad.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adsquads/{ad_squad_id}/ads`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter     | Default                            | Description                                                                                                                             |
 | ------------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -272,16 +272,16 @@ This endpoint retrieves all ads within a specified ad squad.
 | limit         | 50-1000                            | Parameter for pagination, sets the number of Ads returned per page                                                                      |
 | sort          | updated\_at-desc, created\_at-desc | optional parameter, sorts the resulting Ads in descending order, either by when the Ads were last updated or by when they were created. |
 
-### Example - Get all Ads under an Ad Squad[​**](#example---get-all-ads-under-an-ad-squad "Copy to clipboard")
+### Example - Get all Ads under an Ad Squad
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adsquads/ae838988-238b-4e47-ba5d-b6ceb523ce43/ads?sort=updated_at-desc&limit=10" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "a6f034eb-137d-45c4-afc7-d1e505acdc63",
@@ -345,17 +345,15 @@ curl "https://adsapi.snapchat.com/v1/adsquads/ae838988-238b-4e47-ba5d-b6ceb523ce
 }
 ```
 
-Show more▼
-
-## Get all Ads under a Campaign[​**](#get-all-ads-under-a-campaign "Copy to clipboard")
+## Get all Ads under a Campaign
 
 This endpoint retrieves all Ads under a specified Campaign.
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/ads`
 
-### Parameters[​**](#parameters-4 "Copy to clipboard")
+### Parameters
 
 | Parameter    | Default                            | Description                                                                                                                             |
 | ------------ | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
@@ -363,18 +361,18 @@ This endpoint retrieves all Ads under a specified Campaign.
 | limit        | 50-1000                            | Parameter for pagination, sets the number of Ads returned per page                                                                      |
 | sort         | updated\_at-desc, created\_at-desc | optional parameter, sorts the resulting Ads in descending order, either by when the Ads were last updated or by when they were created. |
 
-### Example - Get all Ads under a Campaign[​**](#example---get-all-ads-under-a-campaign "Copy to clipboard")
+### Example - Get all Ads under a Campaign
 
 This request gets 20 Ad Squads per result page sorted in descending order of the creation date.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/77b217e4-7a2c-455b-9fd6-02a55c924177/ads?sort=created_at-desc&limit=20" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "b63bc373-c9d3-4025-a754-4924c5b7eac7",
@@ -441,17 +439,15 @@ curl "https://adsapi.snapchat.com/v1/campaigns/77b217e4-7a2c-455b-9fd6-02a55c924
 }
 ```
 
-Show more▼
-
-## Get all Ads under an Ad Account[​**](#get-all-ads-under-an-ad-account "Copy to clipboard")
+## Get all Ads under an Ad Account
 
 This endpoint retrieves all Ads under a specified Ad account.
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/ads`
 
-### Parameters[​**](#parameters-5 "Copy to clipboard")
+### Parameters
 
 | Parameter               | Default                            | Description                                                                                                                                                                                                                         |
 | ----------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -460,18 +456,18 @@ This endpoint retrieves all Ads under a specified Ad account.
 | limit                   | 50-1000                            | Parameter for pagination, sets the number of Ads returned per page                                                                                                                                                                  |
 | sort                    | updated\_at-desc, created\_at-desc | optional parameter, sorts the resulting Ads in descending order, either by when they were last updated or by when they were created, this parameter can be combined with limit, but cannot be combined with read\_deleted\_entities |
 
-### Example - Get all Ads under an Ad Account[​**](#example---get-all-ads-under-an-ad-account "Copy to clipboard")
+### Example - Get all Ads under an Ad Account
 
 This request returns 10 results per page sorted by when the Ads were last updated in descending order.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/82825ba6-7559-4000-9663-bace8adff5f2/ads?sort=updated_at-desc&limit=10" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "b7677337-da1a-43ef-b3b7-309b0d08443d",
@@ -520,33 +516,31 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/82825ba6-7559-4000-9663-bace8adf
 }
 ```
 
-Show more▼
-
-## Get a specific Ad[​**](#get-a-specific-ad "Copy to clipboard")
+## Get a specific Ad
 
 This endpoint retrieves a specific ad.
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/ads/{ad_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter               | Default | Description                                                                               |
 | ----------------------- | ------- | ----------------------------------------------------------------------------------------- |
 | ad\_id                  |         | Ad ID                                                                                     |
 | read\_deleted\_entities | true    | optional parameter, this param will return the `deleted` attribute on deleted Ad entities |
 
-### Example - Get a specific Ad[​**](#example---get-a-specific-ad "Copy to clipboard")
+### Example - Get a specific Ad
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/ads/e8d6217f-32ab-400f-9e54-39a86a7963e4"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b01adc00ff0a5290ad9d42c00001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010103",
@@ -568,23 +562,23 @@ curl "https://adsapi.snapchat.com/v1/ads/e8d6217f-32ab-400f-9e54-39a86a7963e4"
 }
 ```
 
-## Fetch Multiple Ads (POST)[​**](#fetch-multiple-ads-post "Copy to clipboard")
+## Fetch Multiple Ads (POST)
 
 This endpoint allows you to request up to 2,000 specific Ads from the same Ad Account by using the POST request body.
 
-### HTTP Request[​**](#http-request-7 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/{ad_account_id}/get_ads_by_ids`
 
-### Body Parameters[​**](#body-parameters "Copy to clipboard")
+### Body Parameters
 
 | Parameter   | Description                                       |
 | ----------- | ------------------------------------------------- |
 | entity\_ids | Array of up to 2000 entries of `{"id":"{ad_id}"}` |
 
-### Example - Fetch Multiple Ads (POST)[​**](#example---fetch-multiple-ads-post "Copy to clipboard")
+### Example - Fetch Multiple Ads (POST)
 
-```
+```shell
 curl -X POST \
   -d '{"entity_ids":[{"id":"ffa35afc-92c3-4ac4-9232-5c5dd3f2a3fa"},{"id":"4bbebef6-38fd-45d8-83f6-e736032d470b"},{"id":"b0c23943-f5b6-4fc4-8902-daa00692a0b9"}]}' \
   -H "Content-Type: application/json" \
@@ -594,7 +588,7 @@ curl -X POST \
 
 > The above command fetches three Ads and returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "c2ac4663-543a-4200-9855-a296f5cd5c07",
@@ -655,32 +649,30 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Delete an Ad[​**](#delete-an-ad "Copy to clipboard")
+## Delete an Ad
 
 This endpoint deletes a specific ad.
 
-### HTTP Request[​**](#http-request-8 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/ads/{ad_id}`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter | Description                |
 | --------- | -------------------------- |
 | ID        | The ID of the ad to delete |
 
-### Example - Delete an Ad[​**](#example---delete-an-ad "Copy to clipboard")
+### Example - Delete an Ad
 
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/ads/2ded6d53-0805-4ff8-b984-54a7eb5c8918" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b01b6200ff05d100ff30ca9b1d0001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010101",
@@ -688,7 +680,7 @@ curl -X DELETE "https://adsapi.snapchat.com/v1/ads/2ded6d53-0805-4ff8-b984-54a7e
 }
 ```
 
-## Third-Party Tracking Tags[​**](#third-party-tracking-tags "Copy to clipboard")
+## Third-Party Tracking Tags
 
 **On the 1st of January 2020 we will be sunsetting the fields** `on_swipe_tracking_urls` **and** `third_party_tracking_urls`.
 
@@ -702,7 +694,7 @@ Snap currently allows third-party tags from DCM, MDAR and Integral Ad Science (I
 
 Innovid tags are no longer supported
 
-```
+```shell
 curl -X PUT \
   -d '{"ads":[{"id": "ebb64f61-0e12-4f3c-a55c-71a9a6d1ea63", "ad_squad_id": "23995202-bfbc-45a0-9702-dd6841af52fe", "creative_id":"c1e6e929-acec-466f-b023-852b8cacc18f", "name": "Ad One", "type": "SNAP_AD", "status": "ACTIVE", "third_party_paid_impression_tracking_urls": ["https://ad.doubleclick.net/ddm/trackimp/N0000.1111111SNAPCHAT.COM/B22222222.222222222;dc_trk_aid=111111111;dc_trk_cid=111111111;ord=~.~TIMESTAMP~.~;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=?"],"third_party_on_swipe_tracking_urls": ["https://ad.doubleclick.net/ddm/trackimp/N0000.1111111SNAPCHAT.COM/B22222222.333333333;dc_trk_aid=111111111;dc_trk_cid=111111111;ord=~.~TIMESTAMP~.~;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=?"]}]}' \
   -H "Content-Type: application/json" \
@@ -712,7 +704,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "58bb7c5000ff06616e9fa0e86e0001737e616473617069736300016275696c642d33333562626234342d312d35302d330001013d",
@@ -749,9 +741,7 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
-### Additional Ad Attributes[​**](#additional-ad-attributes "Copy to clipboard")
+### Additional Ad Attributes
 
 | Attribute                                      | Description                                                           | Required |
 | ---------------------------------------------- | --------------------------------------------------------------------- | -------- |
@@ -760,7 +750,7 @@ Show more▼
 | ~~on\_swipe\_tracking\_urls~~                  | DEPRECATED, Use attribute `third_party_on_swipe_tracking_urls`        | -        |
 | ~~third\_party\_tracking\_urls~~               | DEPRECATED, Use attribute `third_party_paid_impression_tracking_urls` | -        |
 
-### Approved Third Party Tracking URL domains[​**](#approved-third-party-tracking-url-domains "Copy to clipboard")
+### Approved Third Party Tracking URL domains
 
 | URL                             | Description                                                                                                                                                                     |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -773,19 +763,19 @@ Show more▼
 | ~~ad.doubleclick.net/ddm/clk~~  | Not allowed in the Third-party tracking attributes, but can be placed in the URL attribute of a [Webview Creative](/marketing-api/Ads-API/creatives.md#additional-attributes-1) |
 | ~~sn.moatads.com~~              | DEPRECATED, Use [AdSquad level tracking activation](#third-party-tracking-tags)                                                                                                 |
 
-### How to get tags[​**](#how-to-get-tags "Copy to clipboard")
+### How to get tags
 
 * DCM and IAS: Refer to your DCM/IAS Account Manager to request tags or generate them using the campaign management tools.
 
 * mDAR: Clients should request their Snapchat Account Manager to provide a tag.
 
-### Notes[​**](#notes "Copy to clipboard")
+### Notes
 
 * Ensure all tags are secure and use https
 * Choose standard type 1x1 pixel and not Javascript or iframe
 * Make sure cachebusting parameter is `~.~TIMESTAMP~.~` and not `[timestamp]`
 
-### URL Macros[​**](#url-macros "Copy to clipboard")
+### URL Macros
 
 There are several dynamic placeholder macros that can be used within the URL that are replaced on-the-fly:
 

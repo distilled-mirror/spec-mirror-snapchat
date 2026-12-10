@@ -2,7 +2,7 @@
 
 An important aspect of working with creators and businesses involves asset management. We will go over the different types of assets and the actions that can be performed on them.
 
-## Media[​**](#media "Copy to clipboard")
+## Media
 
 Media is owned by the public profile and can be used to post stories and spotlights.
 
@@ -13,11 +13,11 @@ Uploading a media involves these steps:
 3. Create a container media object using the Create Media API.
 4. Use the media\_id returned from the above API to upload a media file using the multipart upload API. **Note** : If the media is being created for story posting then the uploaded file should adhere to the constraints listed in the story posting section.
 
-### Encrypt and split file[​**](#encrypt-and-split-file "Copy to clipboard")
+### Encrypt and split file
 
 1. First encrypt the file as shown in the sample
 
-```
+```sh
 # generate random key of 32 bytes
 $ key=`openssl rand -hex 32`
 # generate random iv of 16 bytes
@@ -30,11 +30,11 @@ $ openssl enc -aes-256-cbc -nosalt -e \
 
 2. If your file is larger than 32 MB, split the file into chunks
 
-```
+```sh
 split -b 32m video.mp4 video.mp4
 ```
 
-### Create Media[​**](#create-media "Copy to clipboard")
+### Create Media
 
 A media object is a container for a single video or image which can later be used for story posting. The media object is owned by the public profile. A media object stays active for 24 hours after creation and can be used for story posting until then.
 
@@ -44,7 +44,7 @@ To create the Media container, first base64 encode the encryption Key and IV use
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/media
 ```
 
@@ -74,7 +74,7 @@ Provide the base64 encoding of the key and iv which was used to encrypt the file
 
 To encode the key and iv to base64 this can be used :
 
-```
+```sh
 # encode the 32 byte hexadecimal key to base64
 $ key64=`echo $key | xxd -r -p | base64`
 # encode the 16 byte hexadecimal iv to base64
@@ -88,7 +88,7 @@ curl --request POST 'https://businessapi.snapchat.com/v1/public_profiles/62d2298
 
 **Response**
 
-```
+```json
 {
   "request_id": "ecfe244d-0b1b-4787-9919-4ee7dd275a0a",
   "request_status": "SUCCESS",
@@ -98,7 +98,7 @@ curl --request POST 'https://businessapi.snapchat.com/v1/public_profiles/62d2298
 }
 ```
 
-### Multipart Upload[​**](#multipart-upload "Copy to clipboard")
+### Multipart Upload
 
 After a media object has been created, use the add\_path url provided in the response to upload the media file.
 
@@ -113,7 +113,7 @@ After a media object has been created, use the add\_path url provided in the res
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/{add_path}
 ```
 
@@ -129,7 +129,7 @@ https://businessapi.snapchat.com/{add_path}
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/{finalize_path}
 ```
 
@@ -151,7 +151,7 @@ https://businessapi.snapchat.com/{finalize_path}
 
 **Example for ADD**
 
-```
+```sh
 curl --request POST 'https://businessapi.snapchat.com/us/v1/public_profiles/62d2298b-925b-4953-9cb0-b3a492d51d0c/media/123c1688-3725-452e-ade2-d89645cd2486/multipart-upload' \
 --header 'Authorization: Bearer <ACCESS_TOKEN>' \
 --header 'Content-Type: multipart/form-data' \
@@ -176,7 +176,7 @@ curl --request POST 'https://businessapi.snapchat.com/us/v1/public_profiles/62d2
 
 **Response**
 
-```
+```json
 {
   "request_id": "47ed85dd-0ca7-449e-94a0-d48486fcc56e",
   "request_status": "SUCCESS"
@@ -185,7 +185,7 @@ curl --request POST 'https://businessapi.snapchat.com/us/v1/public_profiles/62d2
 
 **Example for FINALIZE**
 
-```
+```sh
 curl --request POST 'https://businessapi.snapchat.com/us/v1/public_profiles/62d2298b-925b-4953-9cb0-b3a492d51d0c/media/123c1688-3725-452e-ade2-d89645cd2486/multipart-upload' \
 --header 'Content-Type: multipart/form-data' \
 --form 'action="FINALIZE"' \
@@ -194,18 +194,18 @@ curl --request POST 'https://businessapi.snapchat.com/us/v1/public_profiles/62d2
 
 **Response**
 
-```
+```json
 {
   "request_id": "ef9f6253-0c07-4c1d-8779-de4281bde83a",
   "request_status": "SUCCESS"
 }
 ```
 
-## Stories[​**](#stories "Copy to clipboard")
+## Stories
 
 Stories can be retrieved in batch, by profile ID. Snaps contained in stories can be retrieved by the Story ID.
 
-### Get Stories by Profile ID[​**](#get-stories-by-profile-id "Copy to clipboard")
+### Get Stories by Profile ID
 
 This endpoint retrieves all Stories for a given profile.
 
@@ -213,7 +213,7 @@ This endpoint retrieves all Stories for a given profile.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories
 ```
 
@@ -258,14 +258,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories?limit=10&cursor=xxxx"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "0efe011f-4f91-409b-8329-987d29769c40",
   "request_status": "SUCCESS",
@@ -289,7 +289,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories?l
 }
 ```
 
-### Get Snaps by Story ID[​**](#get-snaps-by-story-id "Copy to clipboard")
+### Get Snaps by Story ID
 
 This endpoint retrieves Snaps by the Story ID.
 
@@ -297,13 +297,13 @@ This endpoint retrieves Snaps by the Story ID.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories/{story_id}/snaps
 ```
 
-We strongly advise including the storyʼs `created_at` and `ended_at` timestamps in the request. The story timestamps can be found in the *[Get Stories by Profile ID](#get-stories-by-profile-id)* endpoint.
-
-Without the timestamps, the request may timeout.
+> **Warning:** We strongly advise including the storyʼs `created_at` and `ended_at` timestamps in the request. The story timestamps can be found in the *[Get Stories by Profile ID](#get-stories-by-profile-id)* endpoint.
+>
+> Without the timestamps, the request may timeout.
 
 **Parameters**
 
@@ -358,14 +358,14 @@ Without the timestamps, the request may timeout.
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories/{id}/snaps?limit=10&cursor=xxxx"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "937e5df1-1db9-477c-8fb4-14ed043e9f44",
   "request_status": "SUCCESS",
@@ -440,9 +440,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories/{
 }
 ```
 
-Show more▼
-
-### Post Story to Public Profile[​**](#post-story-to-public-profile "Copy to clipboard")
+### Post Story to Public Profile
 
 Story posting involves the following steps :
 
@@ -463,7 +461,7 @@ The media being used for story posting must adhere to the following constraints:
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/stories
 ```
 
@@ -521,7 +519,7 @@ Common error codes:
 
 **Example**
 
-```
+```sh
 curl -X POST  \
   -d '{"media_id": "123c1688-3725-452e-ade2-d89645cd2486", "link": "https://www.example.com/happyhoneybears"}' \
   -H "Content-Type: application/json"  \
@@ -531,14 +529,14 @@ curl -X POST  \
 
 **Response**
 
-```
+```json
 {
   "request_id": "5007083c-cef7-4638-bea7-1b8a6d5b7281",
   "request_status": "SUCCESS"
 }
 ```
 
-#### Link sticker[​**](#link-sticker "Copy to clipboard")
+#### Link sticker
 
 Apps that call the API with an OAuth access token can post link stickers.
 
@@ -551,7 +549,7 @@ Apps that call the API with an OAuth access token can post link stickers.
 
 **Example with a link sticker**
 
-```
+```sh
 curl -X POST  \
   -d '{"media_id": "123c1688-3725-452e-ade2-d89645cd2486", "link": "https://www.example.com/happyhoneybears", "link_sticker_placement": {"center_x": 0.5, "center_y": 0.3}}' \
   -H "Content-Type: application/json"  \
@@ -559,7 +557,7 @@ curl -X POST  \
  https://businessapi.snapchat.com/v1/public_profiles/76da494b-76bc-4bbb-bb27-c5a66fb0d1ab/stories
 ```
 
-#### Caption[​**](#caption "Copy to clipboard")
+#### Caption
 
 Apps that call the API with an OAuth access token can post captions.
 
@@ -572,7 +570,7 @@ Apps that call the API with an OAuth access token can post captions.
 
 **Example with a caption**
 
-```
+```sh
 curl -X POST  \
   -d '{"media_id": "123c1688-3725-452e-ade2-d89645cd2486", "captions": [{"text": "Spring drop is live", "center_y": 0.25}]}' \
   -H "Content-Type: application/json"  \
@@ -580,18 +578,18 @@ curl -X POST  \
  https://businessapi.snapchat.com/v1/public_profiles/76da494b-76bc-4bbb-bb27-c5a66fb0d1ab/stories
 ```
 
-#### Media for link stickers and captions[​**](#media-for-link-stickers-and-captions "Copy to clipboard")
+#### Media for link stickers and captions
 
 * Videos must be vertical 9:16. Other shapes are rejected with `VALIDATION_ERROR_OVERLAY_REQUIRES_VERTICAL_VIDEO`.
 * 16:9 videos are accepted, because phones often store vertical video as 16:9 with a rotation. On a truly landscape video, the sticker or caption is stretched across it, so post landscape video without `link` or `captions`.
 * Photos of any shape are accepted. A photo that isn't 9:16 is letterboxed to 9:16 on black, as the Snapchat apps show it, so the sticker and caption land where they were placed.
 * Photos can be at most 4320px wide and 7680px tall. Larger photos are rejected with `MEDIA_INVALID`.
 
-## Saved Stories[​**](#saved-stories "Copy to clipboard")
+## Saved Stories
 
 Saved Stories can be retrieved in batch, by profile ID. Snaps contained in the saved stories can be retrieved by the Saved Story ID.
 
-### Get Saved Stories by Profile ID[​**](#get-saved-stories-by-profile-id "Copy to clipboard")
+### Get Saved Stories by Profile ID
 
 This endpoint retrieves all Saved Stories for a given profile.
 
@@ -599,7 +597,7 @@ This endpoint retrieves all Saved Stories for a given profile.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories
 ```
 
@@ -646,14 +644,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories?limit=10&cursor=xxxx"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "0efe011f-4f91-409b-8329-987d29769c40",
   "request_status": "SUCCESS",
@@ -676,7 +674,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_sto
 }
 ```
 
-### Get Snaps by Saved Story ID[​**](#get-snaps-by-saved-story-id "Copy to clipboard")
+### Get Snaps by Saved Story ID
 
 This endpoint retrieves a Snaps by the Saved Story ID.
 
@@ -684,7 +682,7 @@ This endpoint retrieves a Snaps by the Saved Story ID.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories/{id}/snaps
 ```
 
@@ -738,14 +736,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories/{
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories/{id}/snaps?limit=10&cursor=xxxx"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "0efe011f-4f91-409b-8329-987d29769c40",
   "request_status": "SUCCESS",
@@ -771,7 +769,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_sto
 }
 ```
 
-### Create A Saved Story[​**](#create-a-saved-story "Copy to clipboard")
+### Create A Saved Story
 
 A Saved Story can be created using any of these sources :
 
@@ -783,7 +781,7 @@ A Saved Story can be created using any of these sources :
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories
 ```
 
@@ -821,7 +819,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories
 
 **Example**
 
-```
+```sh
 curl -X POST \
 -d '{"saved_stories":[{"title":"My Saved Story", "snap_sources":[{"spotlight_id":"meowmeow"}, {"media_id":"meowmeow"}, {"snap_id":"meowmeow"}]}]}' \
 -H 'Authorization: Bearer <ACCESS_TOKEN>' \
@@ -830,7 +828,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories
 
 **Response**
 
-```
+```json
 {
   "request_id": "014330f8-fe34-4f0e-89b0-b55bf35b120a",
   "request_status": "SUCCESS",
@@ -845,7 +843,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories
 }
 ```
 
-### Delete a Saved Story[​**](#delete-a-saved-story "Copy to clipboard")
+### Delete a Saved Story
 
 This endpoint permanently deletes a Saved Story from the profile. Deletion cannot be undone.
 
@@ -853,7 +851,7 @@ This endpoint permanently deletes a Saved Story from the profile. Deletion canno
 
 DELETE
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories/{saved_story_id}
 ```
 
@@ -876,7 +874,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/saved_stories/{
 
 **Example**
 
-```
+```sh
 curl -X DELETE \
   -H "Authorization: Bearer <ACCESS_TOKEN>" \
   https://businessapi.snapchat.com/v1/public_profiles/76da494b-76bc-4bbb-bb27-c5a66fb0d1ab/saved_stories/11290c7c-9c56-4bdd-8848-7ce77fed88a3
@@ -884,16 +882,16 @@ curl -X DELETE \
 
 **Response**
 
-```
+```json
 {
   "request_id": "3b9e7c21-5d4f-4a8b-b6e2-9f1a0c3d7e54",
   "request_status": "SUCCESS"
 }
 ```
 
-## Spotlights[​**](#spotlights "Copy to clipboard")
+## Spotlights
 
-### Get Spotlights by Profile ID[​**](#get-spotlights-by-profile-id "Copy to clipboard")
+### Get Spotlights by Profile ID
 
 This endpoint retrieves all Spotlights for a given profile.
 
@@ -901,7 +899,7 @@ This endpoint retrieves all Spotlights for a given profile.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights
 ```
 
@@ -953,14 +951,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights?limit=10&cursor=xxxx"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "0efe011f-4f91-409b-8329-987d29769c40",
   "request_status": "SUCCESS",
@@ -999,9 +997,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlight
 }
 ```
 
-Show more▼
-
-### Get a Spotlight by Spotlight ID[​**](#get-a-spotlight-by-spotlight-id "Copy to clipboard")
+### Get a Spotlight by Spotlight ID
 
 This endpoint retrieves a Spotlight for a given profile and spotlight id.
 
@@ -1009,7 +1005,7 @@ This endpoint retrieves a Spotlight for a given profile and spotlight id.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{spotlight_id}
 ```
 
@@ -1036,14 +1032,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{spo
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{spotlight_id}"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "0efe011f-4f91-409b-8329-987d29769c40",
   "request_status": "SUCCESS",
@@ -1066,7 +1062,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlight
 }
 ```
 
-### Post Spotlight[​**](#post-spotlight "Copy to clipboard")
+### Post Spotlight
 
 Spotlight posting involves the following steps :
 
@@ -1084,7 +1080,7 @@ Spotlight posting involves the following steps :
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights
 ```
 
@@ -1126,7 +1122,7 @@ Common error codes:
 
 **Example**
 
-```
+```sh
 curl -X POST  \
   -d '{"media_id":"123c1688-3725-452e-ade2-d89645cd2486", "description":"hello #world", "locale":"en_US", "link":"https://www.example.com/happyhoneybears"}' \
   -H "Content-Type: application/json"  \
@@ -1136,7 +1132,7 @@ curl -X POST  \
 
 **Response**
 
-```
+```json
 {
   "request_id": "5007083c-cef7-4638-bea7-1b8a6d5b7281",
   "spotlight_id": "W7_EDlXWTBiXAEEniNoMPwAAYZmJ2cHZmeGd6AYKzgDcrAYKzgDaiAAAAAA",
@@ -1144,7 +1140,7 @@ curl -X POST  \
 }
 ```
 
-### Delete a Spotlight[​**](#delete-a-spotlight "Copy to clipboard")
+### Delete a Spotlight
 
 This endpoint permanently deletes a Spotlight posted by the profile. A deleted Spotlight is removed from the Public Profile and is no longer distributed on Spotlight. If the Spotlight was posted as part of a multi-snap post, the entire post is deleted. Deletion cannot be undone.
 
@@ -1152,7 +1148,7 @@ This endpoint permanently deletes a Spotlight posted by the profile. A deleted S
 
 DELETE
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{spotlight_id}
 ```
 
@@ -1175,7 +1171,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{spo
 
 **Example**
 
-```
+```sh
 curl -X DELETE \
   -H "Authorization: Bearer <ACCESS_TOKEN>" \
   https://businessapi.snapchat.com/v1/public_profiles/76da494b-76bc-4bbb-bb27-c5a66fb0d1ab/spotlights/W7_EDlXWTBiXAEEniNoMPwAAYZmJ2cHZmeGd6AYKzgDcrAYKzgDaiAAAAAA
@@ -1183,14 +1179,14 @@ curl -X DELETE \
 
 **Response**
 
-```
+```json
 {
   "request_id": "8f0d2a6e-4b1c-4f7e-9a3d-2c5b6e7f8a91",
   "request_status": "SUCCESS"
 }
 ```
 
-### Hide a Spotlight from the Profile[​**](#hide-a-spotlight-from-the-profile "Copy to clipboard")
+### Hide a Spotlight from the Profile
 
 This endpoint hides a Spotlight posted by the profile from the Public Profile. The Spotlight is not deleted: it is still distributed on Spotlight, and ads that use it keep running. To remove a Spotlight entirely, use [Delete a Spotlight](#delete-a-spotlight).
 
@@ -1202,7 +1198,7 @@ A Spotlight is shown on the profile from the moment it is posted until this requ
 
 PATCH
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/spotlights/{spotlight_id}/profile_visibility
 ```
 
@@ -1233,7 +1229,7 @@ Common error codes:
 
 **Example**
 
-```
+```sh
 curl -X PATCH \
   -d '{"shown_on_profile": false}' \
   -H "Content-Type: application/json" \
@@ -1243,14 +1239,14 @@ curl -X PATCH \
 
 **Response**
 
-```
+```json
 {
   "request_id": "8f0d2a6e-4b1c-4f7e-9a3d-2c5b6e7f8a91",
   "request_status": "SUCCESS"
 }
 ```
 
-## Social Listening[​**](#social-listening "Copy to clipboard")
+## Social Listening
 
 When trying to identify and understand which creators are talking about which brands on Snapchat, utilizing the content metadata fields provided by the api can be very useful. The content metadata fields can be found to varying degrees under each asset type i.e. **Spotlight**, **Stories** and **Saved Stories**. There are three fields associated with content metadata:
 
@@ -1260,19 +1256,19 @@ When trying to identify and understand which creators are talking about which br
 
 These fields are nullable, meaning in cases where relevant text doesnʼt exist on the asset, these will not be returned in the response.
 
-#### Spotlight[​**](#spotlight "Copy to clipboard")
+#### Spotlight
 
 Content Metadata associated with a spotlight is available on the [Get spotlights by profile](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-spotlights-by-profile-id) endpoint. When metadata exists, all the three fields will be returned.
 
-#### Stories[​**](#stories-1 "Copy to clipboard")
+#### Stories
 
 Since Stories can comprise of multiple snaps, the content metadata fields are available via the [Get Snaps by Story Id](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-snaps-by-stroy-id) endpoint. Only the Caption field is returned as Title is not exactly a feature on story.
 
-#### Saved Stories[​**](#saved-stories-1 "Copy to clipboard")
+#### Saved Stories
 
 Similar to stories, saved stories can have multiple snaps and therefore the content metadata fields are available via the [Get snaps by Saved Story Id](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-snaps-by-saved-story-id) endpoint. This endpoint can return caption and title. Note that the content on the caption field is concatenated text. We recommend utilizing regex and/or string search to match necessary keywords.
 
-### Image Based Content Metadata[​**](#image-based-content-metadata "Copy to clipboard")
+### Image Based Content Metadata
 
 **Note: This feature is behind an allowlist. To request access, please reach out to your Snap point of contact to request access.**
 
@@ -1281,11 +1277,11 @@ With this API feature we provide machine learning generated tags on creator cont
 * The **ml\_tags** can be retrieved for spotlights using the [Get spotlights by profile](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-spotlights-by-profile-id) endpoint.
 * The **ml\_tags** can be retrieved for stories using the [Get Snaps by Story Id](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-snaps-by-stroy-id) endpoint.
 
-## Lenses[​**](#lenses "Copy to clipboard")
+## Lenses
 
 Lenses can be retrieved in batch, by profile ID. or individually by the lens ID.
 
-### Lens Entity[​**](#lens-entity "Copy to clipboard")
+### Lens Entity
 
 | Field             | Description                             | Is Public | Possible Values                                                                                                                                                                                  | Possible Values                |
 | ----------------- | --------------------------------------- | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------ |
@@ -1328,7 +1324,7 @@ Lenses can be retrieved in batch, by profile ID. or individually by the lens ID.
 | messages              | List of rejection messages   |                 |
 | violating\_components | List of violating components |                 |
 
-### Get Lenses by Profile ID[​**](#get-lenses-by-profile-id "Copy to clipboard")
+### Get Lenses by Profile ID
 
 This endpoint retrieves all lenses for a given profile.
 
@@ -1336,7 +1332,7 @@ This endpoint retrieves all lenses for a given profile.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/lenses
 ```
 
@@ -1370,14 +1366,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/lenses
 
 **Examples**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/lenses?limit=10&cursor=xxxx"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "5fc377d1-86ad-45bb-92d7-b9c1818d8e2c",
   "request_status": "SUCCESS",
@@ -1415,9 +1411,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/lenses?li
 }
 ```
 
-Show more▼
-
-### Get Lens by Lens ID[​**](#get-lens-by-lens-id "Copy to clipboard")
+### Get Lens by Lens ID
 
 This endpoint retrieves a Lens by the Lens ID.
 
@@ -1425,7 +1419,7 @@ This endpoint retrieves a Lens by the Lens ID.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/lenses/{lens_id}
 ```
 
@@ -1457,14 +1451,14 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/lenses/{lens_id
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/lenses/{lens_id}"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "0829f500-066f-4cfb-b750-a5b37cfeea66",
   "request_status": "SUCCESS",
@@ -1498,9 +1492,7 @@ curl "https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/lenses/{l
 }
 ```
 
-Show more▼
-
-## Sharing Policies[​**](#sharing-policies "Copy to clipboard")
+## Sharing Policies
 
 Sharing policies can be used to share access to a resource from one Organization to another Organization, currently the resources that can be shared are pixels and public profiles. To revoke the access the sharing policy can be deleted.
 
@@ -1529,7 +1521,7 @@ Sharing policies can be used to share access to a resource from one Organization
 | resource\_id   | the id of the entity   | R        | id of the entity that the source is to be shared with |
 | resource\_type | the type of the entity | R        | adaccounts,organizations                              |
 
-### List Sharing Policies[​**](#list-sharing-policies "Copy to clipboard")
+### List Sharing Policies
 
 This request will list all the resources shared with a specific ad account, it accepts multiple parameters via a comma separated string.
 
@@ -1537,7 +1529,7 @@ This request will list all the resources shared with a specific ad account, it a
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/adaccounts/{ad_account_id}/sharing_policies?shared_resource_types={resource_type}
 ```
 
@@ -1551,7 +1543,7 @@ https://businessapi.snapchat.com/v1/adaccounts/{ad_account_id}/sharing_policies?
 
 This requests fetches all Pixels, Public Profiles and Catalogs shared with the Ad Account
 
-```
+```sh
 curl \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     'https://businessapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/sharing_policies?shared_resource_types=public_profiles,pixels,catalogs,mobile_apps
@@ -1559,7 +1551,7 @@ curl \
 
 **Example response**
 
-```
+```json
 {
   "request_id": "5aafcbe4-17b5-4484-affa-5c98af0f5cf2",
   "request_status": "SUCCESS",
@@ -1604,15 +1596,13 @@ curl \
 }
 ```
 
-Show more▼
-
-### Create Sharing Policies for Ad Accounts in the Same Organization[​**](#create-sharing-policies-for-ad-accounts-in-the-same-organization "Copy to clipboard")
+### Create Sharing Policies for Ad Accounts in the Same Organization
 
 **HTTP Request**
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/{resource_type}/{resource_id}/sharing_policies
 ```
 
@@ -1633,7 +1623,7 @@ https://businessapi.snapchat.com/v1/{resource_type}/{resource_id}/sharing_polici
 
 This request shares a Public Profile entity to an Ad Account within the same Organization.
 
-```
+```sh
 curl -X POST \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     -H 'Content-Type: application/json' \
@@ -1656,7 +1646,7 @@ curl -X POST \
 
 **Example response**
 
-```
+```json
 {
   "request_id": "eb0bf046-5eb9-42e7-99fd-234994d66ce4",
   "request_status": "SUCCESS",
@@ -1679,7 +1669,7 @@ curl -X POST \
 }
 ```
 
-### Create Sharing Policies for an External Organization[​**](#create-sharing-policies-for-an-external-organization "Copy to clipboard")
+### Create Sharing Policies for an External Organization
 
 To create a sharing policy with an external Organization you will need to carry out an API request specifying the resource to be shared and the Organization it's to be shared with, if the request is successful it will return a sharing\_policy\_id.
 
@@ -1689,7 +1679,7 @@ The sharing\_policy\_id should be stored as it's required to be passed as parent
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/{resource_type}/{resource_id}/sharing_policies
 ```
 
@@ -1710,7 +1700,7 @@ https://businessapi.snapchat.com/v1/{resource_type}/{resource_id}/sharing_polici
 
 This request creates a sharing policy for the Public Profile Id f7ef8b72-f826-4ae1-acae-3c5ce40d4c35 to be shared to the external Organization id dc4cd3c0-0628-4fb1-8c73-54e1f4a69abe , note how the response passes back a sharing\_policy\_id.
 
-```
+```sh
 curl -X POST \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     -H 'Content-Type: application/json' \
@@ -1734,7 +1724,7 @@ curl -X POST \
 
 **Example Response** A sharing\_policy\_id is returned by the API response.
 
-```
+```json
 {
   "request_id": "b08b5c1d-b602-44a1-a6f7-b7f796545993",
   "request_status": "SUCCESS",
@@ -1758,7 +1748,7 @@ curl -X POST \
 }
 ```
 
-### Create Sharing Policies for an Ad Account in an External Organization[​**](#create-sharing-policies-for-an-ad-account-in-an-external-organization "Copy to clipboard")
+### Create Sharing Policies for an Ad Account in an External Organization
 
 Before a resource can be shared with an external Ad Account, the resource must first be shared with the external Organization. Once the resource has been shared with the external Organization the sharing\_policy\_id of that request needs to be stored and used as parent\_policy\_id when sharing the resource with individual Ad Accounts in the external Organization.
 
@@ -1766,7 +1756,7 @@ Before a resource can be shared with an external Ad Account, the resource must f
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/{resource_type}/{resource_id}/sharing_policies
 ```
 
@@ -1790,7 +1780,7 @@ The following request shares the Pixel Id ab9e91ac-d1f6-4d73-bce9-473992de27a7 w
 
 In order to achieve this the parent\_policy\_id must be provided, this refers to the sharing\_policy\_id which was created when the resource was shared to the Organization.
 
-```
+```sh
 curl -X POST \
    -H 'Authorization: Bearer <ACCESS_TOKEN>' \
    -H 'Content-Type: application/json' \
@@ -1814,7 +1804,7 @@ curl -X POST \
 
 **Example Response**
 
-```
+```json
 {
   "request_id": "c55e31db-bcd3-46b9-aa65-76cdd993a370",
   "request_status": "SUCCESS",
@@ -1838,7 +1828,7 @@ curl -X POST \
 }
 ```
 
-### Delete a Sharing Policy[​**](#delete-a-sharing-policy "Copy to clipboard")
+### Delete a Sharing Policy
 
 Deleting a Sharing Policy means the resource will become inaccessible to the target Ad Account or Organization.
 
@@ -1846,7 +1836,7 @@ Deleting a Sharing Policy means the resource will become inaccessible to the tar
 
 DELETE
 
-```
+```sh
 https://businessapi.snapchat.com/v1/sharing_policies/{sharing_policy_id}
 ```
 
@@ -1860,7 +1850,7 @@ https://businessapi.snapchat.com/v1/sharing_policies/{sharing_policy_id}
 
 This request deletes sharing policy id 7b57fd0d-5b75-4c1c-ac36-35f905cbeccf
 
-```
+```sh
 curl -X DELETE \
     -H 'Authorization: Bearer <ACCESS_TOKEN>'
     'https://businessapi.snapchat.com/v1/sharing_policies/7b57fd0d-5b75-4c1c-ac36-35f905cbeccf'
@@ -1868,7 +1858,7 @@ curl -X DELETE \
 
 **Example response**
 
-```
+```json
 {
   "request_id": "6c8015bb-ec37-4079-9581-6a0b324088d5",
   "request_status": "SUCCESS"
@@ -1882,7 +1872,7 @@ Common error codes:
 | VALIDATION\_ERROR\_SHARED\_PAYMENT\_METHOD\_IN\_USE | The sharing policy gives another Organization Admin access to an Ad Account, and that Organization pays for the Ad Account or has a pending payment method change to it. Cancel the pending change, or move the payment back to the Organization that owns the Ad Account, and then delete the sharing policy again. The sharing policy is not deleted. |
 | PAYMENT\_STATE\_READ\_FAILURE                       | Snapchat could not confirm which Organization pays for the Ad Account. Try the request again later. The sharing policy is not deleted.                                                                                                                                                                                                                  |
 
-## Audience Segment Sharing Policies[​**](#audience-segment-sharing-policies "Copy to clipboard")
+## Audience Segment Sharing Policies
 
 Sharing policies can be used to share access to an audience segment with ad accounts within the same Organization, or with ad accounts in another Organization. To revoke the access the sharing policy should be deleted.
 
@@ -1913,7 +1903,7 @@ Audience segments differ from other shareable resources such as pixels and mobil
 | resource\_id   | the id of the entity   | R        | id of the entity that the segment is to be shared with |
 | resource\_type | the type of the entity | R        | adaccounts,organizations                               |
 
-### List Sharing Policies by Audience Segment[​**](#list-sharing-policies-by-audience-segment "Copy to clipboard")
+### List Sharing Policies by Audience Segment
 
 This request will list all sharing policies where the given audience segment is the source, including both in-org and cross-org policies.
 
@@ -1925,7 +1915,7 @@ A `target.resource_type` of `organizations` indicates a cross-org parent policy 
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/segments/{segment_id}/sharing_policies
 ```
 
@@ -1952,7 +1942,7 @@ https://businessapi.snapchat.com/v1/segments/{segment_id}/sharing_policies
 
 This request fetches all sharing policies for audience segment `a1b2c3d4-0000-0000-0000-000000000001`.
 
-```
+```sh
 curl \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     'https://businessapi.snapchat.com/v1/segments/a1b2c3d4-0000-0000-0000-000000000001/sharing_policies'
@@ -1960,7 +1950,7 @@ curl \
 
 **Example response**
 
-```
+```json
 {
   "request_id": "e3f7a1c2-0000-0000-0000-000000000099",
   "request_status": "SUCCESS",
@@ -2006,21 +1996,19 @@ curl \
 }
 ```
 
-Show more▼
-
 In this example:
 
 * `f0000001` is a **cross-org parent policy** — the audience segment is shared with an external organization.
 * `f0000002` is a **cross-org child policy** — the audience segment is shared with an ad account in that external organization (`parent_policy_id` links back to `f0000001`).
 * `f0000003` is an **in-org policy** — the audience segment is shared with an ad account in the owning organization.
 
-### Create Audience Sharing Policies for Ad Accounts in the Same Organization[​**](#create-audience-sharing-policies-for-ad-accounts-in-the-same-organization "Copy to clipboard")
+### Create Audience Sharing Policies for Ad Accounts in the Same Organization
 
 **HTTP Request**
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/segments/{segment_id}/sharing_policies
 ```
 
@@ -2040,7 +2028,7 @@ https://businessapi.snapchat.com/v1/segments/{segment_id}/sharing_policies
 
 This request shares audience segment `a1b2c3d4-0000-0000-0000-000000000001` with an ad account within the same Organization.
 
-```
+```sh
 curl -X POST \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     -H 'Content-Type: application/json' \
@@ -2063,7 +2051,7 @@ curl -X POST \
 
 **Example response**
 
-```
+```json
 {
   "request_id": "eb0bf046-5eb9-42e7-99fd-234994d66ce4",
   "request_status": "SUCCESS",
@@ -2086,7 +2074,7 @@ curl -X POST \
 }
 ```
 
-### Create Audience Sharing Policies for an External Organization[​**](#create-audience-sharing-policies-for-an-external-organization "Copy to clipboard")
+### Create Audience Sharing Policies for an External Organization
 
 To create a sharing policy with an external Organization you will need to carry out an API request specifying the audience segment to be shared and the Organization it is to be shared with. If the request is successful it will return a sharing\_policy\_id.
 
@@ -2096,7 +2084,7 @@ The sharing\_policy\_id should be stored as it is required to be passed as paren
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/segments/{segment_id}/sharing_policies
 ```
 
@@ -2116,7 +2104,7 @@ https://businessapi.snapchat.com/v1/segments/{segment_id}/sharing_policies
 
 This request creates a sharing policy for audience segment `a1b2c3d4-0000-0000-0000-000000000001` to be shared with the external Organization `b2c3d4e5-0000-0000-0000-000000000002`. Note how the response passes back a sharing\_policy\_id.
 
-```
+```sh
 curl -X POST \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     -H 'Content-Type: application/json' \
@@ -2141,7 +2129,7 @@ curl -X POST \
 
 A sharing\_policy\_id is returned by the API response.
 
-```
+```json
 {
   "request_id": "b08b5c1d-b602-44a1-a6f7-b7f796545993",
   "request_status": "SUCCESS",
@@ -2164,7 +2152,7 @@ A sharing\_policy\_id is returned by the API response.
 }
 ```
 
-### Create Audience Sharing Policies for an Ad Account in an External Organization[​**](#create-audience-sharing-policies-for-an-ad-account-in-an-external-organization "Copy to clipboard")
+### Create Audience Sharing Policies for an Ad Account in an External Organization
 
 Before an audience segment can be shared with an ad account in an external Organization, the segment must first be shared with that external Organization. Once the segment has been shared with the external Organization, the sharing\_policy\_id of that request must be stored and used as the parent\_policy\_id when sharing the segment with a specific ad account in the external Organization.
 
@@ -2172,7 +2160,7 @@ Before an audience segment can be shared with an ad account in an external Organ
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/segments/{segment_id}/sharing_policies
 ```
 
@@ -2193,7 +2181,7 @@ https://businessapi.snapchat.com/v1/segments/{segment_id}/sharing_policies
 
 The following request shares audience segment `a1b2c3d4-0000-0000-0000-000000000001` with ad account `c3d4e5f6-0000-0000-0000-000000000003` in the external Organization. The `parent_policy_id` references the `sharing_policy_id` created when the segment was shared with the Organization.
 
-```
+```sh
 curl -X POST \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     -H 'Content-Type: application/json' \
@@ -2217,7 +2205,7 @@ curl -X POST \
 
 **Example Response**
 
-```
+```json
 {
   "request_id": "c55e31db-bcd3-46b9-aa65-76cdd993a370",
   "request_status": "SUCCESS",
@@ -2241,7 +2229,7 @@ curl -X POST \
 }
 ```
 
-### Delete an Audience Sharing Policy[​**](#delete-an-audience-sharing-policy "Copy to clipboard")
+### Delete an Audience Sharing Policy
 
 Deleting a sharing policy means the audience segment will become inaccessible to the target ad account or organization. To fully revoke cross-org access, delete the child policy first, then delete the parent policy.
 
@@ -2249,7 +2237,7 @@ Deleting a sharing policy means the audience segment will become inaccessible to
 
 DELETE
 
-```
+```sh
 https://businessapi.snapchat.com/v1/sharing_policies/{sharing_policy_id}
 ```
 
@@ -2263,7 +2251,7 @@ https://businessapi.snapchat.com/v1/sharing_policies/{sharing_policy_id}
 
 This request deletes sharing policy id `f0000002-0000-0000-0000-000000000002`.
 
-```
+```sh
 curl -X DELETE \
     -H 'Authorization: Bearer <ACCESS_TOKEN>' \
     'https://businessapi.snapchat.com/v1/sharing_policies/f0000002-0000-0000-0000-000000000002'
@@ -2271,7 +2259,7 @@ curl -X DELETE \
 
 **Example response**
 
-```
+```json
 {
   "request_id": "6c8015bb-ec37-4079-9581-6a0b324088d5",
   "request_status": "SUCCESS"

@@ -1,33 +1,33 @@
 # Audience Insights
 
-## Get Audience Insights[​**](#get-audience-insights "Copy to clipboard")
+## Get Audience Insights
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/targeting_insights`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description                  |
 | --------------- | ------- | ---------------------------- |
 | ad\_account\_id |         | The Ad Account ID to be used |
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute       | Description          | Required | Possible Values                                                      |
 | --------------- | -------------------- | -------- | -------------------------------------------------------------------- |
 | base\_spec      | Valid targeting spec | R        | Any valid spec described [here](/marketing-api/Ads-API/targeting.md) |
 | targeting\_spec | Valid targeting spec | R        | Any valid spec described [here](/marketing-api/Ads-API/targeting.md) |
 
-### Query Parameters[​**](#query-parameters "Copy to clipboard")
+### Query Parameters
 
 | Parameter           | Description                               | Required | Possible Values                                               |
 | ------------------- | ----------------------------------------- | -------- | ------------------------------------------------------------- |
 | dimension\_category | The category to filter the output results | O        | Can be one of: demo/geo/device/interest/engagement/aggregated |
 
-## Example[​**](#example "Copy to clipboard")
+## Example
 
-```
+```shell
 curl -X POST \
   -d '{"base_spec": {"interests": [{"category_id": ["SLC_36"]}],"geos": [{"country_code": "us"}]},"targeting_spec": {"interests": [{"category_id": ["SLC_37"]}],"geos": [{"country_code": "us"}]}}'\
   -H "Content-Type: application/json" \
@@ -37,7 +37,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5b21985200ff0b57ca241c591c0001737e616473617069736300016275696c642d35336630363134382d312d3137352d3100010137",
@@ -243,5 +243,3 @@ curl -X POST \
     }
 }
 ```
-
-Show more▼

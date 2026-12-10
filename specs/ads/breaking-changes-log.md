@@ -1,15 +1,15 @@
 # Breaking Changes Log
 
-## April 2020[​**](#april-2020 "Copy to clipboard")
+## April 2020
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adsquads/079abe5b-8aa3-4009-9932-66e0b0a2c75c?return_placement_v2=true" \
   -H "Authorization: Bearer  meowmeowmeow"
 ```
 
 > Example, this Ad Squad using multi-country targeting is targeting the US and Canada:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5e821b1100ff00ff5566930ea67e0001737e7465616d6b6f363139000161646d616e616765722d6170693a6275696c642d61643137333166302d312d3333382d3000010145",
@@ -62,9 +62,7 @@ curl "https://adsapi.snapchat.com/v1/adsquads/079abe5b-8aa3-4009-9932-66e0b0a2c7
 }
 ```
 
-Show more▼
-
-### Multi-country targeting[​**](#multi-country-targeting "Copy to clipboard")
+### Multi-country targeting
 
 Multi-country targeting is available through the API starting April 1st! This will enable advertisers to set up Ad Squads targeting any combination of countries across the world.
 
@@ -74,11 +72,11 @@ This will launch broadly in Ads Manager in late April, and you will start to see
 
 If your app is updating the `targeting_spec` of the AdSquad entity you should take multi-country targeting into consideration to allow multi-country.
 
-## March 2020[​**](#march-2020 "Copy to clipboard")
+## March 2020
 
 We are introducing breaking changes to our API. The deprecation date will be 90 days after the announcement date, with final end of life for legacy APIs and fields two weeks after the sunset date.
 
-### Deprecation of Insight parameters `dimension` and `pivots`[​**](#deprecation-of-insight-parameters-dimension-and-pivots "Copy to clipboard")
+### Deprecation of Insight parameters `dimension` and `pivots`
 
 Deprecation Schedule<br /><!-- -->Announcement Date: March 20th, 2020<br /><!-- -->Sunset Date: June 20th, 2020
 
@@ -87,7 +85,7 @@ Deprecation Schedule<br /><!-- -->Announcement Date: March 20th, 2020<br /><!-- 
 * Delivery Insights via `report_dimension` are only available from January 1st, 2020.
 * After the deprecation you will still be able to use `dimension` and `pivots` to retrieve data finalized prior to the 20th June 2020.
 
-### New `bid_strategy` attribute replaces `auto_bid` and `target_bid`[​**](#new-bid_strategy-attribute-replaces-auto_bid-and-target_bid "Copy to clipboard")
+### New `bid_strategy` attribute replaces `auto_bid` and `target_bid`
 
 Deprecation Schedule<br /><!-- -->Announcement Date: March 20th, 2020<br /><!-- -->Sunset Date: June 20th, 2020
 
@@ -97,7 +95,7 @@ Deprecation Schedule<br /><!-- -->Announcement Date: March 20th, 2020<br /><!-- 
 * During the 90 day transition period `bid_strategy` will co-exist with `auto_bid` and `target_bid`
 * See section on [bid\_strategy](/marketing-api/Ads-API/ad-squads.md#bid-strategy)
 
-### Deprecation of `placement` in favour of `placement_v2`[​**](#deprecation-of-placement-in-favour-of-placement_v2 "Copy to clipboard")
+### Deprecation of `placement` in favour of `placement_v2`
 
 Deprecation Schedule<br /><!-- -->Announcement Date: March 20th, 2020<br /><!-- -->Sunset Date: June 20th, 2020
 

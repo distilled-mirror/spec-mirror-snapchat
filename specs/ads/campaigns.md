@@ -2,7 +2,7 @@
 
 A campaign has a business objective and organizes *Ad Squads*. You can define a goal and view stats for this campaign to see whether your goal has been reached. The reports and stats combines all the ad squads within this campaign.
 
-### Campaign Attributes[​**](#campaign-attributes "Copy to clipboard")
+### Campaign Attributes
 
 | Attribute                   | Description                                                                                                                      | Required                                                                                                                                                                                       | Possible Values                                                                                                                                                          |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -44,7 +44,7 @@ Campaign daily budgets need to be at least 0.25 times sum of all the budgets of 
 
 In general, campaigns with a RESERVED buy\_model cannot be modified through the API. They must be modified through Snap Ads Manager.
 
-## Mobile App Properties & Attribution logic[​**](#mobile-app-properties--attribution-logic "Copy to clipboard")
+## Mobile App Properties & Attribution logic
 
 The Mobile App property allows advertisers to define an attribution logic with a choice of three different routes:
 
@@ -54,7 +54,7 @@ The Mobile App property allows advertisers to define an attribution logic with a
 
 The Unified attribution configuration also allows for an option where SKAN metrics can supplement the Snapchat attribution and Unified attribution.
 
-#### Mobile App Properties[​**](#mobile-app-properties "Copy to clipboard")
+#### Mobile App Properties
 
 The following attributes are used by the property `mobile_app_properties`
 
@@ -68,7 +68,7 @@ Any Ad Squads created under the Campaign need to mirror the mobile\_app\_id (als
 
 There are no changes to the Ad Squads enrolled into the SKAdnetwork, the specification for [SKAdnetwork enrollment are available here](/marketing-api/Ads-API/ad-squads.md#skadnetwork-tracking).
 
-### Attribution logic[​**](#attribution-logic "Copy to clipboard")
+### Attribution logic
 
 This table outlines how to define the attribution logic via the `mobile_app_properties` and the necessary settings at Campaign and Ad Squad level.
 
@@ -81,13 +81,13 @@ Note that for Snapchat attribution optimization the `mobile_app_properties` attr
 | Optimise for unified attribution outcomes across Snapchat and your MMP.                                          | UNIFIED                      | `"mobile_app_properties": {"skad_network_status": "NOT_ENROLLED","mobile_app_id": "07b517bb-9cdb-42ef-ba77-9dd9a9eb2dc1","app_optimization_type": "UNIFIED" }`               | -                                                                                                                 |
 | Optimise for unified attribution outcomes across Snapchat and your MMP. Supplement with SKAdNetwork measurement. | UNIFIED\_WITH\_SKAN\_MEASURE | `"mobile_app_properties": {"skad_network_status": "ENROLLED","mobile_app_id": "78b0a193-5676-4fce-a774-05114e63c321","app_optimization_type": "UNIFIED_WITH_SKAN_MEASURE" }` | `"skadnetwork_properties": {"status": "ENROLLED","ecid_enrollment_status": "ATTACHED","enable_skoverlay": true }` |
 
-#### Example - SKAd enrollment via app\_optimization\_type[​**](#example---skad-enrollment-via-app_optimization_type "Copy to clipboard")
+#### Example - SKAd enrollment via app\_optimization\_type
 
 These settings enrols the Campaign and all underlying Ad Squads to optimise for SKAdNetwork attribution and performance.
 
 *Campaign settings*
 
-```
+```json
 {
   "mobile_app_properties": {
     "skad_network_status": "ENROLLED",
@@ -99,7 +99,7 @@ These settings enrols the Campaign and all underlying Ad Squads to optimise for 
 
 *Ad Squad settings*
 
-```
+```json
 {
   "skadnetwork_properties": {
     "status": "ENROLLED",
@@ -109,7 +109,7 @@ These settings enrols the Campaign and all underlying Ad Squads to optimise for 
 }
 ```
 
-### Unified Attribution[​**](#unified-attribution "Copy to clipboard")
+### Unified Attribution
 
 Unified Attribution combines Snapchat signals with MMP-modeled outcomes and currently supports AppsFlyer and Adjust. Eligibility depends on Ad Account activity and signal readiness, check it with the [eligibility endpoint](/marketing-api/Ads-API/ad-squads.md#snap-app-id---conversion-window-availability) at the Ad Squad level.
 
@@ -120,7 +120,7 @@ After checking eligibility and confirming access, Campaigns can be configured to
 
 Both options provide additional conversion metrics based on MMP-reported outcomes. Use conversion\_source\_types=app to return app and MMP metrics together for more informations and examples see [Unified Attribution metrics](/marketing-api/Ads-API/measurement.md#unified-attribution-metrics)
 
-### Snap Ads Manager - Business logic[​**](#snap-ads-manager---business-logic "Copy to clipboard")
+### Snap Ads Manager - Business logic
 
 There is no requirement to use the same business logic as Snap Ads Manager (ads.snapchat.com) but if you wish to mirror this logic it’s outlined in this section.
 
@@ -133,7 +133,7 @@ The `mobile_app_properties` attribute is offered within Campaigns for the below 
 | TRAFFIC                    | As per [Business logic Objective V2](/marketing-api/Ads-API/campaigns.md#business-logic---objective-to-objective_v2) |
 | SALES                      | As per [Business logic Objective V2](/marketing-api/Ads-API/campaigns.md#business-logic---objective-to-objective_v2) |
 
-### Validations - Mobile App properties[​**](#validations---mobile-app-properties "Copy to clipboard")
+### Validations - Mobile App properties
 
 The `mobile_app_properties` at Campaign level introduces several validations in the Marketing API.
 
@@ -143,7 +143,7 @@ The `mobile_app_properties` at Campaign level introduces several validations in 
 | The mobile\_app\_id and the event\_sources need to be identical.                                                                                                                              | mobile\_app\_id                                                              | event\_sources          | *"sub\_request\_error\_reason": "Error code: E2941, message: Ad squad SKAdNetwork enrollment status must be consistent with campaign. : \[Campaign mobile app id is CAMPAIGN\_MOBILE\_APP\_ID but adSquad mobile app id is AD\_SQUAD\_EVENT\_SOURCES\_ID]"* |
 | The Ad squad attributes are mismatching with the Campaign level settings, the *skadnetwork\_properties* status need to be **ENROLLED** The *ecid\_enrollment\_status* need to be **ATTACHED** | *skad\_network\_status* is **ENROLLED**                                      | skadnetwork\_properties | *"sub\_request\_error\_reason": "Error code: E2941, message: Ad squad SKAdNetwork enrollment status must be consistent with campaign. : \[Campaign skAdNetworkStatus is ENROLLED and AdSquad skAdNetwork Properties is null]"*                              |
 
-## Campaign Objective V2[​**](#campaign-objective-v2 "Copy to clipboard")
+## Campaign Objective V2
 
 The new Campaign level attribute **objective\_v2\_properties** replaces the **objective** attribute, the objective attribute offered users a choice of 12 different Campaign objectives when setting up a Campaign, with the introduction of objective\_v2\_properties this has changed to 5 options.
 
@@ -151,7 +151,7 @@ The objective\_v2\_properties attribute is optional, just as the objective attri
 
 Along with the launch of objective\_v2\_properties we are also launching a new entity named [Ad Squad Render UI Data](/marketing-api/Ads-API/ad-squad-ui-render-data.md) ( **ad\_squad\_ui\_render\_data** ), this entity has a one-to-one relationship with the Ad Squad entity and is part of the business logic decision tree. The Ad Squad Render UI Data tells the business logic whether the Ad Squad contains ads for WEB, APP, or MIXED in the case of a combination of the two,
 
-### Campaign Objective V2 properties[​**](#campaign-objective-v2-properties "Copy to clipboard")
+### Campaign Objective V2 properties
 
 The following attributes are used by the property *objective\_v2\_properties*
 
@@ -160,7 +160,7 @@ The following attributes are used by the property *objective\_v2\_properties*
 | objective\_v2\_type | The Objective type | O        | AWARENESS\_AND\_ENGAGEMENT, SALES, TRAFFIC, APP\_PROMOTION, LEADS |
 | promotion\_type     | The Promotion type | O        | PROMOTE\_PLACES, PROMOTE\_SHOWS, APP\_INSTALL, APP\_REENGAGEMENT  |
 
-### Timelines Objective V2[​**](#timelines-objective-v2 "Copy to clipboard")
+### Timelines Objective V2
 
 | Time                      | Phase                                                                                  | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -168,7 +168,7 @@ The following attributes are used by the property *objective\_v2\_properties*
 | 21 March 2025             | Introduction of translator service from **objective** to **objective\_v2\_properties** | On the 21 March 2025 any application that still creates Campaigns using only the **objective** will have an **objective\_v2\_properties** value applied automatically via our translator service - see table [objective\_v2 - API Campaign creation default behaviour](/marketing-api/Ads-API/campaigns.md#objective_v2---api-campaign-creation-default-behaviour) .                                                                                                                                                                                                                                                                                                                                                                                                              |
 | 24 March 2025             | Backfill of **objective\_v2\_properties**                                              | On the 21 March 2025 we will automatically populate the **objective\_v2\_properties** for campaigns that only contain the **objective** value.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 
-### Business logic - objective to objective\_v2[​**](#business-logic---objective-to-objective_v2 "Copy to clipboard")
+### Business logic - objective to objective\_v2
 
 This table compares the business logic of the **objective** attribute to the new **objective\_v2\_properties** attribute, this allows 3rd party applicationss to fully or partly follow the same Business Logic that Snap Ads Manager offers.
 
@@ -210,7 +210,7 @@ Note that validation given SKAd enablement, Dynamic Ads and HCE (Housing Credit 
 
 \*The objectives PROMOTE\_STORIES and PROMOTE\_PLACES are generally not available to create via the API.
 
-### objective\_v2 - API Campaign creation default behaviour[​**](#objective_v2---api-campaign-creation-default-behaviour "Copy to clipboard")
+### objective\_v2 - API Campaign creation default behaviour
 
 Snap will introduce a translator service which will be used for applications that set only the **objective** attribute on creation of new Campaign entities. This table outlines the default value that will be set by our translator service for applications that have not yet adopted the use of **objective\_v2\_properties** by the 21 March 2025.
 
@@ -229,11 +229,11 @@ Snap will introduce a translator service which will be used for applications tha
 | ENGAGEMENT        | AWARENESS\_AND\_ENGAGEMENT |
 | VIDEO\_VIEW       | TRAFFIC                    |
 
-## Smart Budgets[​**](#smart-budgets "Copy to clipboard")
+## Smart Budgets
 
 The Smart Budgets product allows advertisers to move budget control from the Ad Squad level to the Campaign level, allowing budgets to be moved between Ad Squads dynamically based on where performance will be strongest.
 
-### Campaign level settings[​**](#campaign-level-settings "Copy to clipboard")
+### Campaign level settings
 
 When the pacing is set at Campaign level (`“pacing_level”:”CAMPAIGN”`) the attribute `shared_properties` is required on the Campaign and the exact values defined within it need to be mirrored in all Ad Squads that are added to the Campaign. At least one of daily budget (`daily_budget_micro`) or lifetime budget (`lifetime_spend_cap_micro`) is required when using Smart budgets.
 
@@ -248,7 +248,7 @@ Smart Budgets can be used with Campaigns promoting Housing, Credit and Employmen
 | lifetime\_spend\_cap\_micro | Lifetime spend cap for the campaign (microcurrency)                                                                                                                             | Optional but one of lifetime\_spend\_cap\_micro or daily\_budget\_micro is required |                 |
 | auto\_bid\_max\_bid\_micro  | This attribute is set automatically when shared\_ad\_squad\_bid\_strategy is using AUTOBID , the value is always set to be the max value of the underlying Ad Squads bid values | Read-only                                                                           |                 |
 
-#### shared\_properties[​**](#shared_properties "Copy to clipboard")
+#### shared\_properties
 
 | Attribute                        | Description                                                                                       | Required                                                  | Possible Values                                                  |
 | -------------------------------- | ------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ---------------------------------------------------------------- |
@@ -261,7 +261,7 @@ Smart Budgets can be used with Campaigns promoting Housing, Credit and Employmen
 
 \*Use the Target Cost check to determine if the Ad Account is eligible to use the bid strategy TARGET\_COST
 
-### Target Cost check[​**](#target-cost-check "Copy to clipboard")
+### Target Cost check
 
 This endpoint determines whethere the Campaign and underlying Ad Squad can make use of the `bid_strategy` value **TARGET\_COST**, the response indicates whether **TARGET\_COST** is valid for the Optimization Goal in question.
 
@@ -272,27 +272,27 @@ This endpoint determines whethere the Campaign and underlying Ad Squad can make 
 | NOT\_APPLICABLE     | This Optimization goal cannot be used with bid\_strategy TARGET\_COST                     |
 | UNAVAILABLE         | This response indicates a transient failure.                                              |
 
-#### HTTP Request[​**](#http-request "Copy to clipboard")
+#### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/sbo_tcpa_eligibility?optimization_goal={optimization_goal}`
 
-#### Request Parameters[​**](#request-parameters "Copy to clipboard")
+#### Request Parameters
 
 | Attribute          | Description                                 | Required | Possible values                                                                                                                                                                                                                            |
 | ------------------ | ------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | optimization\_goal | Ad Account ID to be checked for Target Cost | R        | PIXEL\_PURCHASE, IMPRESSIONS, LANDING\_PAGE\_VIEW, SWIPES, VIDEO\_VIEWS\_15\_SEC, STORY\_OPENS, USES, LEAD\_FORM\_SUBMISSIONS, APP\_INSTALLS, APP\_PURCHASE, APP\_SIGNUP, APP\_ADD\_TO\_CART, APP\_REENGAGE\_OPEN, APP\_REENGAGE\_PURCHASE |
 | ad\_account\_id    | Ad Account ID to be checked for Target Cost | R        |                                                                                                                                                                                                                                            |
 
-#### Example - Smart budget optimization - Target Cost check[​**](#example---smart-budget-optimization---target-cost-check "Copy to clipboard")
+#### Example - Smart budget optimization - Target Cost check
 
 This uses the given Optimization goal and Ad Account to check for the eligibility to use the TARGET\_COST bid strategy.
 
-```
+```shell
 curl "GET https://adsapi.snapchat.com/v1/adaccounts/6cb2d391-4bb6-4f67-b025-b25b615362f5/sbo_tcpa_eligibility?optimization_goal=PIXEL_PURCHASE" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "4dce53a0-fa0c-4a15-9a84-a3406838e461",
@@ -304,7 +304,7 @@ curl "GET https://adsapi.snapchat.com/v1/adaccounts/6cb2d391-4bb6-4f67-b025-b25b
 }
 ```
 
-#### Validations[​**](#validations "Copy to clipboard")
+#### Validations
 
 These are the allowed combinations for the Ad Squads that form part of a Smart Budgets set up, these need to be present both in the Campaign shared\_properties and in the Ad Squads.
 
@@ -315,7 +315,7 @@ These are the allowed combinations for the Ad Squads that form part of a Smart B
 | LOWEST\_COST\_WITH\_MAX\_BID     | IMPRESSIONS                | -                       | -                                                                                                                                                  |
 | LOWEST\_COST\_WITH\_MAX\_BID     | PIXEL\_PURCHASE            | -                       | As per mapping [optimization\_goal - conversion\_window](/marketing-api/Ads-API/ad-squads.md#optimization-goal-and-conversion-window-combinations) |
 
-### Ad Squad level Attributes (shared)[​**](#ad-squad-level-attributes-shared "Copy to clipboard")
+### Ad Squad level Attributes (shared)
 
 All Ad Squads under the Campaign need to mirror the settings found in the Campaign `shared_properties`. The `shared_properties` does not govern the placement\_v2 or the Ad type, which may differ from Ad Squad to Ad Squad.
 
@@ -334,7 +334,7 @@ The optional min/max constraints on the Ad Squad can be used to control how much
 | end\_time                                  | Only required if the Ad Squad uses `lifetime_budget_micro`                                                                    | R          |                                         |
 | campaign\_budget\_optimization\_properties | Contains attributes to control daily/lifetime spend                                                                           | O          |                                         |
 
-### Ad Squad - campaign\_budget\_optimization\_properties[​**](#ad-squad---campaign_budget_optimization_properties "Copy to clipboard")
+### Ad Squad - campaign\_budget\_optimization\_properties
 
 These settings are optional and exist at Ad Squad level under the attribute **campaign\_budget\_optimization\_properties**.
 
@@ -351,7 +351,7 @@ The `daily_min_spend_micro` must NOT exceed 90% of the campaign's `daily_budget_
 
 The `lifetime_min_spend_micro` must NOT exceed 90% of the campaign's `lifetime_spend_cap_micro`, the sum of all `lifetime_min_spend_micro` values across all ad squads in the campaign must NOT exceed the campaign's `lifetime_spend_cap_micro`.
 
-### Snap Ads Manager - Business logic for Smart Budget Optimization[​**](#snap-ads-manager---business-logic-for-smart-budget-optimization "Copy to clipboard")
+### Snap Ads Manager - Business logic for Smart Budget Optimization
 
 The following logic is used in Snap Ads Manager to present the user with the combinations that are available when setting up a Campaign, Ad Squad and Ads, this is useful if you wish to mimic the same user journey in your own application.
 
@@ -366,11 +366,11 @@ The following logic is used in Snap Ads Manager to present the user with the com
 
 \*Use the [Pixel eligibility endpoint](/marketing-api/Ads-API/ad-squads.md#pixel-and-app-optimization-goal-and-conversion-window-eligibility-check) along with Snap Pixel ID to check valid `conversion_window` options.
 
-### Example 1 - Smart Budget Campaign using IMPRESSIONS[​**](#example-1---smart-budget-campaign-using-impressions "Copy to clipboard")
+### Example 1 - Smart Budget Campaign using IMPRESSIONS
 
 The `pacing_level` is set at the Campaign level, the `shared_properties` are set to enforce the values at the Ad Squad level.
 
-```
+```text
  "campaign": {
                 "id": "535d4b97-5aad-4fcd-aefc-29866a697ae5",
                 "updated_at": "2025-11-07T11:00:35.599Z",
@@ -398,11 +398,11 @@ The `pacing_level` is set at the Campaign level, the `shared_properties` are set
             }
 ```
 
-#### Example 1 - Smart Budget Ad Squad using IMPRESSIONS[​**](#example-1---smart-budget-ad-squad-using-impressions "Copy to clipboard")
+#### Example 1 - Smart Budget Ad Squad using IMPRESSIONS
 
 The Ad Squad mirrors the values for `optimization_ goal` and `bid_strategy` found in the Campaign `shared_properties`.
 
-```
+```text
 "adsquad": {
                 "id": "4cd00032-9ddd-49bb-808e-850c35b7406e",
                 "updated_at": "2025-11-07T11:00:36.953Z",
@@ -446,13 +446,11 @@ The Ad Squad mirrors the values for `optimization_ goal` and `bid_strategy` foun
             }
 ```
 
-Show more▼
-
-### Example 2 - Smart Budget Campaign using PIXEL\_PURCHASE[​**](#example-2---smart-budget-campaign-using-pixel_purchase "Copy to clipboard")
+### Example 2 - Smart Budget Campaign using PIXEL\_PURCHASE
 
 The `pacing_level` is set at the Campaign level, the `shared_properties` are set to enforce the values at the Ad Squad level. Since the optimization goal is set to *PIXEL\_PURCHASE* the `shared_properties` includes `shared_pixel_id` and `shared_conversion_window`, the conversion window options are determined by the [Pixel eligibility endpoint](/marketing-api/Ads-API/ad-squads.md#pixel-and-app-optimization-goal-and-conversion-window-eligibility-check).
 
-```
+```text
 "campaign": {
                 "id": "c0f1f2b9-5729-4753-bd67-5945df0fea5c",
                 "updated_at": "2025-11-07T10:53:27.644Z",
@@ -483,11 +481,11 @@ The `pacing_level` is set at the Campaign level, the `shared_properties` are set
         }
 ```
 
-#### Example 2 - Smart Budget Ad Squad using PIXEL\_PURCHASE[​**](#example-2---smart-budget-ad-squad-using-pixel_purchase "Copy to clipboard")
+#### Example 2 - Smart Budget Ad Squad using PIXEL\_PURCHASE
 
 The Ad Squad mirrors the values for `optimization_ goal`, `bid_strategy`, `conversion_window` and `pixel_id` found in the Campaign `shared_properties`.
 
-```
+```text
 "adsquad": {
                 "id": "553979ad-a419-4787-a1f1-4dde7f5a1483",
                 "updated_at": "2025-11-07T10:52:55.844Z",
@@ -532,13 +530,11 @@ The Ad Squad mirrors the values for `optimization_ goal`, `bid_strategy`, `conve
             }
 ```
 
-Show more▼
-
-### Example 3 - Campaign promoting Housing, Credit and Employment using Smart Budgets[​**](#example-3---campaign-promoting-housing-credit-and-employment-using-smart-budgets "Copy to clipboard")
+### Example 3 - Campaign promoting Housing, Credit and Employment using Smart Budgets
 
 This campaign is designated as an HCE campaign via the attribute `"regulations": {"restricted_delivery_signals": true}`, in this case combined with the Smart Budget settings defined in the `shared_properties`.
 
-```
+```text
             "campaign": {
                 "id": "77d08208-8dd7-45d4-ad08-4dc8d21a89d8",
                 "updated_at": "2026-08-26T16:18:11.628Z",
@@ -568,23 +564,23 @@ This campaign is designated as an HCE campaign via the attribute `"regulations":
             }
 ```
 
-## Create a Campaign[​**](#create-a-campaign "Copy to clipboard")
+## Create a Campaign
 
 This endpoint will create a campaign within a specified ad account.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/campaigns`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-### Example - Create a Campaign[​**](#example---create-a-campaign "Copy to clipboard")
+### Example - Create a Campaign
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -594,7 +590,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "80366bda-cf18-4969-bf91-843930b9790c",
@@ -626,7 +622,7 @@ curl -X POST \
 }
 ```
 
-## Update a Campaign (PUT)[​**](#update-a-campaign-put "Copy to clipboard")
+## Update a Campaign (PUT)
 
 This endpoint will update a specified campaign, see this section for a list of the [attributes that can be added/edited/removed](/marketing-api/Ads-API/campaigns.md#attributes-that-can-be-updated) via the PATCH request.
 
@@ -634,19 +630,19 @@ IMPORTANT! The API expects the entire object when updating any fields. Omitting 
 
 There is a limit of 100 campaigns in an Ad Account.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/campaigns`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-### Example - Update a Campaign[​**](#example---update-a-campaign "Copy to clipboard")
+### Example - Update a Campaign
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -656,7 +652,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "a848b598-58cf-44a6-b568-c9ef86876499",
@@ -690,28 +686,26 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
-## Patch a Campaign (PATCH)[​**](#patch-a-campaign-patch "Copy to clipboard")
+## Patch a Campaign (PATCH)
 
 This endpoint partially updates a specified campaign. Only the fields targeted by patch operations are modified; all other fields remain unchanged. See [Patch a Single Entity](/marketing-api/Ads-API/api-patterns.md#patch-a-single-entity) for supported operations and restrictions.
 
 See this section for a list of the [attributes that can be added/edited/removed](/marketing-api/Ads-API/campaigns.md#attributes-that-can-be-updated) via the PATCH request.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `PATCH https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/campaigns/{campaign_id}`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 | campaign\_id    |         | Campaign ID   |
 
-### Example 1 - Update the name attribute of a Campaign[​**](#example-1---update-the-name-attribute-of-a-campaign "Copy to clipboard")
+### Example 1 - Update the name attribute of a Campaign
 
-```
+```shell
 curl -X PATCH \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json-patch+json" \
@@ -721,7 +715,7 @@ curl -X PATCH \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "a848b598-58cf-44a6-b568-c9ef86876499",
@@ -745,9 +739,9 @@ curl -X PATCH \
 }
 ```
 
-### Example 2 - Adding the Measurement spec to a Campaign[​**](#example-2---adding-the-measurement-spec-to-a-campaign "Copy to clipboard")
+### Example 2 - Adding the Measurement spec to a Campaign
 
-```
+```shell
 curl -X PATCH \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json-patch+json" \
@@ -757,7 +751,7 @@ curl -X PATCH \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "a848b598-58cf-44a6-b568-c9ef86876499",
@@ -786,7 +780,7 @@ curl -X PATCH \
 }
 ```
 
-## Campaign - Editable attributes[​**](#campaign---editable-attributes "Copy to clipboard")
+## Campaign - Editable attributes
 
 These attributes can be updated/added via the PATCH and PUT requests. Attributes that are required (R) cannot be removed from the Campaign, attributes that are optional (O) can be removed from a campaign in most cases.
 
@@ -816,15 +810,15 @@ These attributes can be updated/added via the PATCH and PUT requests. Attributes
 | ----------------------- | ------------------------------------------------------ | -------- | ---------------- |
 | target\_cost\_in\_micro | The target cost bid shared by all underlying Ad Squads | R        | Integer (micros) |
 
-## Fetch all Campaigns under an Ad Account[​**](#fetch-all-campaigns-under-an-ad-account "Copy to clipboard")
+## Fetch all Campaigns under an Ad Account
 
 This endpoint retrieves all Campaigns within a specified ad account, the returned Campaigns can be sorted either in the order they were created or by when they were last updated.
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/campaigns`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter               | Possible values                    | Description                                                                                                                                                                                                                               |
 | ----------------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -833,18 +827,18 @@ This endpoint retrieves all Campaigns within a specified ad account, the returne
 | sort                    | updated\_at-desc, created\_at-desc | optional parameter, sorts the resulting Campaigns in descending order, either by when they were last updated or by when they were created, this parameter can be combined with limit, but cannot be combined with read\_deleted\_entities |
 | read\_deleted\_entities | true                               | optional parameter, this param will return the `deleted` attribute on deleted Campaign entities                                                                                                                                           |
 
-### Example - Fetch all Campaigns under an Ad Account[​**](#example---fetch-all-campaigns-under-an-ad-account "Copy to clipboard")
+### Example - Fetch all Campaigns under an Ad Account
 
 This request fetches Campaigns returned in the order from when they were last updated.
 
-```
+```shell
 curl "https://adsapi.snapchat.comv1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/campaigns?limit=100&sort=updated_at-desc" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "b1c56bf8-ab79-496d-8084-efc322a94172",
@@ -984,33 +978,31 @@ curl "https://adsapi.snapchat.comv1/adaccounts/22225ba6-7559-4000-9663-bace8adff
 }
 ```
 
-Show more▼
-
-## Get a specific Campaign[​**](#get-a-specific-campaign "Copy to clipboard")
+## Get a specific Campaign
 
 This endpoint retrieves a specific campaign.
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/campaigns/{campaign_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter               | Default | Description                                                                                     |
 | ----------------------- | ------- | ----------------------------------------------------------------------------------------------- |
 | campaign\_id            |         | Campaign ID                                                                                     |
 | read\_deleted\_entities | true    | optional parameter, this param will return the `deleted` attribute on deleted Campaign entities |
 
-### Example - Get a specific Campaign[​**](#example---get-a-specific-campaign "Copy to clipboard")
+### Example - Get a specific Campaign
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/92e1c28a-a331-45b4-8c26-fd3e0eea8c39" \
   -H "Authorization: Bearer  meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b0049c00ff0e8cb21af5199c0001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010107",
@@ -1040,23 +1032,23 @@ curl "https://adsapi.snapchat.com/v1/campaigns/92e1c28a-a331-45b4-8c26-fd3e0eea8
 }
 ```
 
-## Fetch Multiple Campaigns (POST)[​**](#fetch-multiple-campaigns-post "Copy to clipboard")
+## Fetch Multiple Campaigns (POST)
 
 This endpoint allows you to request up to 2,000 specific Campaigns from the same Ad Account by using the POST request body.
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/{ad_account_id}/get_campaigns_by_ids`
 
-### Body Parameters[​**](#body-parameters "Copy to clipboard")
+### Body Parameters
 
 | Parameter   | Description                                             |
 | ----------- | ------------------------------------------------------- |
 | entity\_ids | Array of up to 2000 entries of `{"id":"{campaign_id}"}` |
 
-### Example - Fetch Multiple Campaigns (POST)[​**](#example---fetch-multiple-campaigns-post "Copy to clipboard")
+### Example - Fetch Multiple Campaigns (POST)
 
-```
+```shell
 curl -X POST \
   -d '{"entity_ids":[{"id":"75d8dfcc-a012-499e-a376-d9c2f4b4eb04"},{"id":"ef10aa79-eb7b-4d22-95d4-2f137d8e45f4"},{"id":"349e7224-6c24-46f8-9bdd-78a53283c2a0"}]}' \
   -H "Content-Type: application/json" \
@@ -1066,7 +1058,7 @@ curl -X POST \
 
 > The above command fetches three Campaigns and returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6f6bf3c0-0ef4-4112-b8af-499748b9ea0b",
@@ -1148,18 +1140,16 @@ curl -X POST \
 }
 ```
 
-Show more▼
+## Delete a Specific Campaign
 
-## Delete a Specific Campaign[​**](#delete-a-specific-campaign "Copy to clipboard")
-
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/campaigns/92e1c28a-a331-45b4-8c26-fd3e0eea8c39" \
   -H "Authorization: Bearer  meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b004dc00ff0e29c26b5d51840001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010106",
@@ -1169,11 +1159,11 @@ curl -X DELETE "https://adsapi.snapchat.com/v1/campaigns/92e1c28a-a331-45b4-8c26
 
 This endpoint deletes a specific campaign.
 
-### HTTP Request[​**](#http-request-7 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/campaigns/<ID>`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter | Description                      |
 | --------- | -------------------------------- |

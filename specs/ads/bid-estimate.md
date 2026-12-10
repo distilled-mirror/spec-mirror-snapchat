@@ -22,9 +22,9 @@ Bid Estimate is available for the following optimization goals.
 | APP\_REENGAGE\_OPEN     | Target Cost Per App open                 | bid\_micro is treated as a goal, not a maximum, and can be exceeded |
 | APP\_REENGAGE\_PURCHASE | Target Cost Per App Purchase             | bid\_micro is treated as a goal, not a maximum, and can be exceeded |
 
-## By Ad Squad[​**](#by-ad-squad "Copy to clipboard")
+## By Ad Squad
 
-```
+```shell
 curl -X GET
   -H "Content-Type: application/json"  \
   -H "Authorization: Bearer meowmeowmeow" \
@@ -33,7 +33,7 @@ curl -X GET
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57affee300ff0d91229fabb9710001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010110",
@@ -48,19 +48,19 @@ curl -X GET
 
 This endpoint retrieves the bid estimate for a specific ad squad.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adsquads/<ID>/bid_estimate`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter | Description            |
 | --------- | ---------------------- |
 | ID        | The ID of the ad squad |
 
-## By Targeting Spec[​**](#by-targeting-spec "Copy to clipboard")
+## By Targeting Spec
 
-```
+```shell
 curl -X POST \
    -H 'Content-Type: application/json' \
    -d '{"optimization_goal": "IMPRESSIONS", "targeting": {"geos": [{"country_code": "us"}],"demographics": [{"age_groups": ["21-24"],"gender": "MALE"}]}}' \
@@ -70,7 +70,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57affee300ff0d91229fabb9710001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010110",
@@ -84,17 +84,17 @@ curl -X POST \
 
 This endpoint retrieves the bid estimate for a specific targeting spec, whether or not the targeting is in use by an ad squad.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/<ID>/bid_estimate`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter | Description              |
 | --------- | ------------------------ |
 | ID        | The ID of the ad account |
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute          | Description            | Required | Note                                                                     |
 | ------------------ | ---------------------- | -------- | ------------------------------------------------------------------------ |

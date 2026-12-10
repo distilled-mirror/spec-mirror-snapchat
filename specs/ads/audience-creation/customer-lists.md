@@ -4,7 +4,7 @@ Customer Lists were formerly known as "Snap Audience Match" or "SAM"
 
 Customer Lists allow an advertiser to use first-party data to create an Audience Segment. The segment can be used to target or exclude a specific group of users.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                  | Description                                    | Required  | Possible Values                                                  |
 | -------------------------- | ---------------------------------------------- | --------- | ---------------------------------------------------------------- |
@@ -20,9 +20,9 @@ Customer Lists allow an advertiser to use first-party data to create an Audience
 
 Note: source\_type ENGAGEMENT is read only for now and cannot be used while creating a segment.
 
-## Create an Audience Segment[​**](#create-an-audience-segment "Copy to clipboard")
+## Create an Audience Segment
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -32,7 +32,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57ae54d800ff0a4a5232b1a7210001737e616473617069736300016275696c642d35396264653638322d312d31312d37000100",
@@ -60,17 +60,17 @@ This endpoint will create a Customer List segment within a specified ad account.
 
 An Ad Account can only have a maximum of 1000 Customer List segments.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Segment Status[​**](#segment-status "Copy to clipboard")
+## Segment Status
 
 | Upload Status | Description                                                                               |
 | ------------- | ----------------------------------------------------------------------------------------- |
@@ -84,16 +84,16 @@ An Ad Account can only have a maximum of 1000 Customer List segments.
 | TOO\_FEW\_USERS   | This segment doesn't have enough users to target |
 | READY             | Segment is ready to target                       |
 
-## Get All Audience Segments[​**](#get-all-audience-segments "Copy to clipboard")
+## Get All Audience Segments
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57ae554a00ff0487459c8ac85c0001737e616473617069736300016275696c642d34363138393265642d312d31312d3200010103",
@@ -132,30 +132,28 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments"
 }
 ```
 
-Show more▼
-
 This endpoint retrieves all Customer List segments within a specified ad account.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Get a specific Audience Segment[​**](#get-a-specific-audience-segment "Copy to clipboard")
+## Get a specific Audience Segment
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/segments/{segment_id}"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5b3116c800ff0cfbb4758de4670001737e616473617069736300016275696c642d32636336303266382d312d3137382d300001015d",
@@ -187,19 +185,19 @@ curl "https://adsapi.snapchat.com/v1/segments/{segment_id}"
 
 This endpoint retrieves the Snap Audience Segment with the corresponding segment id.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/segments/{segment_id}`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | segment\_id |         | Segment ID  |
 
-## Update an Audience Segment[​**](#update-an-audience-segment "Copy to clipboard")
+## Update an Audience Segment
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -209,7 +207,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5dc3096800ff0c266ebe6eeaac0001737e616473617069736300016275696c642d65653836646631392d312d3330322d300001013a",
@@ -239,7 +237,7 @@ curl -X PUT \
 
 This endpoint updates the Snap Audience Segment.
 
-### Attributes that can be updated[​**](#attributes-that-can-be-updated "Copy to clipboard")
+### Attributes that can be updated
 
 | Attribute           | Required |
 | ------------------- | -------- |
@@ -247,17 +245,17 @@ This endpoint updates the Snap Audience Segment.
 | description         | O        |
 | retention\_in\_days | R        |
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Adding Users[​**](#adding-users "Copy to clipboard")
+## Adding Users
 
 Users can be added to a segment at any time. The API supports matching via email, phone number or mobile identifier.
 
@@ -265,7 +263,7 @@ This endpoint will add users to the specified Customer List segment using either
 
 Identifiers should be grouped in batches of a maximum of 100,000 identifiers/request.
 
-### Attributes[​**](#attributes-1 "Copy to clipboard")
+### Attributes
 
 | Attribute | Description                | Required | Possible Values                                      |
 | --------- | -------------------------- | -------- | ---------------------------------------------------- |
@@ -277,21 +275,21 @@ Identifiers should be grouped in batches of a maximum of 100,000 identifiers/req
 
 All user identifiers **MUST BE NORMALIZED AND SHA-256 HASHED** <!-- -->before being transmitted.
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/segments/{segment_id}/users`
 
-### Parameters[​**](#parameters-4 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | segment\_id |         | Segment ID  |
 
-## Normalizing & Hashing[​**](#normalizing--hashing "Copy to clipboard")
+## Normalizing & Hashing
 
 Each raw identifier (plain text email or mobile identifier) must be normalized before being hashed.
 
-### Normalizing Identifiers[​**](#normalizing-identifiers "Copy to clipboard")
+### Normalizing Identifiers
 
 * Normalize email addresses by trimming leading and trailing whitespace and converting all characters to lowercase before hashing
 * Normalize mobile advertiser id by using all lowercase. Do not remove hyphens.
@@ -302,15 +300,15 @@ Each raw identifier (plain text email or mobile identifier) must be normalized b
 | US phone number example     | 001-234-567-8910     | 12345678910         | 00 of country code and '-' characters removed              |
 | UK phone number example     | +44 844 412 4653     | 448444124653        | Initial 0 of number, whitespaces and '+' character removed |
 
-### Hashing Identifiers[​**](#hashing-identifiers "Copy to clipboard")
+### Hashing Identifiers
 
 Hash raw identifiers with lowercase hex SHA256 format.
 
 All user identifiers<!-- --> <!-- -->**MUST BE NORMALIZED BEFORE BEING SHA-256 HASHED**.
 
-## Adding Users (Single-Key)[​**](#adding-users-single-key "Copy to clipboard")
+## Adding Users (Single-Key)
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -320,7 +318,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "57c4d34700ff0d538b8ba40ed90001737e7465616d6b6f363139000173616d2d68616f6d696e672d757365722d746573740001010c",
@@ -337,7 +335,7 @@ curl -X POST \
 
 This example uses a single key/identifier per user.
 
-## Removing Users[​**](#removing-users "Copy to clipboard")
+## Removing Users
 
 Users can also be removed from the segment at any time. The API supports matching via email, phone number or mobile identifier. You can send a maximum of 100,000 identifiers / request.
 
@@ -345,7 +343,7 @@ This endpoint will remove users from the specified Customer List segment using a
 
 Identifiers should be grouped in batches of a maximum of 100,000 identifiers/request.
 
-### Attributes[​**](#attributes-2 "Copy to clipboard")
+### Attributes
 
 | Attribute | Description                | Required | Possible Values                                      |
 | --------- | -------------------------- | -------- | ---------------------------------------------------- |
@@ -355,19 +353,19 @@ Identifiers should be grouped in batches of a maximum of 100,000 identifiers/req
 
 All user identifiers **MUST BE NORMALIZED AND SHA-256 HASHED** <!-- -->before being transmitted as explained above.
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/segments/{segment_id}/users`
 
-### Parameters[​**](#parameters-5 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | segment\_id |         | Segment ID  |
 
-## Removing Users (Single-Key)[​**](#removing-users-single-key "Copy to clipboard")
+## Removing Users (Single-Key)
 
-```
+```shell
 curl -X DELETE \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -377,7 +375,7 @@ curl -X DELETE \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "57c4d34700ff0d538b8ba40ed90001737e7465616d6b6f363139000173616d2d68616f6d696e672d757365722d746573740001010c",
@@ -394,23 +392,23 @@ curl -X DELETE \
 
 This example uses a single key/identifier per user.
 
-## Remove All Users from a Segment[​**](#remove-all-users-from-a-segment "Copy to clipboard")
+## Remove All Users from a Segment
 
 This endpoint allows you to remove all the users from a specified Customer List segment
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/segments/{segment_id}/all_users`
 
-### Parameters[​**](#parameters-6 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | segment\_id |         | Segment ID  |
 
-## Remove All Users[​**](#remove-all-users "Copy to clipboard")
+## Remove All Users
 
-```
+```shell
 curl -X DELETE \
   -H "Authorization: Bearer meowmeowmeow" \
    "https://adsapi.snapchat.com/v1/segments/{segment_id}/all_users"
@@ -418,7 +416,7 @@ curl -X DELETE \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "58af318900ff0cb66aa3a103dd0001737e616473617069736300016275696c642d61666139346564352d312d34342d3000010109",
@@ -442,9 +440,9 @@ curl -X DELETE \
 }
 ```
 
-## Delete an Audience Segment[​**](#delete-an-audience-segment "Copy to clipboard")
+## Delete an Audience Segment
 
-```
+```shell
 curl -X DELETE \
   -H "Authorization: Bearer meowmeowmeow" \
    "https://adsapi.snapchat.com/v1/segments/{segment_id}"
@@ -452,7 +450,7 @@ curl -X DELETE \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5b994e4900ff02dce52463d1020001737e616473617069736300016275696c642d33346634346232622d312d3230302d32000100",
@@ -464,11 +462,11 @@ This endpoint will delete the Audience Segment with the corresponding segment id
 
 Deleted Audience segments cannot be retreived so use this method with caution.
 
-### HTTP Request[​**](#http-request-7 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/segments/{segment_id}`
 
-### Parameters[​**](#parameters-7 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |

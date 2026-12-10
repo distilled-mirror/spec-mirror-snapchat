@@ -2,7 +2,7 @@
 
 Custom Conversions enable granular measurement and optimization by filtering standard Pixel or App events based on specific parameter values—without requiring additional client-side code changes.
 
-## Intro[​**](#intro "Copy to clipboard")
+## Intro
 
 Custom Conversions enable granular measurement, reporting, and now optimization (open beta) by filtering standard events based on specific parameter values. By defining rules (for example, Price > 50 or Item Category = 'Premium'), developers can segment standard Pixel or App events into distinct conversion actions without requiring additional code changes on the client side. Custom Conversion Rules should be created within Ads Manager first before sending events.
 
@@ -10,35 +10,35 @@ The parameters you match on come from the event you send via the [Snap Pixel](ht
 
 Base URL: `https://adsapi.snapchat.com/v1`
 
-## Endpoints[​**](#endpoints "Copy to clipboard")
+## Endpoints
 
-### Pixel CC Endpoint[​**](#pixel-cc-endpoint "Copy to clipboard")
+### Pixel CC Endpoint
 
 Using a [Pixel ID](https://businesshelp.snapchat.com/s/article/pixel-website-install?language=en_US)
 
-```
+```text
 {base_url}/pixels/{pixel_id}/custom_conversions
 ```
 
-### App CC Endpoint[​**](#app-cc-endpoint "Copy to clipboard")
+### App CC Endpoint
 
 Using a [Snap App ID](https://businesshelp.snapchat.com/s/article/snap-app-id?language=en_US)
 
-```
+```text
 {base_url}/mobile_apps/{app_id}/custom_conversions
 ```
 
-### Custom Conversion Endpoint[​**](#custom-conversion-endpoint "Copy to clipboard")
+### Custom Conversion Endpoint
 
-```
+```text
 {base_url}/custom_conversions/{custom_conversion_id}
 ```
 
-## Custom Conversion Object[​**](#custom-conversion-object "Copy to clipboard")
+## Custom Conversion Object
 
 Each Custom Conversion object contains a name, description, event type, and the rules that need to be met.
 
-```
+```text
 {
   "name": "Some Conversion Name",
   "description": "Conversion from Landing Page A",
@@ -50,11 +50,11 @@ Each Custom Conversion object contains a name, description, event type, and the 
 }
 ```
 
-### Rule Object[​**](#rule-object "Copy to clipboard")
+### Rule Object
 
 Each rule object contains a key, the values, and the operator.
 
-```
+```text
 {
   "key": "EVENT_TAG",
   "values": ["tag-1", "tag-7"],
@@ -62,7 +62,7 @@ Each rule object contains a key, the values, and the operator.
 }
 ```
 
-### Custom Conversion Rule Keys[​**](#custom-conversion-rule-keys "Copy to clipboard")
+### Custom Conversion Rule Keys
 
 | Key              | Type   | Key              | Type   |
 | ---------------- | ------ | ---------------- | ------ |
@@ -74,7 +74,7 @@ Each rule object contains a key, the values, and the operator.
 | delivery\_method | string | customer\_status | string |
 | price            | number | number\_items    | number |
 
-### CAPI Parameter to Rule Key Mapping[​**](#capi-parameter-to-rule-key-mapping "Copy to clipboard")
+### CAPI Parameter to Rule Key Mapping
 
 Custom Conversion rule keys match the Snap Pixel (SDK) parameter names. When you send events through the [Conversions API (CAPI v3)](/marketing-api/Conversions-API/Parameters.md), several `custom_data` fields use **different names** than the rule key you match on. Map the field you send to the rule key you build the rule with:
 
@@ -93,11 +93,9 @@ Custom Conversion rule keys match the Snap Pixel (SDK) parameter names. When you
 | event\_tag                 | event\_tag                         | event\_tag             |
 | page\_url                  | event\_source\_url                 | page\_url              |
 
-Common point of confusion
+> **Tip:** You **send** `custom_data.status` in your CAPI payload, but you **build the rule** on `customer_status`. They refer to the same value — the API just uses a different field name than the rule key. The same pattern applies to `content_category` → `item_category`, `content_ids` → `item_id`, and `num_items` → `number_items`.
 
-You **send** `custom_data.status` in your CAPI payload, but you **build the rule** on `customer_status`. They refer to the same value — the API just uses a different field name than the rule key. The same pattern applies to `content_category` → `item_category`, `content_ids` → `item_id`, and `num_items` → `number_items`.
-
-### Custom Conversion Rule Operators[​**](#custom-conversion-rule-operators "Copy to clipboard")
+### Custom Conversion Rule Operators
 
 **I\_\* indicates case insensitivity**
 
@@ -111,13 +109,13 @@ You **send** `custom_data.status` in your CAPI payload, but you **build the rule
 | LESS\_THAN    | number           | LESS\_THAN\_OR\_EQUALS    | number           |
 | GREATER\_THAN | number           | GREATER\_THAN\_OR\_EQUALS | number           |
 
-## End-to-End Example: Segment by Customer Status[​**](#end-to-end-example-segment-by-customer-status "Copy to clipboard")
+## End-to-End Example: Segment by Customer Status
 
 This example creates a "New Customer Purchases" conversion by combining a CAPI event with a Custom Conversion rule.
 
 **Step 1 — Send the event with `status` in `custom_data` (CAPI v3):**
 
-```
+```json
 {
   "event_name": "PURCHASE",
   "event_time": 1705423250,
@@ -144,12 +142,12 @@ This example creates a "New Customer Purchases" conversion by combining a CAPI e
 
 **Step 2 — Create the Custom Conversion, matching on the `customer_status` rule key:**
 
-```
+```text
 Method: POST
 Endpoint: {base_url}/pixels/{pixel_id}/custom_conversions
 ```
 
-```
+```json
 {
   "custom_conversions": [
     {
@@ -170,23 +168,23 @@ Endpoint: {base_url}/pixels/{pixel_id}/custom_conversions
 
 Every `PURCHASE` event on this pixel whose `custom_data.status` equals `new` now counts toward this Custom Conversion, which can then be used for reporting and optimization.
 
-Use a case-insensitive operator (`I_EQUAL_TO`, `I_CONTAINS`, …) unless the casing of your sent values and rule values is guaranteed to match — `EQUAL_TO` is case-sensitive.
+> **Note:** Use a case-insensitive operator (`I_EQUAL_TO`, `I_CONTAINS`, …) unless the casing of your sent values and rule values is guaranteed to match — `EQUAL_TO` is case-sensitive.
 
-## Examples[​**](#examples "Copy to clipboard")
+## Examples
 
 Custom Conversions API Examples
 
-### Get Pixel Custom Conversions[​**](#get-pixel-custom-conversions "Copy to clipboard")
+### Get Pixel Custom Conversions
 
 * URL
 * Example Response
 
-```
+```text
 Method: GET
 Endpoint: {base_url}/pixels/{pixel_id}/custom_conversions
 ```
 
-```
+```text
 {
     "request_status": "SUCCESS",
     "request_id": "c33aa2b9-632a-4bf8-978c-c3f51ec911d8",
@@ -216,18 +214,18 @@ Endpoint: {base_url}/pixels/{pixel_id}/custom_conversions
 }
 ```
 
-### Create A Pixel Custom Conversion[​**](#create-a-pixel-custom-conversion "Copy to clipboard")
+### Create A Pixel Custom Conversion
 
 * URL
 * Request
 * Example Response
 
-```
+```text
 Method: POST
 Endpoint: {base_url}/pixels/{pixel_id}/custom_conversions
 ```
 
-```
+```text
   {
       "custom_conversions": [
           {
@@ -246,7 +244,7 @@ Endpoint: {base_url}/pixels/{pixel_id}/custom_conversions
   }
 ```
 
-```
+```text
 {
     "request_status": "SUCCESS",
     "request_id": "c33aa2b9-632a-4bf8-978c-c3f51ec911d8",
@@ -275,17 +273,17 @@ Endpoint: {base_url}/pixels/{pixel_id}/custom_conversions
  }
 ```
 
-### Get App Custom Conversions[​**](#get-app-custom-conversions "Copy to clipboard")
+### Get App Custom Conversions
 
 * URL
 * Example Response
 
-```
+```text
 Method: GET
 Endpoint: {base_url}/mobile_apps/{app_id}/custom_conversions
 ```
 
-```
+```text
 {
   "request_status": "SUCCESS",
   "request_id": "c33aa2b9-632a-4bf8-978c-c3f51ec911d8",
@@ -315,18 +313,18 @@ Endpoint: {base_url}/mobile_apps/{app_id}/custom_conversions
 }
 ```
 
-### Create an App Custom Conversion[​**](#create-an-app-custom-conversion "Copy to clipboard")
+### Create an App Custom Conversion
 
 * URL
 * Request
 * Example Response
 
-```
+```text
 Method: POST
 Endpoint: {base_url}/mobile_apps/{app_id}/custom_conversions
 ```
 
-```
+```text
   {
     "custom_conversions": [
       {
@@ -345,7 +343,7 @@ Endpoint: {base_url}/mobile_apps/{app_id}/custom_conversions
   }
 ```
 
-```
+```text
 {
   "request_status": "SUCCESS",
   "request_id": "c33aa2b9-632a-4bf8-978c-c3f51ec911d8",
@@ -374,17 +372,17 @@ Endpoint: {base_url}/mobile_apps/{app_id}/custom_conversions
 }
 ```
 
-### Get A Custom Conversions[​**](#get-a-custom-conversions "Copy to clipboard")
+### Get A Custom Conversions
 
 * URL
 * Example Response
 
-```
+```text
 Method: GET
 Endpoint: {base_url}/custom_conversions/{custom_conversion_id}
 ```
 
-```
+```text
 {
   "request_status": "SUCCESS",
   "request_id": "c33aa2b9-632a-4bf8-978c-c3f51ec911d8",
@@ -413,17 +411,17 @@ Endpoint: {base_url}/custom_conversions/{custom_conversion_id}
 }
 ```
 
-### Delete A Custom Conversions[​**](#delete-a-custom-conversions "Copy to clipboard")
+### Delete A Custom Conversions
 
 * URL
 * Example Response
 
-```
+```text
 Method: DELETE
 Endpoint: {base_url}/custom_conversions/{custom_conversion_id}
 ```
 
-```
+```text
 {
   "request_status": "SUCCESS",
   "request_id": "c33aa2b9-632a-4bf8-978c-c3f51ec911d8",

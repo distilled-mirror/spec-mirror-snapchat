@@ -8,7 +8,7 @@ When this type of Creative is used in an Ad and targeted at Snap's premium conte
 
 Commercials can currently target the following countries: AE, AU, AT, BH, CA, CH, DE, DK, FR, IQ, IE, JO, KW, NL, NZ, NO, OM, QA, SA, SE, UK, US.
 
-### Media requirements[​**](#media-requirements "Copy to clipboard")
+### Media requirements
 
 The Media entity used as top snap in the Creative needs to be of the `type` VIDEO, the length of the video along with the Creative type will then determine if the Creative can be used as a Commercial or not.
 
@@ -21,7 +21,7 @@ Media of the `type` IMAGE are not eligible to be used as Commercials.
 | type                  | VIDEO            |
 | duration\_in\_seconds | 3 second minimum |
 
-### Creative requirements[​**](#creative-requirements "Copy to clipboard")
+### Creative requirements
 
 Only Snap Ads can run as Commercials, the only allowed attachments are Webview and AR Lens.
 
@@ -43,7 +43,7 @@ Creatives of any other type than AD\_TO\_LENS, APP\_INSTALL, SNAP\_AD, WEB\_VIEW
 | 7 seconds or longer   | AD\_TO\_LENS, APP\_INSTALL, SNAP\_AD, WEB\_VIEW, REMINDER                                               | SIX\_SECONDS                    | The first six seconds of the video will be unskippable |
 | any                   | DEEP\_LINK, PREVIEW, COMPOSITE, LENS, COLLECTION, LENS\_WEB\_VIEW, LENS\_APP\_INSTALL, LENS\_DEEP\_LINK | NONE                            | Creative type is not eligible to run as a Commercial   |
 
-### AdSquad Targeting[​**](#adsquad-targeting "Copy to clipboard")
+### AdSquad Targeting
 
 There are two ways to configure an Ad Squad to deliver Snap Ads as Commercials. Using the `forced_view_setting` on the Ad Squad as well as setting the `snapchat_positions` to `INSTREAM`.
 
@@ -71,7 +71,7 @@ The AdSquad needs to specify `INSTREAM` in `snapchat_positions` and the `premium
 | snapchat\_positions     | INSTREAM                      |
 | inclusion               | premium\_content\_bundle\_ids |
 
-### Premium Content Bundles[​**](#premium-content-bundles "Copy to clipboard")
+### Premium Content Bundles
 
 The premium content bundles represent the content where commercials can be shown, the bundles are meant to be used in a mutually exclusive manner, if you target multiple bundles you will run Commercials on all targeted content.
 
@@ -80,9 +80,9 @@ The premium content bundles represent the content where commercials can be shown
 | c7e251af-3606-4f03-91f1-98456161655d | Run of Lifestyle, Sports Shows (no News) Only |
 | 1856c724-7cec-4139-a8a8-b87fc609f13e | Run of Shows (including News) Only            |
 
-## Fetching a Media entity to inspect type and duration\_in\_seconds[​**](#fetching-a-media-entity-to-inspect-type-and-duration_in_seconds "Copy to clipboard")
+## Fetching a Media entity to inspect type and duration\_in\_seconds
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/media/5f186aa6-51e4-4c86-95fc-f273e33247e4" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
@@ -93,7 +93,7 @@ In this case the duration\_in\_seconds is 5.25 seconds meaning this Media can be
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5db307d500ff0113ad83cc14370001737e616473617069736300016275696c642d63396263633066392d312d3239392d3100010161",
@@ -127,11 +127,9 @@ In this case the duration\_in\_seconds is 5.25 seconds meaning this Media can be
 }
 ```
 
-Show more▼
+## Create a Creative with the attribute forced\_view\_eligibility
 
-## Create a Creative with the attribute forced\_view\_eligibility[​**](#create-a-creative-with-the-attribute-forced_view_eligibility "Copy to clipboard")
-
-```
+```shell
 curl -X POST  \
   -d '{
     "creatives": [
@@ -160,7 +158,7 @@ Having checked the type and `duration_in_seconds` of the Media used in `top_snap
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5db309da00ff04a2bcf03681950001737e616473617069736300016275696c642d63396263633066392d312d3239392d3100010106",
@@ -198,11 +196,9 @@ Having checked the type and `duration_in_seconds` of the Media used in `top_snap
 }
 ```
 
-Show more▼
+## Creating an AdSquad that targets premium bundles
 
-## Creating an AdSquad that targets premium bundles[​**](#creating-an-adsquad-that-targets-premium-bundles "Copy to clipboard")
-
-```
+```shell
 curl -X POST  \
   -d '{
 "adsquads":[
@@ -250,13 +246,11 @@ curl -X POST  \
   https://adsapi.snapchat.com/v1/campaigns/44f535d7-fde6-4b72-b76d-2d8ccf03f591/adsquads
 ```
 
-Show more▼
-
 In the placement\_v2 we specify the bundle id 31b1a5e4-2193-4542-affe-9ce62b7b17b8 , this represents content made up of Lifestyle and Sports Shows (no News shows). The geo targeting `country_code` attribute is restricted to the following countries: `ae`, `au`, `at`, `bh`, `ca`, `ch`, `de`, `dk`, `fr`, `iq`, `ie`, `jo`, `kw`, `nl`, `nz`, `no`, `om`, `qa`, `sa`, `se`, `uk`, `us`
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5db063be00ff00ffff004124e334240001737e616473617069736300016275696c642d30623936353833662d312d3239382d3500010111",
@@ -304,11 +298,9 @@ In the placement\_v2 we specify the bundle id 31b1a5e4-2193-4542-affe-9ce62b7b17
 }
 ```
 
-Show more▼
+## Create an Ad using the Creative
 
-## Create an Ad using the Creative[​**](#create-an-ad-using-the-creative "Copy to clipboard")
-
-```
+```shell
 curl -X POST  \
   -d '{
   "ads": [
@@ -330,7 +322,7 @@ Finally we set up an Ad using the Creative that is eligible to serve as a Commer
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5db3155c00ff01f1ce6a554ee80001737e616473617069736300016275696c642d63396263633066392d312d3239392d3100010152",

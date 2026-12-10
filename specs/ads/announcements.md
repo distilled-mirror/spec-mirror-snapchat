@@ -4,29 +4,29 @@ New to the Ads API? Start with the [Introduction](/marketing-api/Ads-API/introdu
 
 ***
 
-### Subscribing to Marketing API Announcements[​**](#subscribing-to-marketing-api-announcements "Copy to clipboard")
+### Subscribing to Marketing API Announcements
 
 To keep up to date on the latest changes to the Marketing API, you can sign up to receive [Marketing API Announcements](https://cdn.forms-content.sg-form.com/9f9c0bc6-9a85-11ec-952d-e687ad2dc7be). Subscribing to these announcements allows you to receive updates on new releases, changes and deprecations for the Marketing API and the Conversions API.
 
-## November 2026[​**](#november-2026 "Copy to clipboard")
+## November 2026
 
-### Placement consolidation[​**](#placement-consolidation "Copy to clipboard")
+### Placement consolidation
 
 Starting February 15, 2027, we are consolidating the placement\_v2 snapchat\_positions INTERSTITIAL\_CONTENT and INTERSTITIAL\_SPOTLIGHT values into a single value.
 
 [Read more about the placement\_v2 changes](/marketing-api/Ads-API/ad-squads.md#placement-v2)
 
-## August 2026[​**](#august-2026 "Copy to clipboard")
+## August 2026
 
-### Snapchat Ads MCP Server launch[​**](#snapchat-ads-mcp-server-launch "Copy to clipboard")
+### Snapchat Ads MCP Server launch
 
 Our newly launched Snapchat Ads MCP Server enables supported agents to connect directly to the Snapchat Ads API.
 
 [Read more about the Snapchat Ads MCP Server launch](/marketing-api/Ads-MCP/Introduction.md)
 
-## April 2026[​**](#april-2026 "Copy to clipboard")
+## April 2026
 
-### Sponsored Snaps - CHAT\_FEED placement changes[​**](#sponsored-snaps---chat_feed-placement-changes "Copy to clipboard")
+### Sponsored Snaps - CHAT\_FEED placement changes
 
 From the 6 May 2026 we will add the FEED placement to the placements that can be bundled with the CHAT\_FEED for lower funnel optimization goals (Pixel, App events).
 
@@ -36,25 +36,25 @@ If you have an application that allows for setting up "Sponsored Snaps" you shou
 
 [Read more about the placements required for Sponsored Snaps](/marketing-api/Ads-API/ad-squads.md#sponsored-snaps)
 
-## October 2025[​**](#october-2025 "Copy to clipboard")
+## October 2025
 
-### CHAT\_FEED selection enforced[​**](#chat_feed-selection-enforced "Copy to clipboard")
+### CHAT\_FEED selection enforced
 
 From 27 November 2025 Snap will begin to enforce inclusion of the CHAT\_FEED placement when Ad Squads specifies individual placements via a custom configuration. If your application allows users to tailor placements you will need to follow this validation and include the CHAT\_FEED placement for specific Optimization Goals.
 
 [Read more about the Optimization Goals for which the CHAT\_FEED placement needs to be included](/marketing-api/Ads-API/ad-squads.md#sponsored-snaps).
 
-## June 2025[​**](#june-2025 "Copy to clipboard")
+## June 2025
 
-### Optimization Goal and Conversion Window Eligibility & Targeting Spec changes[​**](#optimization-goal-and-conversion-window-eligibility--targeting-spec-changes "Copy to clipboard")
+### Optimization Goal and Conversion Window Eligibility & Targeting Spec changes
 
 Changes announced in [March 2025](/marketing-api/Ads-API/ad-accounts.md#march-2025) now have a date by which they will be released, the 23 September 2025.
 
 Read more about how you should use the [Eligibility endpoint](/marketing-api/Ads-API/ad-squads.md#pixel-and-app-optimization-goal-and-conversion-window-eligibility-check) and the steps you need to take to ensure your application can read, display and save Ad Squads using the [compact way of defining targeting](/marketing-api/Ads-API/targeting.md#targeting-changes-in-snap-ads-manager).
 
-## March 2025[​**](#march-2025 "Copy to clipboard")
+## March 2025
 
-### Optimization Goal and Conversion Window Eligibility Changes[​**](#optimization-goal-and-conversion-window-eligibility-changes "Copy to clipboard")
+### Optimization Goal and Conversion Window Eligibility Changes
 
 We are introducing an important change to our API in how we evaluate which Optimization Goals and what Conversion windows an Ad Set is eligible to use.
 
@@ -64,7 +64,7 @@ In 2025, we will introduce validation at the point of creation, this means that 
 
 [Read more about the eligibility endpoint](/marketing-api/Ads-API/ad-squads.md#pixel-and-app-optimization-goal-and-conversion-window-eligibility-check) and the available [Optimization Goals and Conversion Windows](/marketing-api/Ads-API/ad-squads.md#optimization-goal-and-conversion-window-combinations).
 
-### Targeting Spec Definition Changes[​**](#targeting-spec-definition-changes "Copy to clipboard")
+### Targeting Spec Definition Changes
 
 We are introducing an important change to how Snap Ads Manager defines the targeting in Ad Squad and Targeting Spec entities, this change will be fully rolled out in 2025.
 
@@ -78,7 +78,7 @@ You will still be able to define targeting in the expanded style after the switc
 
 Read more about [the expanded and compact ways of defining targeting](/marketing-api/Ads-API/targeting.md#targeting-changes-in-snap-ads-manager)
 
-### Age targeting increase[​**](#age-targeting-increase "Copy to clipboard")
+### Age targeting increase
 
 We have increased our age targeting to allow the targeting of Snapchatters up to 55+ , this is an increase on the previous 35+ maximum. This also means that we have increased the number of age buckets provided when requesting reporting insights based on demographics.
 
@@ -86,9 +86,9 @@ Since we now offer an extended selection of age buckets up to 55+, the 35+ age b
 
 Read more about how to [target Snapchatters based on their age](/marketing-api/Ads-API/targeting.md#demographics---age-range), read more about the [age bucket breakdown](/marketing-api/Ads-API/measurement.md#insights-by-demo) used in reporting insights.
 
-## February 2025[​**](#february-2025 "Copy to clipboard")
+## February 2025
 
-### Launch of "Sponsored Snaps"[​**](#launch-of-sponsored-snaps "Copy to clipboard")
+### Launch of "Sponsored Snaps"
 
 The launch of "Sponsored Snaps" introduces changes to the Ad Squad and the Creative entities which allows for delivery in the Chat tab of Snapchat.
 
@@ -96,9 +96,9 @@ Delivery assumes certain conditions are met at both the Ad and Ad Squad level, a
 
 Read more about ["Sponsored Snaps"](/marketing-api/Ads-API/ad-squads.md#sponsored-snaps) and [chat\_properties](/marketing-api/Ads-API/creatives.md#chat-properties).
 
-## September 2024[​**](#september-2024 "Copy to clipboard")
+## September 2024
 
-### Campaign Objective V2 launch[​**](#campaign-objective-v2-launch "Copy to clipboard")
+### Campaign Objective V2 launch
 
 We are making changes to the Campaign entity with the aim of simplifying the choices when setting up new Campaigns in Snap Ads Manager via the [Advanced Create flow](https://businesshelp.snapchat.com/s/article/objectives).
 
@@ -114,7 +114,7 @@ For the rest of 2024 it will be possible to continue to use the **objective** at
 
 Inspect the [new objective\_v2\_properties](/marketing-api/Ads-API/campaigns.md#campaign-objective-v2-properties) and read more about the timelines of the rollout and the Business logic in the [Campaign Objective V2 section](/marketing-api/Ads-API/campaigns.md#campaign-objective-v2).
 
-### Oracle Targeting deprecation[​**](#oracle-targeting-deprecation "Copy to clipboard")
+### Oracle Targeting deprecation
 
 As of the 27 September 2024 Snap will stop offering Oracle targeting options, this includes the following endpoints:
 
@@ -138,17 +138,17 @@ The behaviour of the Ad Squad after removal of Oracle elements depends on the re
 * Ad squads that have additional Audience targeting such as [Advanced Demographics](/marketing-api/Ads-API/targeting.md#demographics---advanced-demographics), [Custom Audiences](/marketing-api/Ads-API/audience-creation/customer-lists.md), and/or any type of [Interest Targeting](/marketing-api/Ads-API/targeting.md#interests) ( Nielsen, First party Visitation , Snap Lifestyle Categories etc) will continue to serve after the DLX audiences have been removed. You may wish to adjust the targeting of these Ad Squads to better reflect the targeting you desire.
 * Ad squads that have only Geolocation, Zipcode, Demographic, Postcode, Device or any other type of targeting will be automatically paused by Snap after the DLX audiences and targeting have been removed. These Ad Squads can be unpaused in order to start serving again.
 
-## March 2024[​**](#march-2024 "Copy to clipboard")
+## March 2024
 
 Marketing API documentation including Conversions API, Public Profile, and Ads API will all live under the new [Snap docs](https://developers.snap.com/api/home) home.
 
-## February 2024[​**](#february-2024 "Copy to clipboard")
+## February 2024
 
 Effective **February 26th, 2024**, we are requiring Public Profile usage in ads via the Marketing API. This means your Creatives need to include the profile\_properties attribute where a profile\_id is to be used (see API docs). While including the profile\_properties is required on creation, you will still be able to override the Profile name by using the brand\_name attribute.
 
-## July 2023[​**](#july-2023 "Copy to clipboard")
+## July 2023
 
-### European Union Digital Services Act[​**](#european-union-digital-services-act "Copy to clipboard")
+### European Union Digital Services Act
 
 Effective August 25, 2023 in compliance with the European Digital Services Act (DSA), some targeting and optimization settings will no longer be available when targeting Snapchatters aged 13-17 in the 27 countries of the European Union (EU). We are also extending this to the United Kingdom (UK).
 
@@ -177,9 +177,9 @@ Most optimization goals will no longer be available for Ad Squads reaching Snapc
 
 To learn how these changes may impact current campaigns visit our [Business Help Centre article on the EU DSA](https://businesshelp.snapchat.com/s/article/european-union-digital-services-act)
 
-## May 2023[​**](#may-2023 "Copy to clipboard")
+## May 2023
 
-### Pagination[​**](#pagination "Copy to clipboard")
+### Pagination
 
 To reduce latencies and improve reliability we are now introducing a default pagination size to all of our endpoints that support pagination. Currently we support pagination for [Marketing API endpoints](/marketing-api/Ads-API/api-patterns.md#pagination) that can request large amounts of data, but we do not enforce any default limit.
 
@@ -197,9 +197,9 @@ For example, if you are currently calling `GET /v1/adsquads/{ad_squad_id}/ads` a
 
 Follow the Pagination section of [API Patterns](/marketing-api/Ads-API/api-patterns.md#pagination) to implement pagination in your requests.
 
-## December 2022[​**](#december-2022 "Copy to clipboard")
+## December 2022
 
-### Deprecation announcements[​**](#deprecation-announcements "Copy to clipboard")
+### Deprecation announcements
 
 * The Long form Video attachment and Audience Filters are due for deprecation on 1 February 2023, it will not be possible to create Longform Video attachments or Audience Filters after deprecation.
 
@@ -207,7 +207,7 @@ Follow the Pagination section of [API Patterns](/marketing-api/Ads-API/api-patte
 
 * The reporting parameter `platform_stats` has been deprecated
 
-### Targeting auto-expansion changes[​**](#targeting-auto-expansion-changes "Copy to clipboard")
+### Targeting auto-expansion changes
 
 In late January we will make two changes to Targeting auto expansion:
 
@@ -221,9 +221,9 @@ In late January we will make two changes to Targeting auto expansion:
 
 * Auto expansion is described in full in the [Targeting section](/marketing-api/Ads-API/targeting.md#targeting-auto-expansion) of our docs.
 
-## May 2022[​**](#may-2022 "Copy to clipboard")
+## May 2022
 
-### SKAdnetwork updates - Deprecation of Opt-out & Introduction of ecid\_status[​**](#skadnetwork-updates---deprecation-of-opt-out--introduction-of-ecid_status "Copy to clipboard")
+### SKAdnetwork updates - Deprecation of Opt-out & Introduction of ecid\_status
 
 On the 7 September 2022 we are limiting enrollment to the point of Ad Squad creation, we are also deprecating the opt-out action for SKAd enrolled Ad Squads.
 
@@ -231,15 +231,15 @@ Whilst you won’t be able to opt-out an Ad Squad out of SKAd tracking, you will
 
 The full changes along with a description of how to set the `ecid_status` are described in the [SKAdnetwork tracking section](/marketing-api/Ads-API/ad-squads.md#skadnetwork-tracking) of our docs.
 
-## April 2022[​**](#april-2022 "Copy to clipboard")
+## April 2022
 
-### Rename of "Snap Audience Match" (or "SAM") to "Customer List"[​**](#rename-of-snap-audience-match-or-sam-to-customer-list "Copy to clipboard")
+### Rename of "Snap Audience Match" (or "SAM") to "Customer List"
 
 We found that the term "Snap Audience Match" (or its acronym, "SAM") was not intuitive for most advertisers. To help advertisers better understand what the feature does at a glance, we renamed this to "Customer List".
 
-## August/October 2021[​**](#augustoctober-2021 "Copy to clipboard")
+## August/October 2021
 
-### Ad Squad endpoint update[​**](#ad-squad-endpoint-update "Copy to clipboard")
+### Ad Squad endpoint update
 
 We are introducing an important behavior change to Ad Squad endpoint and the targeting entity in it. This is behavior change only affects targeting specs that have 500 or more GEO targeting criteria (country, region\_id, postal\_code). If you do not use more than 500 GEO targeting criteria in a single ad squad, you may ignore this change.
 
@@ -253,7 +253,7 @@ The changes will become default without the query parameter starting the **6th o
 
 Please note that before the deprecation date, you can use the below query parameter to test and build against the changes. targeting\_spec\_response\_scope=AD\_SQUAD\_ONLY
 
-### Pagination[​**](#pagination-1 "Copy to clipboard")
+### Pagination
 
 To reduce latencies and improve reliability we are now introducing a default pagination size to all of our endpoints that support pagination. Currently we support pagination for [Marketing API endpoints](/marketing-api/Ads-API/api-patterns.md#pagination) that can request large amounts of data, but we do not enforce any default limit.
 
@@ -261,9 +261,9 @@ To reduce latencies and improve reliability we are now introducing a default pag
 * By the 27th of November you must support the pagination features supported by the API to continue consuming the API without any disruptions.
 * The limit parameter can still be passed to the API and can be used to specify a limit lower than 1000.
 
-## May 2021[​**](#may-2021 "Copy to clipboard")
+## May 2021
 
-### Deprecation of Story Ad Position Reach Metrics[​**](#deprecation-of-story-ad-position-reach-metrics "Copy to clipboard")
+### Deprecation of Story Ad Position Reach Metrics
 
 On the 23 August 2021 We are deprecating the Story Ad specific metrics `position_uniques` and `position_frequency`, the deprecation date will be 90 days after the announcement date.
 
@@ -273,8 +273,8 @@ Announcement date: 25 May 2021<br />Deprecation date: 23 August 2021
 
 The parameters `position_uniques` and `position_frequency` as described in the [measurement section](/marketing-api/Ads-API/measurement.md) will be deprecated.
 
-## April 2021[​**](#april-2021 "Copy to clipboard")
+## April 2021
 
-### Measurement And Reporting[​**](#measurement-and-reporting "Copy to clipboard")
+### Measurement And Reporting
 
 As part of the changes made by Apple for their ATT (Apple Transparent Tracking) rollout, we will be making changes to our attribution. These changes will be reflected in our reporting API. There will be no changes to the existing API interface and so this is not a strict breaking change. However, API developers will need to update their implementation to account for the changes listed in the [measurement section](/marketing-api/Ads-API/measurement.md#apple-transparent-tracking-att-reporting) of the docs as there will be a regression in the API functionality.

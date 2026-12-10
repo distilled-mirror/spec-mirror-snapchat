@@ -2,7 +2,7 @@
 
 An Funding Source is owned by an *Organization* and defines the financial instrument/terms responsible for the ad spend. Funding sources are assigned to an Ad Account in order to pay for the activity within that Ad Account.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                     | Description                                        | Possible Values                                                       | Supported for type             |
 | ----------------------------- | -------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------ |
@@ -30,22 +30,22 @@ An Funding Source is owned by an *Organization* and defines the financial instru
 
 Micro-currency conversion: 1.00 local currency unit = 1000000 Micro-currency. See [Monetary Values](#monetary-values) for details.
 
-## Create a Funding Source[​**](#create-a-funding-source "Copy to clipboard")
+## Create a Funding Source
 
 Funding sources using credit cards and PayPal can be set up using [Business Manager](https://businesshelp.snapchat.com/en-US/a/payment-methods)
 
 The Partner Manager team creates all other types of Funding Sources on behalf of partners and advertisers. Please reach out to your partner manager for assistance.
 
-## Get All Funding Sources[​**](#get-all-funding-sources "Copy to clipboard")
+## Get All Funding Sources
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/organizations/{organization_id}/fundingsources" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "59236a2500ff05763ff95f2fcc0001737e7465616d6b6f363139000161646d616e616765722d6170693a6b6162726168616d0001011d",
@@ -100,30 +100,28 @@ curl "https://adsapi.snapchat.com/v1/organizations/{organization_id}/fundingsour
 }
 ```
 
-Show more▼
-
 This endpoint retrieves all funding sources for the specified Organization.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/{organization_id}/fundingsources`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Get a Specific Funding Source[​**](#get-a-specific-funding-source "Copy to clipboard")
+## Get a Specific Funding Source
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/fundingsources/e703eb9f-8eac-4eda-a9c7-deec3935222d" \
   -H "Authorization: Bearer  meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b000ffd800ff05551a197221f10001737e616473617069736300016275696c642d35396264653638322d312d31312d370001010c",
@@ -146,11 +144,11 @@ curl "https://adsapi.snapchat.com/v1/fundingsources/e703eb9f-8eac-4eda-a9c7-deec
 
 This endpoint retrieves a specific funding source.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/fundingsources/{funding_source_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter           | Description                              |
 | ------------------- | ---------------------------------------- |

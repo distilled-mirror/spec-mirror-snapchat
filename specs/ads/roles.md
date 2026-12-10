@@ -2,9 +2,9 @@
 
 Roles exist at two levels, Organization level and Ad Account level.
 
-## Organization Roles[​**](#organization-roles "Copy to clipboard")
+## Organization Roles
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute.       | Description            | Required | Possible Values                                            |
 | ---------------- | ---------------------- | -------- | ---------------------------------------------------------- |
@@ -22,9 +22,9 @@ A `Member` entity must be assigned one of the Organization role types.
 | agency\_admin   | Has similar access to an Organization Admin, but cannot change business details and can only add/manage Agency Members                                                                                                          |
 | member          | Required for all Members who do not have the admin role, also a prerequisite for Ad Account Roles                                                                                                                               |
 
-## Ad Account Roles[​**](#ad-account-roles "Copy to clipboard")
+## Ad Account Roles
 
-### Attributes[​**](#attributes-1 "Copy to clipboard")
+### Attributes
 
 | Attribute.      | Description          | Required | Possible Values                                             |
 | --------------- | -------------------- | -------- | ----------------------------------------------------------- |
@@ -43,9 +43,9 @@ In order to be assigned an Ad Account role the Member in question first needs th
 | audience       | Has full control of Audience entities                                                                                                                    |
 | agency\_member | Can manage ad account details, payment methods, and advertiser collateral but cannot manage assets or members. Access is limited to assigned ad accounts |
 
-## Catalog Roles[​**](#catalog-roles "Copy to clipboard")
+## Catalog Roles
 
-### Attributes[​**](#attributes-2 "Copy to clipboard")
+### Attributes
 
 | Attribute   | Description       | Required | Possible Values                     |
 | ----------- | ----------------- | -------- | ----------------------------------- |
@@ -60,16 +60,16 @@ In order to be assigned a Catalog role the Member in question first needs the Or
 | catalog\_admin      | Catalog Admins can edit and view existing catalogs which they have been assigned to by an Organization Admin, as well as create ads from those catalogs |
 | catalog\_advertiser | Catalog Advertisers can create ads from catalogs which they have been assigned to by an Organization Admin, however they cannot edit those catalogs     |
 
-## Get Roles for Member[​**](#get-roles-for-member "Copy to clipboard")
+## Get Roles for Member
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/members/d051973d-32b2-496b-b44a-345986bce17d/roles?limit=100" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea9654400ff07724b540651010001737e616473617069736300016275696c642d36373239363666352d312d3334372d3000010115",
@@ -118,31 +118,29 @@ curl "https://adsapi.snapchat.com/v1/members/d051973d-32b2-496b-b44a-345986bce17
 }
 ```
 
-Show more▼
-
 The following API request returns all Roles assigned to a Member, this includes Roles within both Organizations and Ad Accounts.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/members/{member_id}/roles`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter     | Default | Description               |
 | ------------- | ------- | ------------------------- |
 | something\_id |         | Organization ID           |
 | limit         |         | integer, min 50, max 1000 |
 
-## Get all Roles in Organization[​**](#get-all-roles-in-organization "Copy to clipboard")
+## Get all Roles in Organization
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e0a51053/roles?limit=100" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea9636000ff0d8046762797040001737e616473617069736300016275696c642d36373239363666352d312d3334372d300001010c",
@@ -204,24 +202,22 @@ curl "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e
 }
 ```
 
-Show more▼
-
 The following API request returns all Roles assigned within an Organization.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/{organization_id}/roles`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description               |
 | ---------------- | ------- | ------------------------- |
 | organization\_id |         | Organization ID           |
 | limit            |         | integer, min 50, max 1000 |
 
-## Create Organization Role[​**](#create-organization-role "Copy to clipboard")
+## Create Organization Role
 
-```
+```shell
 curl -X POST \
   -d '{"roles": [{"member_id": "d051973d-32b2-496b-b44a-345986bce17d","organization_id": "8fdeefec-f502-4ca8-9a84-6411e0a51053","type": "member"}]}' \
   -H "Content-Type: application/json" \
@@ -231,7 +227,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea8334500ff06d6157db3e3d40001737e616473617069736300016275696c642d36373239363666352d312d3334372d3000010137",
@@ -255,26 +251,26 @@ curl -X POST \
 
 The following API request creates an Organization Role for a Member, this should follow any Member invitation to the Organization.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/organizations/{organization_id}/roles`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Get all Roles in Ad Account[​**](#get-all-roles-in-ad-account "Copy to clipboard")
+## Get all Roles in Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/roles?limit=200" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea85f5100ff0e03a2de2a46760001737e616473617069736300016275696c642d36373239363666352d312d3334372d3000010106",
@@ -324,24 +320,22 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-Show more▼
-
 The following API gets a list of all Roles that have been created under an Ad Account.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/roles`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description               |
 | --------------- | ------- | ------------------------- |
 | ad\_account\_id |         | Ad Account ID             |
 | limit           |         | integer, min 50, max 1000 |
 
-## Create Ad Account Role[​**](#create-ad-account-role "Copy to clipboard")
+## Create Ad Account Role
 
-```
+```shell
 curl -X POST \
   -d '{"roles": [{"member_id": "d051973d-32b2-496b-b44a-345986bce17d","ad_account_id": "8c545687-a599-4faa-a704-4b097c6da5fe","type": "creative"}]}' \
   -H "Content-Type: application/json" \
@@ -351,7 +345,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea8335700ff09599711db33160001737e616473617069736300016275696c642d36373239363666352d312d3334372d3000010135",
@@ -375,19 +369,19 @@ curl -X POST \
 
 The following API request creates an Ad Account role for the Member. Note that a prerequisite for an Ad Account role is for the Member to already have a `member` role in the Organization under which the Ad Account exists.
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/roles`
 
-### Parameters[​**](#parameters-4 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Update Ad Account Role[​**](#update-ad-account-role "Copy to clipboard")
+## Update Ad Account Role
 
-```
+```shell
 curl -X PUT \
   -d '{"roles":[{"id":"f7cd2f3c-de7e-4b4f-b8f4-44f2b428bca9","container_kind":"AdAccounts","container_id":"22225ba6-7559-4000-9663-bace8adff5f2","member_id":"9db3e9a8-b7d4-4bb9-922f-72ea22d10aa6","ad_account_id":"22225ba6-7559-4000-9663-bace8adff5f2","type":"general"}]}' \
   -H "Content-Type: application/json" \
@@ -397,7 +391,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "583521e0-da89-48a6-8bc9-195ad595391b",
@@ -423,25 +417,25 @@ The following API request updates the Ad Account role for a Member.
 
 IMPORTANT! The API expects the entire object when updating any fields. Omitting attributes that have default values will reset those attributes to the default.
 
-### Attributes that can be updated[​**](#attributes-that-can-be-updated "Copy to clipboard")
+### Attributes that can be updated
 
 | Attribute | Description | Required | Possible Values                             |
 | --------- | ----------- | -------- | ------------------------------------------- |
 | type      | role type   | R        | admin, audience, creative, general, reports |
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/roles`
 
-### Parameters[​**](#parameters-5 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Create Catalog Role[​**](#create-catalog-role "Copy to clipboard")
+## Create Catalog Role
 
-```
+```shell
 curl -X POST \
   -d '{"roles": [{"member_id": "819eff0f-2673-480b-8f72-c128e61c6cc4","catalog_id": "9318ff5c-78f7-47db-8a32-675f0b787c75","type": "catalog_admin"}]}' \
   -H "Content-Type: application/json" \
@@ -451,7 +445,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6074452e00ff00ff05354518127f0001737e616473617069736300016275696c642d34303334633634322d312d3433382d320001015c",
@@ -475,26 +469,26 @@ curl -X POST \
 
 The following API request creates a Catalog role for the Member. Note that a prerequisite for a Catalog role is for the Member to already have a `member` role in the Organization under which the Catalog exists.
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/roles`
 
-### Parameters[​**](#parameters-6 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | catalog\_id |         | Catalog ID  |
 
-## Get all Roles for Catalog[​**](#get-all-roles-for-catalog "Copy to clipboard")
+## Get all Roles for Catalog
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/catalogs/9318ff5c-78f7-47db-8a32-675f0b787c75/roles?limit=200" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "60744c2d00ff0e2580408852b00001737e616473617069736300016275696c642d34303334633634322d312d3433382d320001012b",
@@ -528,20 +522,20 @@ curl "https://adsapi.snapchat.com/v1/catalogs/9318ff5c-78f7-47db-8a32-675f0b787c
 
 The following API request gets a list of all Roles that have been created under a Catalog.
 
-### HTTP Request[​**](#http-request-7 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/roles`
 
-### Parameters[​**](#parameters-7 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description               |
 | ----------- | ------- | ------------------------- |
 | catalog\_id |         | Catalog ID                |
 | limit       |         | integer, min 50, max 1000 |
 
-## Public Profiles Roles[​**](#public-profiles-roles "Copy to clipboard")
+## Public Profiles Roles
 
-### Attributes[​**](#attributes-3 "Copy to clipboard")
+### Attributes
 
 | API Attribute                         | Ads Manager          | Description                                                                                                                 |
 | ------------------------------------- | -------------------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -551,16 +545,16 @@ The following API request gets a list of all Roles that have been created under 
 | business\_account\_data\_analyst      | Insights Viewer      | Can view the profile's Public Story, Saved Story, Lens and profile analytics.                                               |
 | creative\_contributor                 | Creative Contributor | Can submit content, such as Lenses, to profile’s Public Profile.                                                            |
 
-## Delete Role[​**](#delete-role "Copy to clipboard")
+## Delete Role
 
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/roles/5191aec7-b771-4c56-9963-126b14dbe2e3" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea8338a00ff0ded779b7f217a0001737e616473617069736300016275696c642d36373239363666352d312d3334372d3000010130",
@@ -570,11 +564,11 @@ curl -X DELETE "https://adsapi.snapchat.com/v1/roles/5191aec7-b771-4c56-9963-126
 
 The following API request removes a Role from an Organisation, Catalog or Ad Account. If you are deleting all of a Member's Roles, you should also [delete the Member](/#delete-member) entity from the Organization.
 
-### HTTP Request[​**](#http-request-8 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/roles/{role_id}`
 
-### Parameters[​**](#parameters-8 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |

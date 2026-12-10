@@ -2,13 +2,13 @@
 
 Targeting Spec Examples for an Ad Squad
 
-## Example 1[​**](#example-1 "Copy to clipboard")
+## Example 1
 
-### United States, Male+Female, All Age Ranges[​**](#united-states-malefemale-all-age-ranges "Copy to clipboard")
+### United States, Male+Female, All Age Ranges
 
 You can target both Male and Female by leaving out GENDER from the targeting spec.
 
-```
+```json
 {
   "geos": [
     {
@@ -18,11 +18,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 2[​**](#example-2 "Copy to clipboard")
+## Example 2
 
-### United States, Male, Age Groups 21-34[​**](#united-states-male-age-groups-21-34 "Copy to clipboard")
+### United States, Male, Age Groups 21-34
 
-```
+```json
 {
   "geos": [
     {
@@ -38,11 +38,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 3[​**](#example-3 "Copy to clipboard")
+## Example 3
 
-### Canada, Female, 13-20, iOS[​**](#canada-female-13-20-ios "Copy to clipboard")
+### Canada, Female, 13-20, iOS
 
-```
+```json
 {
   "demographics": [
     {
@@ -64,11 +64,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 4[​**](#example-4 "Copy to clipboard")
+## Example 4
 
-### UK, Male+Female, Age 25, WIFI Only[​**](#uk-malefemale-age-25-wifi-only "Copy to clipboard")
+### UK, Male+Female, Age 25, WIFI Only
 
-```
+```json
 {
   "demographics": [
     {
@@ -89,11 +89,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 5[​**](#example-5 "Copy to clipboard")
+## Example 5
 
-### United States - All States Except Arizona or Texas, M+F, All Ages[​**](#united-states---all-states-except-arizona-or-texas-mf-all-ages "Copy to clipboard")
+### United States - All States Except Arizona or Texas, M+F, All Ages
 
-```
+```json
 {
   "geos": [
     {
@@ -114,11 +114,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 6[​**](#example-6 "Copy to clipboard")
+## Example 6
 
-### United States, Female, 18-34, "Fashion & Style Gurus" OR "Film & TV Fans"[​**](#united-states-female-18-34-fashion--style-gurus-or-film--tv-fans "Copy to clipboard")
+### United States, Female, 18-34, "Fashion & Style Gurus" OR "Film & TV Fans"
 
-```
+```json
 {
   "demographics": [
     {
@@ -139,11 +139,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 7[​**](#example-7 "Copy to clipboard")
+## Example 7
 
-### United States, All genders/ages, "Comedy Fans"[​**](#united-states-all-gendersages-comedy-fans "Copy to clipboard")
+### United States, All genders/ages, "Comedy Fans"
 
-```
+```json
 {
   "interests": [
     {
@@ -158,11 +158,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 8[​**](#example-8 "Copy to clipboard")
+## Example 8
 
-### United States, Male, 18-20, member of Customer List segment ID "12345"[​**](#united-states-male-18-20-member-of-customer-list-segment-id-12345 "Copy to clipboard")
+### United States, Male, 18-20, member of Customer List segment ID "12345"
 
-```
+```json
 {
   "demographics": [
     {
@@ -183,11 +183,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 9[​**](#example-9 "Copy to clipboard")
+## Example 9
 
-### United States, Male, 18-20, NOT a member of Customer List segment ID "98765"[​**](#united-states-male-18-20-not-a-member-of-customer-list-segment-id-98765 "Copy to clipboard")
+### United States, Male, 18-20, NOT a member of Customer List segment ID "98765"
 
-```
+```json
 {
   "demographics": [
     {
@@ -209,11 +209,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 10[​**](#example-10 "Copy to clipboard")
+## Example 10
 
-### United States, AT\&T[​**](#united-states-att "Copy to clipboard")
+### United States, AT\&T
 
-```
+```json
 {
   "geos": [
     {
@@ -228,11 +228,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 11[​**](#example-11 "Copy to clipboard")
+## Example 11
 
-### United States, 21-24, (College Graduates OR Married People), Apparel Shoppers[​**](#united-states-21-24-college-graduates-or-married-people-apparel-shoppers "Copy to clipboard")
+### United States, 21-24, (College Graduates OR Married People), Apparel Shoppers
 
-```
+```json
 {
   "regulated_content": "false",
   "demographics": [
@@ -254,11 +254,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 12[​**](#example-12 "Copy to clipboard")
+## Example 12
 
-### United States, metros New York or Los Angeles only[​**](#united-states-metros-new-york-or-los-angeles-only "Copy to clipboard")
+### United States, metros New York or Los Angeles only
 
-```
+```json
 {
   "geos": [
     {
@@ -269,11 +269,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 13[​**](#example-13 "Copy to clipboard")
+## Example 13
 
-### USA, Female, Spanish speaking, 13-17, iOS version 10.3.2[​**](#usa-female-spanish-speaking-13-17-ios-version-1032 "Copy to clipboard")
+### USA, Female, Spanish speaking, 13-17, iOS version 10.3.2
 
-```
+```json
 {
   "demographics": [
     {
@@ -297,11 +297,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 14[​**](#example-14 "Copy to clipboard")
+## Example 14
 
-### Zipcode Targeting[​**](#zipcode-targeting "Copy to clipboard")
+### Zipcode Targeting
 
-```
+```json
 {
   "geos": [
     {
@@ -312,11 +312,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 15[​**](#example-15 "Copy to clipboard")
+## Example 15
 
-### Device Make: All iPhone 7 plus and iPhone 6s Plus users[​**](#device-make-all-iphone-7-plus-and-iphone-6s-plus-users "Copy to clipboard")
+### Device Make: All iPhone 7 plus and iPhone 6s Plus users
 
-```
+```json
 {
   "devices": [
     {
@@ -326,11 +326,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 16[​**](#example-16 "Copy to clipboard")
+## Example 16
 
-### Location Categories: Targeting Sports Arenas, Fitness Centers[​**](#location-categories-targeting-sports-arenas-fitness-centers "Copy to clipboard")
+### Location Categories: Targeting Sports Arenas, Fitness Centers
 
-```
+```json
 {
   "locations": [
     {
@@ -346,11 +346,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 17[​**](#example-17 "Copy to clipboard")
+## Example 17
 
-### Location Point Radius: Targeting 500 meter radius around Nordstrom locations in Seattle/Bellevue[​**](#location-point-radius-targeting-500-meter-radius-around-nordstrom-locations-in-seattlebellevue "Copy to clipboard")
+### Location Point Radius: Targeting 500 meter radius around Nordstrom locations in Seattle/Bellevue
 
-```
+```json
 {
   "locations": [
     {
@@ -373,11 +373,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 18[​**](#example-18 "Copy to clipboard")
+## Example 18
 
-### Multi-country targeting: Targeting the US and Canada[​**](#multi-country-targeting-targeting-the-us-and-canada "Copy to clipboard")
+### Multi-country targeting: Targeting the US and Canada
 
-```
+```json
 {
   "geos": [
     {
@@ -392,11 +392,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 19[​**](#example-19 "Copy to clipboard")
+## Example 19
 
-### Snap Lifestyle Category inclusion of SLC\_1, SLC\_124 and exclusion of SLC\_2[​**](#snap-lifestyle-category-inclusion-of-slc_1-slc_124-and-exclusion-of-slc_2 "Copy to clipboard")
+### Snap Lifestyle Category inclusion of SLC\_1, SLC\_124 and exclusion of SLC\_2
 
-```
+```json
 {
   "interests": [
     {
@@ -411,11 +411,11 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 }
 ```
 
-## Example 20[​**](#example-20 "Copy to clipboard")
+## Example 20
 
-### App Install State targeting using a Snap App ID[​**](#app-install-state-targeting-using-a-snap-app-id "Copy to clipboard")
+### App Install State targeting using a Snap App ID
 
-```
+```json
 {
   "app_install_states": [
     {
@@ -428,13 +428,13 @@ You can target both Male and Female by leaving out GENDER from the targeting spe
 
 App Install State targeting is required for Ad Squads that use the optimization goal APP\_REENGAGE\_OPEN or APP\_REENGAGE\_PURCHASE.
 
-## Example 21[​**](#example-21 "Copy to clipboard")
+## Example 21
 
-### App Install State targeting - Prospecting Product Audience[​**](#app-install-state-targeting---prospecting-product-audience "Copy to clipboard")
+### App Install State targeting - Prospecting Product Audience
 
 App Install State targeting in use with Dynamic Product Ads of the type APP\_INSTALL
 
-```
+```json
 {
   "product_audiences": [
     {
@@ -471,15 +471,13 @@ App Install State targeting in use with Dynamic Product Ads of the type APP\_INS
 }
 ```
 
-Show more▼
+## Example 22
 
-## Example 22[​**](#example-22 "Copy to clipboard")
-
-### App Install State targeting - Retargeting Product Audience[​**](#app-install-state-targeting---retargeting-product-audience "Copy to clipboard")
+### App Install State targeting - Retargeting Product Audience
 
 App Install State targeting in use with Dynamic Product Ads of the type DEEP\_LINK
 
-```
+```json
 {
   "product_audiences": [
     {
@@ -516,15 +514,13 @@ App Install State targeting in use with Dynamic Product Ads of the type DEEP\_LI
 }
 ```
 
-Show more▼
+## Example 23
 
-## Example 23[​**](#example-23 "Copy to clipboard")
-
-### Visitation Audience Segments: Targeting users in the US who visited an ice cream shop[​**](#visitation-audience-segments-targeting-users-in-the-us-who-visited-an-ice-cream-shop "Copy to clipboard")
+### Visitation Audience Segments: Targeting users in the US who visited an ice cream shop
 
 In this example, we target users who have visited an ice cream shop by using the [First Party Visitation Segment](#interests-first-party-visitation-segments), "VAC\_97", which contains users who have visited an ice cream shop.
 
-```
+```json
 {
   "geos": [
     {
@@ -540,13 +536,13 @@ In this example, we target users who have visited an ice cream shop by using the
 }
 ```
 
-## Example 24[​**](#example-24 "Copy to clipboard")
+## Example 24
 
-### Household income targeting: Targeting users in the US who have a household income of $200,000 or more[​**](#household-income-targeting-targeting-users-in-the-us-who-have-a-household-income-of-200000-or-more "Copy to clipboard")
+### Household income targeting: Targeting users in the US who have a household income of $200,000 or more
 
 Here, we target users by using the advanced\_demographics audience "DMG\_4", which is a collection of users who have a household income of $200,000 or more.
 
-```
+```json
 {
   "demographics": [
     {
@@ -561,13 +557,13 @@ Here, we target users by using the advanced\_demographics audience "DMG\_4", whi
 }
 ```
 
-## Example 26[​**](#example-26 "Copy to clipboard")
+## Example 26
 
-### Compact style targeting - UK targeting, Regional and Interest targeting[​**](#compact-style-targeting---uk-targeting-regional-and-interest-targeting "Copy to clipboard")
+### Compact style targeting - UK targeting, Regional and Interest targeting
 
 This targeting spec is defined in compact style, it uses interest targeting along with
 
-```
+```json
 {
   "demographics": [
     {
@@ -599,13 +595,13 @@ This targeting spec is defined in compact style, it uses interest targeting alon
 }
 ```
 
-## Example 27[​**](#example-27 "Copy to clipboard")
+## Example 27
 
-### Compact style targeting -[​**](#compact-style-targeting-- "Copy to clipboard")
+### Compact style targeting -
 
 This targeting spec is defined in compact style, it target age groups and US post codes
 
-```
+```json
 {
   "demographics": [
     {
@@ -623,13 +619,13 @@ This targeting spec is defined in compact style, it target age groups and US pos
 }
 ```
 
-## Example 28[​**](#example-28 "Copy to clipboard")
+## Example 28
 
-### Compact style targeting using regions and audience segments[​**](#compact-style-targeting-using-regions-and-audience-segments "Copy to clipboard")
+### Compact style targeting using regions and audience segments
 
 This targeting spec is defined in the compact style, it targets US regions and both includes and excludes audience segments
 
-```
+```json
 "targeting": {
   "geos": [
     {
@@ -665,15 +661,13 @@ This targeting spec is defined in the compact style, it targets US regions and b
 }
 ```
 
-Show more▼
+## Example 29
 
-## Example 29[​**](#example-29 "Copy to clipboard")
-
-### Compact style targeting - UK and Ireland regional targeting[​**](#compact-style-targeting---uk-and-ireland-regional-targeting "Copy to clipboard")
+### Compact style targeting - UK and Ireland regional targeting
 
 This targeting spec targets and excludes regions in UK and Ireland
 
-```
+```json
 {
   "regulated_content": false,
   "demographics": [
@@ -720,5 +714,3 @@ This targeting spec targets and excludes regions in UK and Ireland
   ]
 }
 ```
-
-Show more▼

@@ -2,7 +2,7 @@
 
 Invoices can only be created by Snap, Invoices are allocated on an Ad Account basis and can be fetched by an member with one of the following roles, Organization Admin, Ad Account Admin, or Campaign Manager.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute             | Description                                                | Possible Values                        |
 | --------------------- | ---------------------------------------------------------- | -------------------------------------- |
@@ -23,16 +23,16 @@ Invoices can only be created by Snap, Invoices are allocated on an Ad Account ba
 | invoice\_status       | Indicates whether the invoice has been collected           | COLLECTED, SENT\_FOR\_COLLECTION       |
 | invoice\_content      | Bytestream (Base64), this Bytestream can turned into a PDF |                                        |
 
-## List invoices by Ad Account[​**](#list-invoices-by-ad-account "Copy to clipboard")
+## List invoices by Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/88cdd2d0-b604-455a-925b-b8eb68823e48/invoices" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f0f19d700ff0306e63ea5ff00980001737e616473617069736300016275696c642d61646161313865312d312d3336372d3000010102",
@@ -107,30 +107,28 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/88cdd2d0-b604-455a-925b-b8eb6882
 }
 ```
 
-Show more▼
-
 This endpoint will list all invoices for a given Ad Account.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/invoices`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Get individual Invoice[​**](#get-individual-invoice "Copy to clipboard")
+## Get individual Invoice
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/04cdd2d0-b604-455a-925b-b8eb68823e48/invoices/2be7c07f-b1dc-4aca-9729-348bf05b67a6" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f107ce000ff0da20b969610630001737e616473617069736300016275696c642d61646161313865312d312d3336372d3000010131",
@@ -163,11 +161,11 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/04cdd2d0-b604-455a-925b-b8eb6882
 
 This endpoint retrieve an individual invoice for a given Ad Account
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/invoices/{invoice_id}`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description                                                       |
 | --------------- | ------- | ----------------------------------------------------------------- |
@@ -175,18 +173,18 @@ This endpoint retrieve an individual invoice for a given Ad Account
 | invoice\_id     |         | Invoice ID                                                        |
 | include\_pdf    | false   | optional parameter for retrieving the `invoice_content` attribute |
 
-## Example 1 - Invoice[​**](#example-1---invoice "Copy to clipboard")
+## Example 1 - Invoice
 
-### Retrieving an invoice[​**](#retrieving-an-invoice "Copy to clipboard")
+### Retrieving an invoice
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/9d874f18-8a86-422b-a4c0-67525472f339/invoices/93106732-4504-4220-83f6-035c30bf38a9" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f15b33d00ff04a2f415f889b70001737e616473617069736300016275696c642d65626530306366642d312d3336382d300001014c",
@@ -219,18 +217,18 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/9d874f18-8a86-422b-a4c0-67525472
 
 This example retrieves an individual invoice.
 
-## Example 2 - Invoice - invoice\_content[​**](#example-2---invoice---invoice_content "Copy to clipboard")
+## Example 2 - Invoice - invoice\_content
 
-### Retrieving an invoice with invoice\_content[​**](#retrieving-an-invoice-with-invoice_content "Copy to clipboard")
+### Retrieving an invoice with invoice\_content
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/9e08d5dd-023b-429e-904c-0924291dc478/invoices/9db4ab51-6402-4b20-b47b-a893267dfb3f?include_pdf=true" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f15b5cd00ff0781f49f7748b80001737e616473617069736300016275696c642d65626530306366642d312d3336382d3000010150",

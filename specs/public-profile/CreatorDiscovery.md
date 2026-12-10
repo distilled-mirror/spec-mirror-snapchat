@@ -2,15 +2,15 @@
 
 In this section we go over the APIs that can be used for Creator Discovery.
 
-## Public vs Authorized Endpoints[​**](#public-vs-authorized-endpoints "Copy to clipboard")
+## Public vs Authorized Endpoints
 
-### Public Endpoints[​**](#public-endpoints "Copy to clipboard")
+### Public Endpoints
 
 There are a set of Public Profile API endpoints that do not require profile owner authorization and are referred to as Public Endpoints in the documentation. You can use Public Profile API public endpoints to get basic metadata and stats about any Public Profile on Snapchat. Since public endpoints return information about any Public Profiles, they only return a subset of publicly available information. For additional metadata or statistics pertaining to Public Profiles, refer to the [Access Authorized Profile Data](#access-authorized-profile-data) section.
 
 Public endpoints have the same patterns as the rest of the Marketing API endpoints but share a common public prefix, i.e., `/public/v1/[PLURAL_PARENT_ENTITY_NAME]`.
 
-### Authorized Data Sharing[​**](#authorized-data-sharing "Copy to clipboard")
+### Authorized Data Sharing
 
 Partners can access authorized data about Creators (i.e., Public Profiles) in one of two ways:
 
@@ -19,9 +19,9 @@ Partners can access authorized data about Creators (i.e., Public Profiles) in on
 
 More on the differences between Public and Authorized endpoints can be found [here](/marketing-api/Public-Profile-API/GetStarted.md#public-vs-authorized-endpoints).
 
-## Get Creator Change Logs and Roster[​**](#get-creator-change-logs-and-roster "Copy to clipboard")
+## Get Creator Change Logs and Roster
 
-### List Creator Change Log and Roster Files[​**](#list-creator-change-log-and-roster-files "Copy to clipboard")
+### List Creator Change Log and Roster Files
 
 This endpoint serves two feeds of downloadable CSV files, selected with the `feed_type` parameter:
 
@@ -53,7 +53,7 @@ Full-roster files (`FULL_SNAPSHOT`):
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/public/v1/public_profiles/change_logs
 ```
 
@@ -94,21 +94,21 @@ https://businessapi.snapchat.com/public/v1/public_profiles/change_logs
 
 **Example**
 
-```
+```sh
 curl --request GET "https://businessapi.snapchat.com/public/v1/public_profiles/change_logs?start_at_timestamp=2024-04-09T00:00:00Z" \
 --header "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 To fetch the complete roster instead:
 
-```
+```sh
 curl --request GET "https://businessapi.snapchat.com/public/v1/public_profiles/change_logs?feed_type=FULL_SNAPSHOT" \
 --header "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "3678e260-32f3-4f73-8bfe-d3066c97b74d",
   "request_status": "SUCCESS",
@@ -137,7 +137,7 @@ curl --request GET "https://businessapi.snapchat.com/public/v1/public_profiles/c
 }
 ```
 
-## Discover Creators[​**](#discover-creators "Copy to clipboard")
+## Discover Creators
 
 Use this endpoint to search for Creators based on follower count, spotlight video views, country and other filters. Note: The results are sorted by follower count if the request specifies filters but no "query".
 
@@ -145,41 +145,41 @@ Use this endpoint to search for Creators based on follower count, spotlight vide
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/public/v1/public_profiles/discover
 ```
 
-New filters available as of June 5 2026 :
+> **Warning:** New filters available as of June 5 2026 :
+>
+> * `snap_stars_only`
+> * `has_paid_partnership_experience`
+> * `audience_gender`
+> * `audience_countries`
+> * `share_insights`
+> * `share_expired_stories`
+>
+> See the definitions of these filters in the parameters section below
 
-* `snap_stars_only`
-* `has_paid_partnership_experience`
-* `audience_gender`
-* `audience_countries`
-* `share_insights`
-* `share_expired_stories`
+> **Warning:** The `can_share_data` filter has been deprecated in favor of more granular filters :
+>
+> * `share_insights`
+> * `share_expired_stories`
+>
+> Please use these filters instead.
 
-See the definitions of these filters in the parameters section below
+> **Warning:** The `share_authorized_data_with_api_partners` response field is deprecated in favor of more granular fields :
+>
+> * `share_insights`
+> * `share_expired_stories`
 
-The `can_share_data` filter has been deprecated in favor of more granular filters :
+> **Warning:** The `spotlight_views` count is no longer provided in the response for each creator
 
-* `share_insights`
-* `share_expired_stories`
-
-Please use these filters instead.
-
-The `share_authorized_data_with_api_partners` response field is deprecated in favor of more granular fields :
-
-* `share_insights`
-* `share_expired_stories`
-
-The `spotlight_views` count is no longer provided in the response for each creator
-
-The following parameters have been deprecated:
-
-* `country_code`
-* `subcategory`
-
-Future API versions may not support these filters. Please use `creator_l_90_country_codes` and `creator_categories`, respectively, instead.
+> **Warning:** The following parameters have been deprecated:
+>
+> * `country_code`
+> * `subcategory`
+>
+> Future API versions may not support these filters. Please use `creator_l_90_country_codes` and `creator_categories`, respectively, instead.
 
 **Parameters**
 
@@ -203,9 +203,11 @@ Future API versions may not support these filters. Please use `creator_l_90_coun
 | creator\_industries                | No       | Industries Snap associates with the creator based on their recent public content. A creator may be associated with several industries. If provided, then only creators associated with at least one of these industries will be returned. This is a filter only; industries are not returned in the response. | See [Industry Values](#industry-values). If including multiple industries, repeat the parameter, e.g., creator\_industries=INDUSTRY\_CPG\_BEAUTY\&creator\_industries=INDUSTRY\_RETAIL\_BEAUTY\_AND\_PERSONAL\_CARE   |
 | brand\_partnership\_industries     | No       | If provided, then only creators who have published paid partnership content in at least one of these industries will be returned. This is a filter only; industries are not returned in the response.                                                                                                         | See [Industry Values](#industry-values). If including multiple industries, repeat the parameter, e.g., brand\_partnership\_industries=INDUSTRY\_CPG\_BEAUTY\&brand\_partnership\_industries=INDUSTRY\_RETAIL\_APPAREL |
 
-* Parameters that accept multiple values must be repeated, e.g., `creator_l_90_country_codes=SA&creator_l_90_country_codes=AE`. Comma-separated values (e.g., `creator_l_90_country_codes=SA,AE`) are rejected with a validation error.
-* `creator_categories`, `creator_industries` and `brand_partnership_industries` accept only the enum values listed below. Display labels such as `Beauty & Personal Care` are not accepted and return a validation error. To search for topics that have no dedicated value (for example, makeup or skincare), use `query`, optionally combined with these filters.
-* Filters are combined: only creators matching all provided filters are returned.
+> **Note:**
+>
+> * Parameters that accept multiple values must be repeated, e.g., `creator_l_90_country_codes=SA&creator_l_90_country_codes=AE`. Comma-separated values (e.g., `creator_l_90_country_codes=SA,AE`) are rejected with a validation error.
+> * `creator_categories`, `creator_industries` and `brand_partnership_industries` accept only the enum values listed below. Display labels such as `Beauty & Personal Care` are not accepted and return a validation error. To search for topics that have no dedicated value (for example, makeup or skincare), use `query`, optionally combined with these filters.
+> * Filters are combined: only creators matching all provided filters are returned.
 
 **HTTP Response**
 
@@ -231,14 +233,14 @@ Future API versions may not support these filters. Please use `creator_l_90_coun
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/public/v1/public_profiles/discover?limit=2&creator_l_90_country_codes=US&min_followers=100&min_spotlight_views=100"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
  "request_id": "8e4c6de0-de92-4d95-bf58-dae51f16edd7",
  "request_status": "SUCCESS",
@@ -272,9 +274,7 @@ curl "https://businessapi.snapchat.com/public/v1/public_profiles/discover?limit=
 }
 ```
 
-Show more▼
-
-### Subcategory Values[​**](#subcategory-values "Copy to clipboard")
+### Subcategory Values
 
 Values accepted by `creator_categories` and returned in the `subcategory` response field. The subcategory is selected by the creator on their profile, so it reflects how the creator describes themselves.
 
@@ -340,7 +340,7 @@ Values accepted by `creator_categories` and returned in the `subcategory` respon
 * `SUBCATEGORY_V3_VIDEO_GAME`
 * `SUBCATEGORY_V3_MUSIC_FESTIVAL`
 
-### Industry Values[​**](#industry-values "Copy to clipboard")
+### Industry Values
 
 Values accepted by `creator_industries` and `brand_partnership_industries`.
 
@@ -447,19 +447,19 @@ Values accepted by `creator_industries` and `brand_partnership_industries`.
 * `INDUSTRY_TRAVEL_AND_TOURISM_OTA`
 * `INDUSTRY_TRAVEL_AND_TOURISM_RESEARCH_AND_TOURISM_BOARDS`
 
-## Search[​**](#search "Copy to clipboard")
+## Search
 
-### Search For Profiles[​**](#search-for-profiles "Copy to clipboard")
+### Search For Profiles
 
 This endpoint returns a list of public profiles that match the search criteria.
 
-`query` is a text search, not an exact username lookup. By default the endpoint returns the profiles that rank highest for the query, so if the profile you want is not found, the response can contain a different profile with a similar name instead of an empty result. To look up a specific Creator, set `include_standard=true`, which returns only profiles whose Snap user name exactly matches `query` and also includes standard tier profiles. Either way, confirm that `snap_user_name` in the response equals the username you searched for before you use the profile.
+> **Caution:** `query` is a text search, not an exact username lookup. By default the endpoint returns the profiles that rank highest for the query, so if the profile you want is not found, the response can contain a different profile with a similar name instead of an empty result. To look up a specific Creator, set `include_standard=true`, which returns only profiles whose Snap user name exactly matches `query` and also includes standard tier profiles. Either way, confirm that `snap_user_name` in the response equals the username you searched for before you use the profile.
 
 **HTTP Request**
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/public/v1/public_profiles/search
 ```
 
@@ -473,7 +473,7 @@ https://businessapi.snapchat.com/public/v1/public_profiles/search
 | tier              | O        | TIER\_PUBLIC\_OFFICIAL | The profile tier; one of TIER\_PUBLIC or TIER\_PUBLIC\_OFFICIAL                                                     |
 | include\_standard | O        | true, false (default)  | Boolean whether to include standard tier public profiles. When true, only exact Snap user name matches are returned |
 
-If a Snap user name returns no results, or a different profile, in the search endpoint, it may belong to a standard tier profile. Try setting `include_standard=true`.
+> **Tip:** If a Snap user name returns no results, or a different profile, in the search endpoint, it may belong to a standard tier profile. Try setting `include_standard=true`.
 
 **HTTP Response**
 
@@ -496,14 +496,14 @@ If a Snap user name returns no results, or a different profile, in the search en
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/public/v1/public_profiles/search?query=arbiz-test"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "ce0066a8-cdaa-4c1f-9537-4d85e0d5357f",
   "request_status": "SUCCESS",
@@ -540,9 +540,7 @@ curl "https://businessapi.snapchat.com/public/v1/public_profiles/search?query=ar
 }
 ```
 
-Show more▼
-
-## Metrics[​**](#metrics "Copy to clipboard")
+## Metrics
 
 Brands are leaning into smaller creators, who provide access to niche audiences at lower cost, creating a more rich and diverse ecosystem where more Creators can flourish. A key factor that Brands evaluate when searching for Creators to collaborate with is how engaged their audience is. Today, Creators do not necessarily need to have a large following.
 
@@ -571,9 +569,9 @@ Brands are leaning into smaller creators, who provide access to niche audiences 
 * Option 1 (using Followers/Subscribers as denominator) = Total Shares + Total Favorites / Total Followers
 * Option 2 (using Views as the denominator) = Total Shares +Total Favorites / Total Views
 
-## Get Publicly Available Profile Metadata[​**](#get-publicly-available-profile-metadata "Copy to clipboard")
+## Get Publicly Available Profile Metadata
 
-### Get Profile by Profile ID[​**](#get-profile-by-profile-id "Copy to clipboard")
+### Get Profile by Profile ID
 
 This endpoint retrieves the public metadata of a Public Profile by its ID.
 
@@ -581,7 +579,7 @@ This endpoint retrieves the public metadata of a Public Profile by its ID.
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/public/v1/public_profiles/{profile_id}
 ```
 
@@ -610,18 +608,18 @@ https://businessapi.snapchat.com/public/v1/public_profiles/{profile_id}
 | public\_profile             | Profile metadata object                                         | Refer to Public Profile Entity, fields marked as Y in the Is Public column |   |   |
 | sub\_request\_error\_reason | Error reason string if sub\_request\_status is ERROR or Partial |                                                                            |   |   |
 
-### Example - Get Profile by Profile ID[​**](#example---get-profile-by-profile-id "Copy to clipboard")
+### Example - Get Profile by Profile ID
 
 This example fetches a Profile that is sharing data with partners via the API ("share\_authorized\_data\_with\_api\_partners": true)
 
-```
+```sh
 curl "https://businessapi.snapchat.com/public/v1/public_profiles/b975d22d-aea4-4929-b2bb-b0e6bfa95e12"
   -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_id": "db338ee8-b6bd-4c2f-a329-5a253d072a39",
   "request_status": "SUCCESS",
@@ -656,9 +654,7 @@ The above command returns JSON structured like this:
 }
 ```
 
-Show more▼
-
-### Get Profile by Snap ID[​**](#get-profile-by-snap-id "Copy to clipboard")
+### Get Profile by Snap ID
 
 This endpoint retrieves a user’s public profile id given the snap id of the snap this user created.
 
@@ -666,7 +662,7 @@ This endpoint retrieves a user’s public profile id given the snap id of the sn
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/public/v1/snaps/{snap_id}/public_profile
 ```
 
@@ -683,14 +679,14 @@ https://businessapi.snapchat.com/public/v1/snaps/{snap_id}/public_profile
 
 **Example**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/public/v1/snaps/{snap_id}/public_profile"
 -H "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
 **Response**
 
-```
+```json
 {
   "request_id": "5adcb413-642d-44d0-ba51-110d2574420f",
   "request_status": "SUCCESS",
@@ -698,7 +694,7 @@ curl "https://businessapi.snapchat.com/public/v1/snaps/{snap_id}/public_profile"
 }
 ```
 
-## Get Publicly Available Profile Assets[​**](#get-publicly-available-profile-assets "Copy to clipboard")
+## Get Publicly Available Profile Assets
 
 The following assets are available on the Public endpoints (as denoted by the `/public` prefix). They show a subset of the data available on the [Authorized endpoints](#access-authorized-profile-data).
 
@@ -709,7 +705,7 @@ The following assets are available on the Public endpoints (as denoted by the `/
 | Saved Story | `/public/v1/public_profiles/{profile_id}/saved_stories` | [Link](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-saved-story-by-profile-id) |
 | Spotlight   | `/public/v1/public_profiles/{profile_id}/spotlights`    | [Link](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#spotlights)                    |
 
-## Access Authorized Profile Data[​**](#access-authorized-profile-data "Copy to clipboard")
+## Access Authorized Profile Data
 
 These endpoints are only available when creators have authorized brands to access profile and asset data. Only a subset of creators allow this access, and the data is filtered based on what is shared.
 
@@ -725,9 +721,9 @@ Add `/v1/public_profiles/{profile_id}` before these endpoints to access authoriz
 | Saved Story Snap | `/saved_stories/{id}/snaps` ([more](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-snaps-by-saved-story-id)) | N/A                                                                                                                      | N/A                                                                                                  |
 | Spotlight        | `/spotlights` ([more](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-spotlights-by-profile-id))              | `/spotlights/{id}` ([more](/marketing-api/Public-Profile-API/ProfileAssetManagement.md#get-a-spotlight-by-spotlight-id)) | `/spotlights/{id}/stats` ([more](/marketing-api/Public-Profile-API/Metrics.md#spotlight-stats))      |
 
-## Brand-Creator Collaborations[​**](#brand-creator-collaborations "Copy to clipboard")
+## Brand-Creator Collaborations
 
-### Create Pre-Approved Creators[​**](#create-pre-approved-creators "Copy to clipboard")
+### Create Pre-Approved Creators
 
 A brand profile is able to invite pre-approved creator(s) for brand collaboration.
 
@@ -735,7 +731,7 @@ A brand profile is able to invite pre-approved creator(s) for brand collaboratio
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/roles
 ```
 
@@ -770,11 +766,11 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/roles
 | display\_message | Display message if there is an error.                                       |                 |
 | error\_code      | Error code if there is an error.                                            |                 |
 
-**role\_type input vs. response:** Send `"business_account_story_contributor"` with `partnership_level: "AD_LEVEL"` when inviting pre-approved creators. The API internally maps this to the canonical role type and returns `"preapproved_creator_ad_partner"` in the response. Both values refer to the same pre-approved creator role.
+> **Tip:** **role\_type input vs. response:** Send `"business_account_story_contributor"` with `partnership_level: "AD_LEVEL"` when inviting pre-approved creators. The API internally maps this to the canonical role type and returns `"preapproved_creator_ad_partner"` in the response. Both values refer to the same pre-approved creator role.
 
 **Example Request**
 
-```
+```json
 {
   "roles": [
     {
@@ -789,7 +785,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/roles
 
 **Example Response**
 
-```
+```json
 {
   "request_id": "862ed9f0-096e-406f-834c-aa29bf211a66",
   "request_status": "SUCCESS",
@@ -808,7 +804,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/roles
 }
 ```
 
-### Retrieve Collaboration Snaps[​**](#retrieve-collaboration-snaps "Copy to clipboard")
+### Retrieve Collaboration Snaps
 
 This endpoint enables a partner to retrieve paid partnerships posts where the brand is tagged by a Creator. Its response may contain Spotlights, Saved Stories, and Public Stories depending on the types of creators collaborations the brand has executed.
 
@@ -816,7 +812,7 @@ This endpoint enables a partner to retrieve paid partnerships posts where the br
 
 GET
 
-```
+```sh
 https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/shared_snaps
 ```
 
@@ -831,7 +827,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/shared_snaps
 | filter\_date\_from         | No       | Inclusive lower bound on a Snap's creation time. When set, only Snaps created on or after this timestamp are returned.  | ISO-8601 / RFC-3339 timestamp string (e.g. `2024-01-01T00:00:00Z`) |   |
 | filter\_date\_to           | No       | Inclusive upper bound on a Snap's creation time. When set, only Snaps created on or before this timestamp are returned. | ISO-8601 / RFC-3339 timestamp string (e.g. `2024-01-31T23:59:59Z`) |   |
 
-`filter_date_from` and `filter_date_to` may be supplied together or individually. If both are provided and `filter_date_from` is later than `filter_date_to`, the request is rejected with a validation error. When either bound is specified, the response bypasses the page cache so that results always reflect the requested date range; this may add latency compared with an unfiltered request. Date-range filtering applies to paid partnership shares; organic discovery shares are not filtered by these parameters.
+> **Note:** `filter_date_from` and `filter_date_to` may be supplied together or individually. If both are provided and `filter_date_from` is later than `filter_date_to`, the request is rejected with a validation error. When either bound is specified, the response bypasses the page cache so that results always reflect the requested date range; this may add latency compared with an unfiltered request. Date-range filtering applies to paid partnership shares; organic discovery shares are not filtered by these parameters.
 
 **HTTP Response**
 
@@ -848,7 +844,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/shared_snaps
 
 **Response**
 
-```
+```json
 {
   "request_id": "2c9a2329-f73a-4c21-8dc8-e819457322ab",
   "request_status": "SUCCESS",
@@ -895,9 +891,7 @@ https://businessapi.snapchat.com/v1/public_profiles/{profile_id}/shared_snaps
 }
 ```
 
-Show more▼
-
-### Turn the organic PP post into an ad[​**](#turn-the-organic-pp-post-into-an-ad "Copy to clipboard")
+### Turn the organic PP post into an ad
 
 This endpoint enables brand to turn a paid partnerships post into an ad
 
@@ -905,7 +899,7 @@ This endpoint enables brand to turn a paid partnerships post into an ad
 
 POST
 
-```
+```sh
 https://businessapi.snapchat.com/v1/adaccounts/{adAccountId}/claim_media_by_snap_reference
 ```
 
@@ -917,7 +911,7 @@ https://businessapi.snapchat.com/v1/adaccounts/{adAccountId}/claim_media_by_snap
 
 **Response**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "654b4c1a-0284-4586-b423-77421f958d95",

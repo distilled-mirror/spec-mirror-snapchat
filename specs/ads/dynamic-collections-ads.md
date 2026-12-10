@@ -16,13 +16,13 @@ Assuming you have an existing Product feed and Product set, the order of creatio
 5. Ad Squad
 6. Ad entity
 
-## Product feed - Interaction support[​**](#product-feed---interaction-support "Copy to clipboard")
+## Product feed - Interaction support
 
 Before setting up the Creative Elements you should ensure the chosen interaction is supported by the product feed and product set you intend to use. The Product Search method along with the parameter ELIGIBLE\_AD\_TYPE can be used to evaluate this.
 
 The three Ad formats supported by product search and ELIGIBLE\_AD\_TYPE are APP\_INSTALL, DEEP\_LINK\_ATTACHMENT and REMOTE\_WEBPAGE.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -30,7 +30,7 @@ curl -X POST \
 https://adsapi.snapchat.com/v1/catalogs/82225ba6-7559-4000-9663-bace8adff5f8/product_search?limit=0
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ff70e2b00ff08056236e672d10001737e616473617069736300016275696c642d33343532666138312d312d3431312d300001013d",
@@ -47,11 +47,11 @@ https://adsapi.snapchat.com/v1/catalogs/82225ba6-7559-4000-9663-bace8adff5f8/pro
 }
 ```
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/product_search?limit=0`
 
-## Creative Elements[​**](#creative-elements "Copy to clipboard")
+## Creative Elements
 
 The Creative element is a holder for the Product Feed images which will be picked dynamically from the Product set defined in dynamic\_render\_properties.product\_set\_id at the Creative level.
 
@@ -59,7 +59,7 @@ The Creative Element also specifies the interaction triggered when the user taps
 
 Once the Creative Element entity has been created it cannot be updated.
 
-### Attributes - Creative Element[​**](#attributes---creative-element "Copy to clipboard")
+### Attributes - Creative Element
 
 | Attribute         | Description                                    | Required | Possible Values                     |
 | ----------------- | ---------------------------------------------- | -------- | ----------------------------------- |
@@ -70,11 +70,11 @@ Once the Creative Element entity has been created it cannot be updated.
 | interaction\_type | Defines the behaviour of the Creative Elements | R        | WEB\_VIEW, APP\_INSTALL, DEEP\_LINK |
 | render\_type      |                                                | R        | DYNAMIC                             |
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creative_elements`
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -82,7 +82,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f8/creative_elements
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5fda1dd300ff0d787cd06ea62b0001737e616473617069736300016275696c642d66306132623635382d312d3430392d3200010160",
@@ -130,15 +130,13 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Interaction Zones[​**](#interaction-zones "Copy to clipboard")
+## Interaction Zones
 
 The Interaction zone is mainly a holder where the Dynamic Creative Elements will be shown, it also holds the call to action for the Snap Ad under the attribute headline. The 2-4 Creative Elements that are added to the Interaction Zone should have the same interaction\_type.
 
 Once created the Interaction Zone entity cannot be updated.
 
-### Attributes - Interaction Zone[​**](#attributes---interaction-zone "Copy to clipboard")
+### Attributes - Interaction Zone
 
 | Attribute          | Description                                                                                  | Required | Possible Values                                                                                                                                                                                           |
 | ------------------ | -------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -147,13 +145,13 @@ Once created the Interaction Zone entity cannot be updated.
 | creative\_elements | An array of 2-4 Creative Element ids, these elements should be of the same interaction\_type | R        |                                                                                                                                                                                                           |
 | headline           | This is used as the CTA for the Collection Ad                                                | R        | APPLY\_NOW, BOOK\_NOW, BUY\_TICKETS, DONATE, DOWNLOAD, GET\_NOW, INSTALL\_NOW, LISTEN, MORE, OPEN\_APP, ORDER\_NOW, PLAY, READ, RESPOND, SHOP\_NOW, SHOW, SHOWTIMES, SIGN\_UP, TRY, USE\_APP, VIEW, WATCH |
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/interaction_zones`
 
-### Example - Interaction Zone[​**](#example---interaction-zone "Copy to clipboard")
+### Example - Interaction Zone
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -161,7 +159,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f8/interaction_zones
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5fda1f3300ff0c89632e43f2c20001737e616473617069736300016275696c642d66306132623635382d312d3430392d3200010128",
@@ -187,13 +185,13 @@ curl -X POST \
 }
 ```
 
-## Background Image[​**](#background-image "Copy to clipboard")
+## Background Image
 
 It's optional to use a background image for Dynamic Collection ad, if you wish to use a background image a specific type of Media entity has to be created and the ID of that Media attached to the to the Dynamic Template under the attribute `background_media_id`.
 
 Background images can be in the JPG or PNG format, has to be of the dimensions 1080x1920 and be a maximum 2mb in file size.
 
-### Attributes Media for Background Image[​**](#attributes-media-for-background-image "Copy to clipboard")
+### Attributes Media for Background Image
 
 | Attribute       | Description                                     | Required | Possible Values              |
 | --------------- | ----------------------------------------------- | -------- | ---------------------------- |
@@ -202,15 +200,15 @@ Background images can be in the JPG or PNG format, has to be of the dimensions 1
 | ad\_account\_id | The Ad Account that the Media will be creatd in | Required | Ad Account ID in UUID format |
 | media\_usages   | Array of the intended media usages              | Required | \["BACKGROUND"]              |
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/media`
 
-### Example - Media for Background usage[​**](#example---media-for-background-usage "Copy to clipboard")
+### Example - Media for Background usage
 
 The following request creates up a Media entity with `"media_usages": ["BACKGROUND"]`, after creation the Media file should be uploaded using the [Media upload](/marketing-api/Ads-API/media.md#upload-media---image) method.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -218,7 +216,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f8/media
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "27975bd5-3056-47dd-823f-713597e462b9",
@@ -242,13 +240,13 @@ curl -X POST \
 }
 ```
 
-## Dynamic Template[​**](#dynamic-template "Copy to clipboard")
+## Dynamic Template
 
 The Dynamic Template for Collection Ad Creatives is defined in the `dynamic_render_properties` , the template has to define a `layout` value.
 
 It's optional for a Collection Ad Creative to use a background image or background color, if the user adds a background image or background color this will be visible above and below the Creative Elements (thumbnails). It's not possible to set both a `background_color` and a `background_media_id`.
 
-### Attributes Dynamic Template[​**](#attributes-dynamic-template "Copy to clipboard")
+### Attributes Dynamic Template
 
 | Attribute             | Description                           | Required | Possible Values                                                    |
 | --------------------- | ------------------------------------- | -------- | ------------------------------------------------------------------ |
@@ -256,13 +254,13 @@ It's optional for a Collection Ad Creative to use a background image or backgrou
 | background\_color     | Background colour of Dynamic Template | Optional | Hex colour represented as a three- or six-digit hexadecimal number |
 | background\_media\_id | Media ID of Image used as background  | Optional | Media ID in UUID format                                            |
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/interaction_zones`
 
-### Example - Dynamic Template with background\_media\_id[​**](#example---dynamic-template-with-background_media_id "Copy to clipboard")
+### Example - Dynamic Template with background\_media\_id
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -270,7 +268,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f8/dynamic_templates
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "a8a92851-ab7f-4972-8b28-54121e515a7b",
@@ -294,7 +292,7 @@ curl -X POST \
 }
 ```
 
-## Fully Dynamic Collection Ad Creative[​**](#fully-dynamic-collection-ad-creative "Copy to clipboard")
+## Fully Dynamic Collection Ad Creative
 
 The Top Snap media will be a product picked dynamically based on the Product Catalog (product\_set) like in an ordinary Dynamic Product Ad.
 
@@ -308,7 +306,7 @@ An example of a Fully Dynamic Collection Ad where the attribute `background_colo
 
 ![Fully Dynamic Collection Ad with background color Example](/assets/images/multi-segment-background-color-e5424d244130f67646f846aa50d83cfd.png)
 
-### Attributes - Collection Creative with Dynamic Top Snap[​**](#attributes---collection-creative-with-dynamic-top-snap "Copy to clipboard")
+### Attributes - Collection Creative with Dynamic Top Snap
 
 This table provides an overview of the Creative level attributes and the attributes of other entities which are required to set up the Fully Dynamic Collection Ad Creative.
 
@@ -328,13 +326,13 @@ This table provides an overview of the Creative level attributes and the attribu
 | collection\_properties.interaction\_zone\_id                | Interaction Zone ID                            | R        |                                                                    |
 | collection\_properties.default\_fallback\_interaction\_type | Defines Interaction behaviour for the Creative | R        | WEB\_VIEW, APP\_INSTALL, DEEP\_LINK                                |
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creatives`
 
-### Example - Fully Dynamic Collection Ad[​**](#example---fully-dynamic-collection-ad "Copy to clipboard")
+### Example - Fully Dynamic Collection Ad
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -342,7 +340,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f8/creatives
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5fda234d00ff02f5557aba61770001737e616473617069736300016275696c642d66306132623635382d312d3430392d3200010123",
@@ -378,9 +376,7 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Partly Dynamic Collection Ad[​**](#partly-dynamic-collection-ad "Copy to clipboard")
+## Partly Dynamic Collection Ad
 
 This type of ad is split into two different segments and is referred to as a Multi-segment Product Ad. It uses a mixture of static media (image/video) along with 2-4 products from the catalog.
 
@@ -390,7 +386,7 @@ The 2-4 Creative Elements displayed at the bottom of the Top Snap are inserted v
 
 The `collection_properties.default_fallback_interaction_type` should match the `interaction_type` of the Creative Elements used in the Interaction Zone.
 
-### Multi-segment Dynamic Product Ad[​**](#multi-segment-dynamic-product-ad "Copy to clipboard")
+### Multi-segment Dynamic Product Ad
 
 The first segment shows the non-dynamic Media (Image/Video), the second segment shows 2-4 images out of the Catalog. Note that the Dynamic Template layout value does not affect this format, the layout stays the same no matter what the layout value is (`AUTOMATIC`, `FILL_WIDTH`, `FILL_HEIGHT`, `TILT`, `HEADER`, `FIT`).
 
@@ -402,7 +398,7 @@ Below is an example of where the 2nd segment uses a background image (`backgroun
 
 ![Example Segment Ad with background image](/assets/images/multi-segment-background-image-5bab6411148bb51631e90a30b8bfdf7b.png)
 
-### Attributes - Collection Creative with uploaded Top Snap[​**](#attributes---collection-creative-with-uploaded-top-snap "Copy to clipboard")
+### Attributes - Collection Creative with uploaded Top Snap
 
 | Attribute                                                   | Description                                                       | Required | Possible Values                     |
 | ----------------------------------------------------------- | ----------------------------------------------------------------- | -------- | ----------------------------------- |
@@ -420,7 +416,7 @@ Below is an example of where the 2nd segment uses a background image (`backgroun
 
 For a partly dynamic Collection Ad you need to specify the properties for the top snap, these properties are defined within the JSON of the collection\_properties and
 
-### Webview attributes[​**](#webview-attributes "Copy to clipboard")
+### Webview attributes
 
 | Attribute                                                                 | Description                                 | Required | Possible Values       |
 | ------------------------------------------------------------------------- | ------------------------------------------- | -------- | --------------------- |
@@ -429,7 +425,7 @@ For a partly dynamic Collection Ad you need to specify the properties for the to
 | collection\_properties.web\_view\_properties.use\_immersive\_mode         |                                             | O        | true, false (default) |
 | collection\_properties.web\_view\_properties.block\_preload               | Block Snapchat from preloading the web page | O        | true, false (default) |
 
-### App Install attributes[​**](#app-install-attributes "Copy to clipboard")
+### App Install attributes
 
 | Attribute                                                         | Description                                                                                         | Required |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------- |
@@ -439,7 +435,7 @@ For a partly dynamic Collection Ad you need to specify the properties for the to
 | collection\_properties.app\_install\_properties.icon\_media\_id   | Icon Media ID                                                                                       | R        |
 | collection\_properties.app\_install\_properties.product\_page\_id | iOS App Store [Custom Product Page ID](https://developer.apple.com/app-store/custom-product-pages/) | O        |
 
-### Deep Link attributes[​**](#deep-link-attributes "Copy to clipboard")
+### Deep Link attributes
 
 | Attribute                                                              | Description                                                                                         | Required | Possible Values         |
 | ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------- | ----------------------- |
@@ -453,13 +449,13 @@ For a partly dynamic Collection Ad you need to specify the properties for the to
 | collection\_properties.deep\_link\_properties.deep\_link\_uri          | Deep link URL for App                                                                               | R        |                         |
 | collection\_properties.deep\_link\_properties.product\_page\_id        | iOS App Store [Custom Product Page ID](https://developer.apple.com/app-store/custom-product-pages/) | O        |                         |
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creatives`
 
-### Example - Partly Dynamic Collection Ad[​**](#example---partly-dynamic-collection-ad "Copy to clipboard")
+### Example - Partly Dynamic Collection Ad
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -467,7 +463,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f8/creatives
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5fda252200ff00ff08972bb0da7a0001737e616473617069736300016275696c642d66306132623635382d312d3430392d3200010119",
@@ -511,17 +507,15 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Ad Squad[​**](#ad-squad "Copy to clipboard")
+## Ad Squad
 
 The Ad Squad follows the exact requirements of an Ad Squad used for Dynamic Product Ads, there are no additional parameters for using Dynamic Collection Ads. Refer [Create Ad Squad](/marketing-api/Ads-API/ad-squads.md)
 
-## Ad[​**](#ad "Copy to clipboard")
+## Ad
 
 The Ad entity links the Creative and the Ad Squad together, the type and render\_type needs to use the below specified values, the only attribute that differs from Dynamic Product Ads is the type attribute which needs to be set to the value COLLECTION.
 
-## Ad for Dynamic Collection Ad[​**](#ad-for-dynamic-collection-ad "Copy to clipboard")
+## Ad for Dynamic Collection Ad
 
 | Attribute     | Description    | Required | Possible Values |
 | ------------- | -------------- | -------- | --------------- |
@@ -534,9 +528,9 @@ The Ad entity links the Creative and the Ad Squad together, the type and render\
 
 Please refer to the [FAQ section](#dynamic-product-ads) for FAQs on Dynamic Collection Ads
 
-### Example - Setting up a Dynamic Collection Ad[​**](#example---setting-up-a-dynamic-collection-ad "Copy to clipboard")
+### Example - Setting up a Dynamic Collection Ad
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -544,7 +538,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adsquads/ea47539a-dd29-4957-b24c-2624957fa7e7/ads
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5fda26e300ff0eeb712b8d14d80001737e616473617069736300016275696c642d66306132623635382d312d3430392d3200010160",
@@ -573,7 +567,7 @@ curl -X POST \
 }
 ```
 
-## Carousel and Slideshow Templates[​**](#carousel-and-slideshow-templates "Copy to clipboard")
+## Carousel and Slideshow Templates
 
 The Dynamic Collection Ad supports two different Creative experiences via Dynamic Templates, these experiences are activated by specifying CAROUSEL or SLIDESHOW as the `layout` type.
 
@@ -582,9 +576,9 @@ The Dynamic Collection Ad supports two different Creative experiences via Dynami
 | CAROUSEL  | Product images are displayed as thumbnails and rotated in a main image slot |
 | SLIDESHOW | Product images are rotated in a main image slot                             |
 
-## Example 1 - Create a CAROUSEL Dynamic Template[​**](#example-1---create-a-carousel-dynamic-template "Copy to clipboard")
+## Example 1 - Create a CAROUSEL Dynamic Template
 
-```
+```shell
 curl -X POST \
   -d '{"dynamic_templates": [{"ad_account_id": "82225ba6-7559-4000-9663-bace8adff5f2","name": "Dynamic Collection Carousel Template","ios_url": "https://ads-interfaces.sc-cdn.net/adformats/templates/V2/index.html","android_url": "https://ads-interfaces.sc-cdn.net/adformats/templates/V2/index.html","layout": "CAROUSEL","text_fields": ["title","price"]}]}' \
   -H "Content-Type: application/json" \
@@ -594,7 +588,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ee4011200ff030f7b28c958f70001737e616473617069736300016275696c642d32313965343130312d312d3335382d310001010a",
@@ -619,19 +613,19 @@ curl -X POST \
 
 This request creates a Dynamic Template for a Dynamic Collection Ad using the CAROUSEL layout.
 
-### HTTP Request[​**](#http-request-7 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/dynamic_templates`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description                                                         |
 | --------------- | ------------------------------------------------------------------- |
 | ad\_account\_id | The ID of the Ad Account where the Dynamic Template will be created |
 
-## Example 2 - Create a SLIDESHOW Dynamic Template[​**](#example-2---create-a-slideshow-dynamic-template "Copy to clipboard")
+## Example 2 - Create a SLIDESHOW Dynamic Template
 
-```
+```shell
 curl -X POST \
   -d '{"dynamic_templates": [{"ad_account_id": "82225ba6-7559-4000-9663-bace8adff5f2","name": "Dynamic Collection Carousel Template","ios_url": "https://ads-interfaces.sc-cdn.net/adformats/templates/V2/index.html","android_url": "https://ads-interfaces.sc-cdn.net/adformats/templates/V2/index.html","layout": "SLIDESHOW","text_fields": ["title","price"]}]}' \
   -H "Content-Type: application/json" \
@@ -641,7 +635,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ee4011200ff030f7b28c958f70001737e616473617069736300016275696c642d32313965343130312d312d3335382d310001010a",
@@ -666,27 +660,27 @@ curl -X POST \
 
 This request creates a Dynamic Template for a Dynamic Collection Ad using the CAROUSEL layout.
 
-### HTTP Request[​**](#http-request-8 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/dynamic_templates`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description                                                         |
 | --------------- | ------------------------------------------------------------------- |
 | ad\_account\_id | The ID of the Ad Account where the Dynamic Template will be created |
 
-## Showcase Experience[​**](#showcase-experience "Copy to clipboard")
+## Showcase Experience
 
 The Showcase Experience for DPA collection Ads is a new format which delivers a native commerce experience on Snapchat. It allows users to swipe up to a collection of products, rendered natively, for a seamless, delightful shopping experience.
 
 The setup for the Showcase Experience is identical to the DPA collection ads setup with creative elements, interaction zones, ad squads and ad objects. The primary difference is in the setup of the creative object.
 
-### Showcase Creative[​**](#showcase-creative "Copy to clipboard")
+### Showcase Creative
 
 The showcase creative is a creative of type COLLECTION and render\_type DYNAMIC. It contains a new property within collection\_properties called showcase\_properties.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -723,9 +717,7 @@ curl -X POST \
     https://adsapi.snapchat.com/v1/adaccounts/497979f0-ed17-4971-8278-054883f1cbca/creatives
 ```
 
-Show more▼
-
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "60bff16b00ff09d211e5b48ed40001737e616473617069736300016275696c642d63313332343265352d312d3435332d3000010155",
@@ -777,8 +769,6 @@ Show more▼
 }
 ```
 
-Show more▼
-
 | Property Name          | Required                                      | Description                                                                                                                                                                                                                 | Possible Values                                                                                   |
 | ---------------------- | --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
 | product\_set\_id       | R                                             | The product set ID to be associated to generate the Showcase unit                                                                                                                                                           | Product set ID eg: 0ae60e22-5764-4d34-88ad-5f77f8f286ad                                           |
@@ -787,7 +777,7 @@ Show more▼
 | web\_view\_properties  | Required when interaction\_type is web\_view  | Defines the url for “Shop Now” button Required when interaction\_type == WEB\_VIEW. Only url in web\_view\_properties can be used                                                                                           | refer to [web\_view\_properties](/marketing-api/Ads-API/creatives.md#web-view-properties) table   |
 | deep\_link\_properties | Required when interaction\_type is deep\_link | Defines the url for “Shop Now” button Required when interaction\_type == DEEP\_LINK. Only deeplinkUri, iosAppId, AndroidAppUrl and webViewFallbackUrl in deep\_link\_properties can be used. FallbackType must be WEB\_SITE | refer to [deep\_link\_properties](/marketing-api/Ads-API/creatives.md#deep-link-properties) table |
 
-### Validations[​**](#validations "Copy to clipboard")
+### Validations
 
 Some important validations to take note of.
 

@@ -4,11 +4,11 @@ Measurement endpoints provides stats data that is updated approximately every 15
 
 All stats requests can be made with *TOTAL*, *DAY*, or *HOUR* **granularity**.
 
-## Request/Response Pattern[​**](#requestresponse-pattern "Copy to clipboard")
+## Request/Response Pattern
 
 Stats endpoints have a consistent request and response pattern.
 
-### Request Pattern[​**](#request-pattern "Copy to clipboard")
+### Request Pattern
 
 **Pattern:**
 
@@ -18,11 +18,11 @@ GET /v1/{PLURAL\_ENTITY\_NAME}/{ENTITY\_ID}/stats
 
 GET /v1/campaigns/ff869d1f-0923-4d28-8577-4c36291f0fca/stats
 
-### Response Pattern - TOTAL Granularity[​**](#response-pattern---total-granularity "Copy to clipboard")
+### Response Pattern - TOTAL Granularity
 
 > Response pattern for TOTAL Granularity requests
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57ad1ad600076e58fa35e192",
@@ -49,11 +49,11 @@ GET /v1/campaigns/ff869d1f-0923-4d28-8577-4c36291f0fca/stats
 }
 ```
 
-### Response Pattern - DAY Granularity[​**](#response-pattern---day-granularity "Copy to clipboard")
+### Response Pattern - DAY Granularity
 
 > Response pattern for DAY Granularity requests
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57ad240f000756e8d435a6cd",
@@ -102,13 +102,11 @@ GET /v1/campaigns/ff869d1f-0923-4d28-8577-4c36291f0fca/stats
 }
 ```
 
-Show more▼
-
-### Response Pattern - HOUR Granularity[​**](#response-pattern---hour-granularity "Copy to clipboard")
+### Response Pattern - HOUR Granularity
 
 > Response pattern for HOUR Granularity requests
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57ad245a000e3c88bc33ea4e",
@@ -186,9 +184,7 @@ Show more▼
 }
 ```
 
-Show more▼
-
-### Request Parameters[​**](#request-parameters "Copy to clipboard")
+### Request Parameters
 
 | Attribute                      | Description                                                                                                                                                                  | Required | Possible Values                                                                                                             |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
@@ -212,7 +208,7 @@ Show more▼
 
 \* start\_time and end\_time are required for DAY and HOUR granularity and they must be set to the start of an hour (e.g. 22:00 not 22:45)<br />\*\* offline conversion data source ( **conversion\_source\_types=offline** ) and impression based conversions<br />\*\* action\_report\_time=impression\*\* ) are available from 1 May 2020 onwards<br />\*\*\* 28\_DAY view\_attribution\_window is deprecated, legacy data is available up until 1 March 2021<br />
 
-## Response Parameters & Finalization[​**](#response-parameters--finalization "Copy to clipboard")
+## Response Parameters & Finalization
 
 | Attribute                              | Description                                                                                                                                                                                                                                                                                                                                                   |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -220,17 +216,17 @@ Show more▼
 | conversion\_data\_processed\_end\_time | This attribute defines the time up until when conversion metrics are finalized, for any time after the conversion\_data\_processed\_end\_time the conversion metrics are still undergoing processing and may change accordingly. Note that this attribute only covers conversion by time of conversion.                                                       |
 | paging                                 | If you are using pagination the `paging` attribute will contain a `next_link` attribute which holds the API call to fetch the next page.                                                                                                                                                                                                                      |
 
-## Pagination[​**](#pagination "Copy to clipboard")
+## Pagination
 
 For calls that fetch stats for many entities we recommend that you use pagination. The limit parameter specifies how many entities should be returned per page. The maximum pagination limit is 200.
 
 The returned result will contain a `paging` attribute, this in turn holds a `next_link` attribute which holds the API call to fetch the next page. Paginated calls are rdered by time of creation, non-paginated calls are unsorted.
 
-## Request size limits for large requests[​**](#request-size-limits-for-large-requests "Copy to clipboard")
+## Request size limits for large requests
 
 Synchronous stats responses are size-limited. If the response to a synchronous `GET /v1/{entity}/{id}/stats` request would be too large, the request is rejected with an HTTP `400 Bad Request` and error code `E9001`:
 
-```
+```json
 {
   "request_status": "ERROR",
   "error_code": "E9001",
@@ -252,7 +248,7 @@ To stay within the synchronous size limit:
 
 Very large synchronous responses are rejected — there is no fixed byte limit you can rely on. If you hit `E9001`, reduce the request as described above, or switch to asynchronous reporting for large pulls.
 
-## Core Metrics[​**](#core-metrics "Copy to clipboard")
+## Core Metrics
 
 The following metrics are available for all Snap Ads.
 
@@ -275,21 +271,21 @@ Micro-currency conversion: 1.00 local currency unit = 1000000 Micro-currency. Se
 
 IMPORTANT: Metrics are finalized 48 hours after the end of the day in the timezone set by the Ad Account .
 
-## Asynchronous reporting requests[​**](#asynchronous-reporting-requests "Copy to clipboard")
+## Asynchronous reporting requests
 
 Large reporting requests may time out or return errors, these requests are suitable to be executed using the asynchronous mode. The format of an asynchronous report can be defined either as a comma separated file (CSV) or an Excel spreadsheet. Async reports are not subject to the synchronous [request size limit](#request-size-limits-for-large-requests), so they are the recommended path for large or broad breakdown queries.
 
 Requests marked as asynchronous will produce a `report_run_id` which is needed to check the status of a report, and to retrieve a report, once a report is ready the response body will contain a download url for the finished report. The download url will be valid for seven days, after this the report will be unavailable.
 
-### Generating an async report[​**](#generating-an-async-report "Copy to clipboard")
+### Generating an async report
 
 The first step to generate an asynchronous report is the creation, this request needs to include the `async` parameter.
 
-### HTTP Requests[​**](#http-requests "Copy to clipboard")
+### HTTP Requests
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats`<br />`GET https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/stats`<br />`GET https://adsapi.snapchat.com/v1/adsquads/{adsquad_id}/stats`<br />`GET https://adsapi.snapchat.com/v1/ads/{ad_id}/stats`<br />
 
-#### Parameters for creating an asynchronous report[​**](#parameters-for-creating-an-asynchronous-report "Copy to clipboard")
+#### Parameters for creating an asynchronous report
 
 The below listed parameters are specific for asynchronous reporting, aside from these parameters all [request parameters](/marketing-api/Ads-API/measurement.md#request-parameters) are supported, including `granularity` (see the [Request Parameters](#request-parameters) table above for the full set of supported values). The asynchronous creation will return a `report_run_id` which is needed to fetch the report.
 
@@ -304,7 +300,7 @@ Asynchronous requests share the same request parameters as synchronous requests,
 | async         | Designates processing of report to be asynchronous                                          | R        | true                 |
 | async\_format | Designates the response format of asynchronous reporting, can be either a csv or excel file | O        | csv (default), excel |
 
-#### HOUR granularity caveats[​**](#hour-granularity-caveats "Copy to clipboard")
+#### HOUR granularity caveats
 
 `granularity=HOUR` is supported for asynchronous requests, with the same field and breakdown eligibility rules as synchronous requests:
 
@@ -312,18 +308,18 @@ Asynchronous requests share the same request parameters as synchronous requests,
 * **Not eligible at HOUR:** `conversion_visit*` metrics, and reach/uniques metrics (`uniques`, `frequency`, `total_reach`, `earned_reach`, `attachment_uniques`, `attachment_frequency`). Use `DAY`, `TOTAL`, or `LIFETIME` instead.
 * Hourly pulls are up to a 24x row multiplier versus daily — prefer `async_format=csv` over `excel`, which caps near 1,048,576 rows.
 
-#### Example - Step 1 Generating an async report[​**](#example---step-1-generating-an-async-report "Copy to clipboard")
+#### Example - Step 1 Generating an async report
 
 This request produces a `report_run_id` and the `async_status` returned is STARTED.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/ce943c3b-2404-4fff-acb1-259b7b052f27/stats?breakdown=ad&granularity=DAY&view_attribution_window=1_DAY&async=true&omit_empty=true&fields=impressions,total_installs,spend,swipes,attachment_video_views,story_opens,story_completes,shares,saves,conversion_purchases,conversion_purchases_value,conversion_save,conversion_start_checkout,conversion_add_cart,conversion_view_content,conversion_add_billing,conversion_sign_ups,conversion_searches,conversion_level_completes,conversion_app_opens,conversion_page_views&start_time=2024-10-01T00:00:00&end_time=2024-10-08T00:00:00&swipe_up_attribution_window=28_DAY" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "acfacd19-bd51-4822-a9d3-e503a523d25f",
@@ -339,15 +335,15 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/ce943c3b-2404-4fff-acb1-259b7b05
 }
 ```
 
-### Checking the status of an asynchronous report[​**](#checking-the-status-of-an-asynchronous-report "Copy to clipboard")
+### Checking the status of an asynchronous report
 
 The second step of asynchronus reporting is checking the status of the report and fetching the download url of the finished report, this request requires the `report_run_id` value returned in the previous request.
 
-### HTTP Requests[​**](#http-requests-1 "Copy to clipboard")
+### HTTP Requests
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats_report`<br />`GET https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/stats_report`<br />`GET https://adsapi.snapchat.com/v1/adsquads/{adsquad_id}/stats_report`<br />`GET https://adsapi.snapchat.com/v1/ads/{ad_id}/stats_report`<br />
 
-#### Parameters for checking asynchronous reporting[​**](#parameters-for-checking-asynchronous-reporting "Copy to clipboard")
+#### Parameters for checking asynchronous reporting
 
 When checking asynchronous reporting requests the
 
@@ -355,18 +351,18 @@ When checking asynchronous reporting requests the
 | --------------- | ---------------------------------- | -------- | --------------- |
 | report\_run\_id | The id of the report to be fetched | R        |                 |
 
-#### Example - Step 2 Checking the status of an async report - Report is processing[​**](#example---step-2-checking-the-status-of-an-async-report---report-is-processing "Copy to clipboard")
+#### Example - Step 2 Checking the status of an async report - Report is processing
 
 This request requires the `report_run_id` and the `async_status` returned is RUNNING which indicates that the report is still processing.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/ce943c3b-2404-4fff-acb1-259b7b052f27/stats_report?report_run_id=ASYNC_STATS:6b78bf3c-b7f4-4fcf-b74a-a5aaa91b15ef:1726804800000:7139d12c-910e-4e09-b3fd-a01f82b3af56" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "f8a5b7b0-14b4-950c-934f-7b746745e571",
@@ -382,18 +378,18 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/ce943c3b-2404-4fff-acb1-259b7b05
 }
 ```
 
-#### Example - Step 2 Checking the status of an async report - Report is completed[​**](#example---step-2-checking-the-status-of-an-async-report---report-is-completed "Copy to clipboard")
+#### Example - Step 2 Checking the status of an async report - Report is completed
 
 This request requires the `report_run_id` and the `async_status` returned is COMPLETED, the url of the report is found in the `result` attribute.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/ce943c3b-2404-4fff-acb1-259b7b052f27/stats_report?report_run_id=ASYNC_STATS:6b78bf3c-b7f4-4fcf-b74a-a5aaa91b15ef:1726804800000:7139d12c-910e-4e09-b3fd-a01f82b3af56" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "f8a5b7b0-14b4-950c-934f-7b746745e571",
@@ -410,7 +406,7 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/ce943c3b-2404-4fff-acb1-259b7b05
 }
 ```
 
-### Reach Overlap Reporting[​**](#reach-overlap-reporting "Copy to clipboard")
+### Reach Overlap Reporting
 
 Reach overlap reporting via async reporting is available for Campaigns, Ad Squads and Ads using the Snapchat Marketing API.
 
@@ -418,11 +414,11 @@ Reach values are estimates.
 
 The entities for which the calculation is made must belong to the same Ad Account, overlap reporting across different Ad Accounts is not possible. If an entity has no metrics for the given reporting period (start\_time / end\_time), it will be excluded from the resulting report.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats?overlap=true&overlap_type={campaign/ad_squad/ad}&ids={entity1_id,entity_id,...},{entity2_id}&start_time={start_time}&end_time={end_time}&async_format={csv/excel}`<br />
 
-#### Request Parameters[​**](#request-parameters-1 "Copy to clipboard")
+#### Request Parameters
 
 | Attribute     | Description                                                                                                                                                  | Possible values                                                          |
 | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
@@ -433,18 +429,18 @@ The entities for which the calculation is made must belong to the same Ad Accoun
 | start\_time   | Start time of the report                                                                                                                                     | Start time in ISO format                                                 |
 | end\_time     | End time of the report                                                                                                                                       | End time in ISO format                                                   |
 
-#### Example Request[​**](#example-request "Copy to clipboard")
+#### Example Request
 
 This request generates an async process to create an overlap report in Excel format for two Campaigns in the same Ad Account, for the time period 1-30 April 2024.
 
-```
+```shell
 curl 'https://adsapi.snapchat.com/v1/adaccounts/62f51caa-394c-4f88-905c-71a9859f2b54/stats?overlap=true&overlap_type=campaign&ids=11f5bc01-22a4-469e-ba7e-d4c7edc5ef88%2C50984a9d-1b2e-4d5d-857e-5ac9d3665506%2C54f10e2d-55a8-4924-896d-5a94fba1a0c9&start_time=2024-04-01T07%3A00%3A00.000Z&end_time=2024-04-30T07%3A00%3A00.000Z&async_format=excel' \
 -H "Authorization: Bearer meowmeowmeow"
 ```
 
-#### Response[​**](#response "Copy to clipboard")
+#### Response
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "f5cdc549-f3f3-4aed-9e39-68216ba70be3",
@@ -462,25 +458,25 @@ curl 'https://adsapi.snapchat.com/v1/adaccounts/62f51caa-394c-4f88-905c-71a9859f
 
 Once the async process for an overlap report is initiated using the above request, follow the steps in [Checking the status of an asynchronous report](/marketing-api/Ads-API/measurement.md#checking-the-status-of-an-asynchronous-report) to check the status and fetch the download url of a completed report.
 
-### Report Format[​**](#report-format "Copy to clipboard")
+### Report Format
 
 Below is an example of a `Reach Overlap` report downloaded in excel format. This resulting report includes metrics for `reach` and `uniques`, showing the overlap for the requested entities. The requested entities in this example are two campaigns - Wellness Campaign and Beauty Campaign.
 
 The report starts with `Reached by all`, which is the `Reach Overlap` for all the entities that were included in the report.
 
-#### Example[​**](#example "Copy to clipboard")
+#### Example
 
 * `Row 1` shows the `Reach Overlap` for all the Campaigns in the report.
 
 The report also accounts for the `Total Uniques` for all the entities in the report.
 
-#### Example[​**](#example-1 "Copy to clipboard")
+#### Example
 
 * `Row 2` shows the `Total Uniques` reached by all campaigns in the report.
 
 If `Campaign Id 1` and `Campaign Id 2` are the same, it means the metric is just for that campaign.
 
-#### Example[​**](#example-2 "Copy to clipboard")
+#### Example
 
 * `Row 4` below shows the total `Reach` of the Wellness Campaign
 * `Row 6` below shows the total `Uniques` of the Wellness Campaign
@@ -489,7 +485,7 @@ If `Campaign Id 1` and `Campaign Id 2` are the same, it means the metric is just
 
 If `Campaign Id 1` and `Campaign Id 2` are different it shows an overlap calculation between the two campaigns.
 
-#### Example[​**](#example-3 "Copy to clipboard")
+#### Example
 
 * `Row 5` and `Row 8` shows the `Reach Overlap` of the Wellness Campaign and the Beauty Campaign.
 
@@ -505,7 +501,7 @@ If `Campaign Id 1` and `Campaign Id 2` are different it shows an overlap calcula
 | 8 | 222222222-2222-2222-2222-2222222222 | Beauty Campaign   | 11111111-1111-1111-111111111111     | Wellness Campaign | Overlap    | 6,029       |
 | 9 | 222222222-2222-2222-2222-2222222222 | Beauty Campaign   | 222222222-2222-2222-2222-2222222222 | Beauty Campaign   | Unique     | 54,717      |
 
-## Additional Metrics[​**](#additional-metrics "Copy to clipboard")
+## Additional Metrics
 
 See the [Metrics and supported granularities](/marketing-api/Ads-API/measurement.md#metrics-and-supported-granularities) table for a breakdown of the reporting granularities available per Ad type. For LIFETIME granularity the data is only accessible as finalized data, available after 48-72 hours.
 
@@ -560,7 +556,7 @@ See the [Metrics and supported granularities](/marketing-api/Ads-API/measurement
 
 Micro-currency conversion: 1.00 local currency unit = 1000000 Micro-currency. See [Monetary Values](#monetary-values) for details.
 
-## Apple Transparent Tracking (ATT) Reporting[​**](#apple-transparent-tracking-att-reporting "Copy to clipboard")
+## Apple Transparent Tracking (ATT) Reporting
 
 All the users whose activity is tracked using the attribution and measurement services will be split into two categories. Please note that only [conversion metrics](#conversion-event-stats) are affected by the ATT updates.
 
@@ -603,7 +599,7 @@ Please Note:
 
 \*This field is now effectively deprecated.
 
-## SKAd Network Reporting[​**](#skad-network-reporting "Copy to clipboard")
+## SKAd Network Reporting
 
 Due to the attribution methodology of Apple’s SKAdNetwork there are some limitations when fetching reporting for Ad serving entities that are opted into SKAdNetwork tracking.
 
@@ -619,11 +615,11 @@ Due to the attribution methodology of Apple’s SKAdNetwork there are some limit
 
 * Reporting Insights are not available for SKAdNetwork metrics, the use of `report_dimension` is not possible.
 
-## SKAd Network Conversion Metrics[​**](#skad-network-conversion-metrics "Copy to clipboard")
+## SKAd Network Conversion Metrics
 
 Conversion metrics for the SKAd Network are broken out by Swipe conversions, View conversions, and the total number of conversions.
 
-### SKAd Network Swipe Conversion Metrics[​**](#skad-network-swipe-conversion-metrics "Copy to clipboard")
+### SKAd Network Swipe Conversion Metrics
 
 The following metrics return the SKAd Network SWIPE (click) conversions.
 
@@ -666,7 +662,7 @@ The following metrics return the SKAd Network SWIPE (click) conversions.
 | conversion\_assist\_install\_sk\_ad\_network       | The number of times the SKAdNetwork campaign drove an App Install, but was not the last touch before the App Install occurred. conversion\_null\_sk\_ad\_network                                |
 | conversion\_null\_sk\_ad\_network                  | The number of SKAdNetwork conversion events with "null" Conversion Values. This indicates the campaign did not generate enough daily SKAdNetwork conversions to pass Apple’s privacy threshold. |
 
-### SKAd Network View Conversion Metrics[​**](#skad-network-view-conversion-metrics "Copy to clipboard")
+### SKAd Network View Conversion Metrics
 
 The following metrics return the SKAd Network VIEW conversions.
 
@@ -709,7 +705,7 @@ The following metrics return the SKAd Network VIEW conversions.
 | conversion\_assist\_install\_sk\_ad\_network\_view       | The number of times the SKAdNetwork campaign drove an App Install, but was not the last touch before the App Install occurred                                                                  |
 | conversion\_null\_sk\_ad\_network\_view                  | The number of SKAdNetwork conversion events with "null" Conversion Values. This indicates the campaign did not generate enough daily SKAdNetwork conversions to pass Apple’s privacy threshold |
 
-### SKAd Network Total Conversion Metrics[​**](#skad-network-total-conversion-metrics "Copy to clipboard")
+### SKAd Network Total Conversion Metrics
 
 The following metrics return the total sum of the SKAd Network SWIPE and VIEW conversions.
 
@@ -752,16 +748,16 @@ The following metrics return the total sum of the SKAd Network SWIPE and VIEW co
 | conversion\_assist\_install\_sk\_ad\_network\_total       | The number of times the SKAdNetwork campaign drove an App Install, but was not the last touch before the App Install occurred. conversion\_null\_sk\_ad\_network                               |
 | conversion\_null\_sk\_ad\_network\_total                  | The number of SKAdNetwork conversion events with "null" Conversion Values. This indicates the campaign did not generate enough daily SKAdNetwork conversions to pass Apple’s privacy threshold |
 
-## SKAd Network Conversion Example[​**](#skad-network-conversion-example "Copy to clipboard")
+## SKAd Network Conversion Example
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/5b483328-dfab-4321-be60-8ad2dfd63d35/stats?granularity=TOTAL&start_time=2021-01-21T00:00:00.000&end_time=2021-01-25T00:00:00.000&fields=impressions,spend,swipes,conversion_total_installs_sk_ad_network,conversion_purchases_sk_ad_network,conversion_add_cart_sk_ad_network"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "601d83ee00ff06ea9762c9c4f20001737e616473617069736300016275696c642d31323762373738342d312d3432302d3000010161",
@@ -791,13 +787,13 @@ curl "https://adsapi.snapchat.com/v1/campaigns/5b483328-dfab-4321-be60-8ad2dfd63
 
 This example fetches three specific SKAd Network conversion metrics.
 
-## Conversion Reporting[​**](#conversion-reporting "Copy to clipboard")
+## Conversion Reporting
 
 The **action\_report\_time** parameter specifies the timing to use when requesting conversion reporting. Passing the value **conversion** will return conversions based on the time the user triggered the conversion event, passing the value **impression** will return conversions based on the time the ad impression took place.
 
 Reporting for conversions based on ad impression (action\_report\_time=impression), are available from 1st May 2020 onwards.
 
-## Conversion Event Stats[​**](#conversion-event-stats "Copy to clipboard")
+## Conversion Event Stats
 
 The following conversion event metrics are available for ads that have been setup to track conversions through [Snap Pixel](#snap-pixel).
 
@@ -866,36 +862,36 @@ The following conversion event metrics are available for ads that have been setu
 | custom\_event\_5                         | Any         | # of attributed "CUSTOM\_EVENT\_5" conversion events                                                   |
 | custom\_event\_5\_value                  | Any         | Value of attributed "CUSTOM\_EVENT\_5" conversion events (microcurrency in Ad Account's currency)      |
 
-## Custom Conversions[​**](#custom-conversions "Copy to clipboard")
+## Custom Conversions
 
 If you are using Custom Conversions, metrics are available using the conversion ID.
 
-### Fetch Custom Conversion IDs[​**](#fetch-custom-conversion-ids "Copy to clipboard")
+### Fetch Custom Conversion IDs
 
 Custom conversions are created under the event source that they are reported via, for web events they will be created under the Pixel Entity. To fetch all custom conversions that have been defined under a specific pixel you should use this method.
 
 **Pattern:**
 
-```
+```text
 GET /pixels/{pixel_id}/custom_conversions
 ```
 
-### Reporting Restrictions[​**](#reporting-restrictions "Copy to clipboard")
+### Reporting Restrictions
 
 Custom conversions can be requested at all levels (Ad Account, Campaign, Ad Set, Ad), with all parameters and granularities, with the exception of `report_dimension` (insights), the report\_dimension parameter cannot be used with custom conversions.
 
-### Example I: Fetch Custom Conversions via event source[​**](#example-i-fetch-custom-conversions-via-event-source "Copy to clipboard")
+### Example I: Fetch Custom Conversions via event source
 
 **Request:**
 
-```
+```shell
 curl https://adsapi.snapchat.com/v1/pixels/82225ba6-7559-4000-9663-bace8adff5f8/custom_conversions
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 **Response:**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "631a177c-5068-475f-ad08-0622243df1e6",
@@ -954,8 +950,6 @@ curl https://adsapi.snapchat.com/v1/pixels/82225ba6-7559-4000-9663-bace8adff5f8/
 }
 ```
 
-Show more▼
-
 Once you have the ID value of a custom conversion, you can use it to fetch reporting for the Custom Conversion via the Marketing API. You need to prepend the term `conversion_` to the ID of the custom conversion.
 
 Example of how to create the ID for reporting using two custom conversions:
@@ -976,17 +970,17 @@ If you have set up your events in Conversions API v3 to use the contents attribu
 
 **Pattern:**
 
-```
+```text
 GET /adaccounts/{ad_account_id}/stats
 ```
 
-### Example II - API reporting request by Campaign[​**](#example-ii---api-reporting-request-by-campaign "Copy to clipboard")
+### Example II - API reporting request by Campaign
 
 Fetch custom conversions (`conversion_0029904941` & `conversion_1828361131`) broken into Campaign.
 
 **Request:**
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/52b56e53-2c90-426c-af68-8bc12a472fa1/stats?\
 granularity=TOTAL&\
 breakdown=campaign&\
@@ -996,7 +990,7 @@ fields=impressions,swipes,conversion_0029904941,conversion_0029904941_value,conv
 
 **Response:**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "7aff1136-7a77-4111-b6bf-b3e1e3072b3c",
@@ -1035,15 +1029,13 @@ fields=impressions,swipes,conversion_0029904941,conversion_0029904941_value,conv
 }
 ```
 
-Show more▼
-
-### Example III - API reporting request Swipe and View[​**](#example-iii---api-reporting-request-swipe-and-view "Copy to clipboard")
+### Example III - API reporting request Swipe and View
 
 An example breaking the custom conversions into swipe and view.
 
 **Request:**
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/52b56e53-2c90-426c-af68-8bc12a472fa1/stats?\
 granularity=TOTAL&\
 fields=impressions,swipes,conversion_0029904941,conversion_0029904941_swipe,conversion_0029904941_view,conversion_1828361131,conversion_1828361131_swipe,conversion_1828361131_view&\
@@ -1054,7 +1046,7 @@ view_attribution_window=1_DAY"
 
 **Response:**
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "9bff1136-7a77-4111-b6bf-b3e1e3072b4a",
@@ -1095,9 +1087,7 @@ view_attribution_window=1_DAY"
 }
 ```
 
-Show more▼
-
-## Conversion breakout[​**](#conversion-breakout "Copy to clipboard")
+## Conversion breakout
 
 The parameter **conversion\_source\_types** provides a breakout of conversions based on where the conversions occurred.
 
@@ -1112,18 +1102,18 @@ The parameter **conversion\_source\_types** provides a breakout of conversions b
 | total\_off\_platform | The combined events reported for web, app, and offline                                    |
 | total\_on\_platform  | Events reported from a Snap platform source (Stores and Profiles)                         |
 
-### Example 1 - Conversion breakout total, web and app[​**](#example-1---conversion-breakout-total-web-and-app "Copy to clipboard")
+### Example 1 - Conversion breakout total, web and app
 
 The `conversion_source_types` parameter breaks down conversions based on where the conversion occurred.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adsquads/0b7e62aa-a8bc-48f6-a410-c65eee9cc9a7/stats?fields=conversion_purchases,impressions,spend,swipe_up_percent,swipes,view_completion&conversion_source_types=total,web,app"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5de004c100ff03ea1eeb1050430001737e616473617069736300016275696c642d61663733336133322d312d3330372d3000010103",
@@ -1151,16 +1141,16 @@ curl "https://adsapi.snapchat.com/v1/adsquads/0b7e62aa-a8bc-48f6-a410-c65eee9cc9
 }
 ```
 
-### Example 2 - Empty records - Conversion breakout total, web and app[​**](#example-2---empty-records---conversion-breakout-total-web-and-app "Copy to clipboard")
+### Example 2 - Empty records - Conversion breakout total, web and app
 
 This example returns several day entries with no metrics attached to them.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/9f13330f-7b85-4fc3-b9c3-cf8be7fa4d37/stats?granularity=DAY&start_time=2019-11-12T00%3A00%3A00-08%3A00&end_time=2019-11-16T00%3A00%3A00-08%3A00&&swipe_up_attribution_window=28_DAY&view_attribution_window=7_DAY&fields=conversion_purchases,impressions,swipes,spend&conversion_source_types=web,app,total"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5de0f99900ff02f49ea1540d1c0001737e616473617069736300016275696c642d61663733336133322d312d3330372d300001013c",
@@ -1232,9 +1222,7 @@ curl "https://adsapi.snapchat.com/v1/campaigns/9f13330f-7b85-4fc3-b9c3-cf8be7fa4
 }
 ```
 
-Show more▼
-
-### Example 3 - Omitting empty records - Conversion breakout total, web and app[​**](#example-3---omitting-empty-records---conversion-breakout-total-web-and-app "Copy to clipboard")
+### Example 3 - Omitting empty records - Conversion breakout total, web and app
 
 This example runs across the same days as example 2 but since the `omit_empty=true` has been attached to the request the days with no conversions are not returned.
 
@@ -1242,14 +1230,14 @@ The parameter `omit_empty` will omit records with zero data for all metrics for 
 
 The `omit_empty` parameter allows developers to speed up calculations as empty entries can be removed before the calculation is made, it also allows developers to structure an app to avoid displaying empty entries in the UI.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/9f13330f-7b85-4fc3-b9c3-cf8be7fa4d37/stats?granularity=DAY&start_time=2019-11-12T00%3A00%3A00-08%3A00&end_time=2019-11-16T00%3A00%3A00-08%3A00&&swipe_up_attribution_window=28_DAY&view_attribution_window=7_DAY&fields=conversion_purchases,impressions,swipes,spend&conversion_source_types=web,app,total&omit_empty=true"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > An example using omit\_empty, this returns only day entries with metrics:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5de0fa4900ff0942bb5374cb8f0001737e616473617069736300016275696c642d61663733336133322d312d3330372d300001014d",
@@ -1297,9 +1285,7 @@ curl "https://adsapi.snapchat.com/v1/campaigns/9f13330f-7b85-4fc3-b9c3-cf8be7fa4
 }
 ```
 
-Show more▼
-
-## Unified Attribution metrics[​**](#unified-attribution-metrics "Copy to clipboard")
+## Unified Attribution metrics
 
 Reporting for Campaigns using the Unified attribution logic follows a number of rules:
 
@@ -1315,7 +1301,7 @@ Reporting for Campaigns using the Unified attribution logic follows a number of 
   * country
   * os
 
-### Unified install metrics[​**](#unified-install-metrics "Copy to clipboard")
+### Unified install metrics
 
 These install metrics are broken into app and mmp when using `conversion_source_types=app` for a Campaign that used the Unified conversion logic.
 
@@ -1328,7 +1314,7 @@ These install metrics are broken into app and mmp when using `conversion_source_
 | android\_installs        | android\_installs\_app        | android\_installs\_mmp        |
 | android\_installs\_value | android\_installs\_value\_app | android\_installs\_mmp\_value |
 
-### Unified conversion metrics[​**](#unified-conversion-metrics "Copy to clipboard")
+### Unified conversion metrics
 
 These conversion metrics are broken into app and mmp when using `conversion_source_types=app` for a Campaign that used the Unified conversion logic.
 
@@ -1395,7 +1381,7 @@ These conversion metrics are broken into app and mmp when using `conversion_sour
 | conversion\_visit                        | conversion\_visit\_app                        | conversion\_visit\_paired\_install\_mmp                        |
 | conversion\_visit\_value                 | conversion\_visit\_value\_app                 | conversion\_visit\_paired\_install\_mmp\_value                 |
 
-### Unified custom event conversion metrics[​**](#unified-custom-event-conversion-metrics "Copy to clipboard")
+### Unified custom event conversion metrics
 
 These custom event conversion metrics are broken into app and mmp when using `conversion_source_types=app` for a Campaign that used the Unified conversion logic.
 
@@ -1412,20 +1398,20 @@ These custom event conversion metrics are broken into app and mmp when using `co
 | custom\_event\_5        | custom\_event\_5\_app               | custom\_event\_5\_paired\_install\_mmp        |
 | custom\_event\_5\_value | custom\_event\_5\_value\_app        | custom\_event\_5\_paired\_install\_mmp\_value |
 
-### Example 1 - Unified conversions breakout total, app and mmp[​**](#example-1---unified-conversions-breakout-total-app-and-mmp "Copy to clipboard")
+### Example 1 - Unified conversions breakout total, app and mmp
 
 When requesting `conversion_source_types=app` for an entity that was using the Unified attribution logic the response will contain App conversions (Snapchat) and MMP (Mobile Measurement Partner) attributed conversions.
 
 In this example we request the metrics `total_installs` and `conversion_purchases`, since this Campaign used the Unified attribution setting it automatically also returns the MMP metrics `total_installs_mmp` and `conversion_purchases_paired_install_mmp`.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/ad3f86c7-c2e8-4f73-940d-0edbb0524bb6/stats?swipe_up_attribution_window=28_DAY&view_attribution_window=1_DAY&start_time=2026-07-01&end_time=2026-07-31&granularity=TOTAL&conversion_source_types=total,app&fields=impressions,spend,total_installs,conversion_purchases"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "ca29d98e-0399-4e63-89e8-8aa1f938e57f",
@@ -1458,20 +1444,20 @@ curl "https://adsapi.snapchat.com/v1/campaigns/ad3f86c7-c2e8-4f73-940d-0edbb0524
 }
 ```
 
-### Example 2 - Unified conversions breakout with insights total, app and mmp[​**](#example-2---unified-conversions-breakout-with-insights-total-app-and-mmp "Copy to clipboard")
+### Example 2 - Unified conversions breakout with insights total, app and mmp
 
 Note how this request uses `conversion_source_types=total,app` asking for `total_installs` and `conversion_purchases` broken down by age `report_dimension=age`
 
 The response includes both `total_installs_app`, `total_installs_mmp`, `conversion_purchases_app` and `conversion_purchases_paired_install_mmp`, all broken into age buckets.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/fd3f76c7-c2e8-4f73-940d-0edbb0524ba4/stats?swipe_up_attribution_window=28_DAY&view_attribution_window=1_DAY&start_time=2026-07-01&end_time=2026-07-31&granularity=TOTAL&conversion_source_types=total,app&report_dimension=age&fields=impressions,spend,total_installs,conversion_purchases"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "b0eecb2f-be9a-4ca2-8b6f-5f2421010628",
@@ -1585,9 +1571,7 @@ curl "https://adsapi.snapchat.com/v1/campaigns/fd3f76c7-c2e8-4f73-940d-0edbb0524
 }
 ```
 
-Show more▼
-
-## Metrics and supported granularities[​**](#metrics-and-supported-granularities "Copy to clipboard")
+## Metrics and supported granularities
 
 | Metric                                   | Real time | HOUR                                                                        | DAY                                                                         | TOTAL                                                                                                                                                         | LIFETIME                                         |
 | ---------------------------------------- | --------- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
@@ -1696,14 +1680,14 @@ Show more▼
 | total\_reach                             |           |                                                                             |                                                                             |                                                                                                                                                               |                                                  |
 | earned\_reach                            |           |                                                                             |                                                                             |                                                                                                                                                               |                                                  |
 
-## Example for All Metrics[​**](#example-for-all-metrics "Copy to clipboard")
+## Example for All Metrics
 
-```
+```shell
 curl -H "Authorization: Bearer meowmeow" \
     "https://adsapi.snapchat.com/v1/campaigns/2bbaa6e3-4ddb-4358-9efe-48334952f4aa/stats?breakdown=adsquad&fields=android_installs,avg_screen_time_millis,attachment_frequency,attachment_quartile_1,attachment_quartile_2,attachment_quartile_3,attachment_total_view_time_millis,attachment_uniques,attachment_view_completion,frequency,impressions,ios_installs,quartile_1,quartile_2,quartile_3,spend,swipe_up_percent,swipes,total_installs,uniques,view_completion,screen_time_millis&granularity=DAY&start_time=2016-10-24T07:00:00.000-00:00&end_time=2016-10-26T07:00:00.000-00:00"
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5813ccf400ff07b016a837c09f0001737e616473617069736300016275696c642d65373832323966352d73746174732d322d7465737400010133",
@@ -1787,18 +1771,16 @@ curl -H "Authorization: Bearer meowmeow" \
 }
 ```
 
-Show more▼
+## Get Ad Account Stats
 
-## Get Ad Account Stats[​**](#get-ad-account-stats "Copy to clipboard")
-
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/22335ba6-7558-4100-9663-baca7adff5f2/stats?granularity=TOTAL&fields=spend" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b24d9c00ff0d85622341e7c60001737e616473617069736300016275676c642b34326313636139312d332d31312d390001010d",
@@ -1821,26 +1803,26 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/22335ba6-7558-4100-9663-baca7adf
 
 This endpoint retrieves the spend metric for the specified Ad Account, the spend metric is the only metric available for the ad account entity.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Get Campaign Stats[​**](#get-campaign-stats "Copy to clipboard")
+## Get Campaign Stats
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/92e1c28a-a331-45b4-8c26-fd3e0eea8c39/stats?granularity=TOTAL&fields=impressions,swipes,screen_time_millis,quartile_1,quartile_2,quartile_3,view_completion,spend" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b24d9c00ff0d85622341e7c60001737e616473617069736300016275696c642d34326333636139312d312d31312d390001010d",
@@ -1869,26 +1851,26 @@ curl "https://adsapi.snapchat.com/v1/campaigns/92e1c28a-a331-45b4-8c26-fd3e0eea8
 
 This endpoint retrieves stats for the specified Campaign.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/campaigns/{campaign_id}/stats`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter    | Default | Description |
 | ------------ | ------- | ----------- |
 | campaign\_id |         | Campaign ID |
 
-## Get Ad Squad Stats[​**](#get-ad-squad-stats "Copy to clipboard")
+## Get Ad Squad Stats
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adsquads/23995202-bfbc-45a0-9702-dd6841af52fe/stats?granularity=TOTAL&fields=impressions,swipes,screen_time_millis,quartile_1,quartile_2,quartile_3,view_completion,spend"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b24e5200ff0225cdf221e6c90001737e616473617069736300016275696c642d34326333636139312d312d31312d3900010106",
@@ -1917,26 +1899,26 @@ curl "https://adsapi.snapchat.com/v1/adsquads/23995202-bfbc-45a0-9702-dd6841af52
 
 This endpoint retrieves stats for the specified Ad Squad.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adsquads/{adsquad_id}/stats`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | adsquad\_id |         | Ad Squad ID |
 
-## Get Ad Stats[​**](#get-ad-stats "Copy to clipboard")
+## Get Ad Stats
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/ads/e8d6217f-32ab-400f-9e54-39a86a7963e4/stats?granularity=TOTAL&fields=impressions,swipes,screen_time_millis,quartile_1,quartile_2,quartile_3,view_completion,spend"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b24ec400ff0b0a2104182f430001737e616473617069736300016275696c642d34326333636139312d312d31312d390001010f",
@@ -1965,17 +1947,17 @@ curl "https://adsapi.snapchat.com/v1/ads/e8d6217f-32ab-400f-9e54-39a86a7963e4/st
 
 This endpoint retrieves stats for the specified Ad.
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/ads/{ad_id}/stats`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | ad\_id    |         | Ad ID       |
 
-## Reporting for Creatives and Media[​**](#reporting-for-creatives-and-media "Copy to clipboard")
+## Reporting for Creatives and Media
 
 It's possible to fetch reporting for the Creative entity and the Media entity given some restrictions.
 
@@ -2000,30 +1982,30 @@ It's possible to fetch reporting for the Creative entity and the Media entity gi
 | Story Tile       | IMAGE         | No                     |
 | Creative element | IMAGE         | No                     |
 
-## Fetching reporting for a Creative[​**](#fetching-reporting-for-a-creative "Copy to clipboard")
+## Fetching reporting for a Creative
 
 This endpoint retrieves stats for the specified Creative.
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/creatives/{creative_id}/stats`
 
-### Parameters[​**](#parameters-4 "Copy to clipboard")
+### Parameters
 
 | Parameter    | Default | Description |
 | ------------ | ------- | ----------- |
 | creative\_id |         | Creative ID |
 
-### Example 1 - Fetching LIFETIME metrics for a Creative[​**](#example-1---fetching-lifetime-metrics-for-a-creative "Copy to clipboard")
+### Example 1 - Fetching LIFETIME metrics for a Creative
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/creatives/c298f904-628f-45fb-9158-07c37bff78ef/stats?fields=swipes,impressions,conversion_sign_ups,engaged_views,video_views_5s&granularity=LIFETIME"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "0bfc1b98-39f7-46fe-bbab-2b829bce0aa6",
@@ -2051,16 +2033,16 @@ curl "https://adsapi.snapchat.com/v1/creatives/c298f904-628f-45fb-9158-07c37bff7
 }
 ```
 
-### Example 2 - Fetching DAY metrics for a COMPOSITE Creative[​**](#example-2---fetching-day-metrics-for-a-composite-creative "Copy to clipboard")
+### Example 2 - Fetching DAY metrics for a COMPOSITE Creative
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/creatives/7ef4ee2e-fdc1-412f-8d2f-098cd515af0c/stats?fields=swipes,impressions,conversion_page_views,engaged_views,video_views_5s&granularity=DAY&start_time=2025-05-16T00:00:00&end_time=2025-05-21T00:00:00"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "0da83efa-7c44-46b6-be6a-145c66752419",
@@ -2138,32 +2120,30 @@ curl "https://adsapi.snapchat.com/v1/creatives/7ef4ee2e-fdc1-412f-8d2f-098cd515a
 }
 ```
 
-Show more▼
-
-## Fetching reporting for a Media[​**](#fetching-reporting-for-a-media "Copy to clipboard")
+## Fetching reporting for a Media
 
 This endpoint retrieves stats for the specified Media entity.
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/media/{media_id}/stats`
 
-### Parameters[​**](#parameters-5 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | media\_id |         | Media ID    |
 
-### Example 1 - Fetching LIFETIME metrics for a VIDEO Media[​**](#example-1---fetching-lifetime-metrics-for-a-video-media "Copy to clipboard")
+### Example 1 - Fetching LIFETIME metrics for a VIDEO Media
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/media/37706b9d-b682-40bd-b395-d9bc373ad344/stats?fields=swipes,impressions,spend,video_views,video_views_5s&granularity=LIFETIME"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "4faa5c90-6518-40df-a518-0ca5f0689439",
@@ -2190,16 +2170,16 @@ curl "https://adsapi.snapchat.com/v1/media/37706b9d-b682-40bd-b395-d9bc373ad344/
 }
 ```
 
-### Example 2 - Fetching DAY metrics for an IMAGE Media[​**](#example-2---fetching-day-metrics-for-an-image-media "Copy to clipboard")
+### Example 2 - Fetching DAY metrics for an IMAGE Media
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/media/24776771-820e-49f9-a12c-064ec26461ef/stats?granularity=DAY&start_time=2024-10-01T00:00:00&end_time=2024-10-04T00:00:00&fields=swipes,impressions,spend,video_views,video_views_5s"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "ccef25c1-f1aa-473a-b24c-df4841f11f02",
@@ -2254,9 +2234,7 @@ curl "https://adsapi.snapchat.com/v1/media/24776771-820e-49f9-a12c-064ec26461ef/
 }
 ```
 
-Show more▼
-
-## Reporting Insights and Dimensions[​**](#reporting-insights-and-dimensions "Copy to clipboard")
+## Reporting Insights and Dimensions
 
 Delivery Insights can help you understand who viewed, engaged, and took action on your ads. These insights across demographic, location, device, and interest categories can help inform optimization and increase overall campaign efficiency. Insights can be pulled for specific campaigns, ad squads, or ads; insights can also use breakdowns for multiple campaigns, ad squads, or ads at once.
 
@@ -2265,7 +2243,7 @@ Delivery Insights can help you understand who viewed, engaged, and took action o
 * Delivery Insights are only available from 1 January 2020. DAY, TOTAL, and LIFETIME granularities are supported, the HOUR granularity is not available for delivery insights. Some conversion reporting metrics are available from 1 May 2020.
 * Delivery insights for the combination of Country and Operating System are available from 24 October 2022 onwards.
 
-### Dimensions[​**](#dimensions "Copy to clipboard")
+### Dimensions
 
 You can get reporting insights based on different geographic, demographic, interest-based, and device-based dimensions. You can only query one dimension at a time unless you are querying age & gender which may be combined. Some of the dimensions (region/dma/make) only support Delivery metrics, for these dimensions it's not possible to fetch conversion metrics.
 
@@ -2289,11 +2267,11 @@ Using the report\_dimension query string parameter you can see Snapchat metrics 
 
 \*\*Age bucket breakdown have been expanded since 28 February 2025
 
-### Metrics[​**](#metrics "Copy to clipboard")
+### Metrics
 
 You may pass these metrics as a comma separated list for the `fields` query parameter. Conversion metrics support attribution windows, swipe/view variants, and value metrics in local microcents. Note that conversion metrics are not available for the dimensions `lifestyle_category`, `region`,`dma` or `make`.
 
-### Delivery Metrics[​**](#delivery-metrics "Copy to clipboard")
+### Delivery Metrics
 
 | Metric                  | API field                             | Description                                                                                                                                                       |
 | ----------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -2326,7 +2304,7 @@ You may pass these metrics as a comma separated list for the `fields` query para
 
 \*\*landing\_page\_views are available from 10 December 2024
 
-### Conversion Metrics[​**](#conversion-metrics "Copy to clipboard")
+### Conversion Metrics
 
 | Metric                | API field                         | Description                                                                                   |
 | --------------------- | --------------------------------- | --------------------------------------------------------------------------------------------- |
@@ -2368,31 +2346,31 @@ You may pass these metrics as a comma separated list for the `fields` query para
 
 ++ This conversion metric is available from 1st of May 2020 for both **action\_report\_time=conversion** and **action\_report\_time=impression**
 
-## Insights by GEO[​**](#insights-by-geo "Copy to clipboard")
+## Insights by GEO
 
-### HTTP Request[​**](#http-request-7 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats`
 
-### Parameters[​**](#parameters-6 "Copy to clipboard")
+### Parameters
 
 | Parameter         | Possible values    | Description                  |
 | ----------------- | ------------------ | ---------------------------- |
 | ad\_account\_id   |                    | Ad Account ID                |
 | report\_dimension | country,region,dma | The desired Report Dimension |
 
-### Example of Geographic Insights[​**](#example-of-geographic-insights "Copy to clipboard")
+### Example of Geographic Insights
 
 This retrieves insights for country broken down to Campaign level using `report_dimension=country`.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/stats/?granularity=TOTAL&breakdown=campaign&fields=impressions,swipes,conversion_purchases&report_dimension=country&start_time=2020-01-25T00:00:00-08:00&end_time=2020-01-26T00:00:00-08:00&swipe_up_attribution_window=28_DAY&view_attribution_window=1_DAY"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5e6bee5400ff0aaf11217b24900001737e616473617069736300016275696c642d31636430373832652d312d3333342d3000010128",
@@ -2464,9 +2442,7 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-Show more▼
-
-## Insights by DEMO[​**](#insights-by-demo "Copy to clipboard")
+## Insights by DEMO
 
 When requesting reporting insights using demographic parameters (age/gender) the response will be broken into age buckets.
 
@@ -2491,27 +2467,27 @@ The 35+ age bucket remains available for dates before the 15 October 2026 but we
 
 \*\* The 35+ age bucket breakdown is due for deprecation on the 15 Octover 2026
 
-### HTTP Request[​**](#http-request-8 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats`
 
-### Parameters[​**](#parameters-7 "Copy to clipboard")
+### Parameters
 
 | Parameter         | Possible values | Description                  |
 | ----------------- | --------------- | ---------------------------- |
 | ad\_account\_id   |                 | Ad Account ID                |
 | report\_dimension | age,gender      | The desired Report Dimension |
 
-### Example of Demographic Insights[​**](#example-of-demographic-insights "Copy to clipboard")
+### Example of Demographic Insights
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/ads/a08f3e23-735b-4cd2-b72d-0cdb4d47967b/stats?granularity=TOTAL&fields=impressions,spend,swipe_up_percent,swipes,view_completion,conversion_sign_ups&start_time=2025-02-15&end_time=2025-03-05&report_dimension=age,gender"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "0126c186-4416-4dea-8be0-2a999b54c780",
@@ -2697,17 +2673,15 @@ curl "https://adsapi.snapchat.com/v1/ads/a08f3e23-735b-4cd2-b72d-0cdb4d47967b/st
 }
 ```
 
-Show more▼
-
 This API requests retrieves insights for an Ad, broken down by age and gender by using the parameter `report_dimension=gender,age`.
 
-## Reporting Insights: Dimension and Pivots[​**](#reporting-insights-dimension-and-pivots "Copy to clipboard")
+## Reporting Insights: Dimension and Pivots
 
 On the 20th of March 2020 we announced the deprecation of the `dimension` and `pivots` parameters, please ensure that you have switched to using `report_dimension` by the 20th of June 2020. After the deprecation you will still be able to use `dimension` and `pivots` to retrieve data finalized prior to the 20th June 2020.
 
 The new parameter `report_dimension` is described in the section below.
 
-### Dimension and Pivots[​**](#dimension-and-pivots "Copy to clipboard")
+### Dimension and Pivots
 
 You can get reporting insights based on different dimensions like GEO, DEMO, INTEREST and DEVICE by using the parameters `dimension` and `pivots`. Within each dimension, data can be broken down by different pivots. You can only query one dimension at a time. For insights breakdown, only LIFETIME granularity is supported.
 
@@ -2735,11 +2709,11 @@ The fields that can be broken down by dimenssion and pivots are:
 | spend                   | Amount spent (microcurrency)                               |
 | swipes                  | Swipe up Count                                             |
 
-## Attribution windows[​**](#attribution-windows "Copy to clipboard")
+## Attribution windows
 
 The attribution window is the time period in which a conversion will be counted after a user sees an ad. By default, Snap's attribution windows are 28 days post-swipe, 2 day post-view for engaged views (5 seconds or longer) and 1 day post-view (views shorter than 5 seconds).
 
-### Metrics and their variants[​**](#metrics-and-their-variants "Copy to clipboard")
+### Metrics and their variants
 
 Conversions can be broken down by the method by which they were attributed, this table outlines the variant name that should be used in reporting requests.
 
@@ -2812,7 +2786,7 @@ Conversions can be broken down by the method by which they were attributed, this
 | custom\_event\_5                         | custom\_event\_5\_swipe\_up                         | custom\_event\_5\_engaged\_view                         | custom\_event\_5\_view                         |
 | custom\_event\_5\_value                  | custom\_event\_5\_value\_swipe\_up                  | custom\_event\_5\_value\_engaged\_view                  | custom\_event\_5\_value\_view                  |
 
-### Allowed combinations of attribution windows[​**](#allowed-combinations-of-attribution-windows "Copy to clipboard")
+### Allowed combinations of attribution windows
 
 Engaged View Conversions are always available with a fixed attribution window of two days, for this reason there is no need to provide an attribution window.
 
@@ -2828,16 +2802,16 @@ Engaged View Conversions are always available with a fixed attribution window of
 
 \*When using view\_attribution\_window=none no View conversions will be returned
 
-## Attribution windows example[​**](#attribution-windows-example "Copy to clipboard")
+## Attribution windows example
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/campaigns/04dd5e26-7156-4e07-b2b8-2911ae3aaccc/stats?granularity=DAY&fields=impressions,spend,conversion_add_cart,conversion_add_cart_swipe_up,conversion_add_cart_engaged_view,conversion_add_cart_view,conversion_purchases,conversion_purchases_swipe_up,conversion_purchases_engaged_view,conversion_purchases_view&swipe_up_attribution_window=28_DAY&view_attribution_window=7_DAY&start_time=2025-03-10T00:00:00-08:00&end_time=2025-03-12T00:00:00-08:00"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5a1e176f00ff09ef429913ea970001737e616473617069736300016275696c642d65336335336136322d312d3132312d31",
@@ -2893,20 +2867,18 @@ curl "https://adsapi.snapchat.com/v1/campaigns/04dd5e26-7156-4e07-b2b8-2911ae3aa
 }
 ```
 
-Show more▼
-
 This retrieves insights broken down by specified attribution windows.
 
-## Reporting for Dynamic Product Ads (DPA)[​**](#reporting-for-dynamic-product-ads-dpa "Copy to clipboard")
+## Reporting for Dynamic Product Ads (DPA)
 
 Snapchat now offers a reporting API endpoint so that advertisers can retrieve product-level reporting for Dynamic Product Ads. This report allows advertisers to understand how their campaigns, ad squads, ads delivered & performed for individual products. Reports can only be pulled with a 1 day date range for TOTAL granularity. There are two types of reports that can be retrieved. These are the full reports using the async API and the top-k report using the regular API.
 
-### Supported Breakdowns[​**](#supported-breakdowns "Copy to clipboard")
+### Supported Breakdowns
 
 * Results can be broken down by campaign, ad squad, and ad
 * Results can be broken down by date or total
 
-### Supported Metrics[​**](#supported-metrics "Copy to clipboard")
+### Supported Metrics
 
 | Field name           | Description                            |
 | -------------------- | -------------------------------------- |
@@ -2914,22 +2886,22 @@ Snapchat now offers a reporting API endpoint so that advertisers can retrieve pr
 | swipes               |                                        |
 | spend                | microcents local currency              |
 
-### Report Requirements[​**](#report-requirements "Copy to clipboard")
+### Report Requirements
 
 * Reports must be 1 day in length
 * Start (start\_time) & End Date (end\_time) must be specified
 
-## Full reports for DPA (Async)[​**](#full-reports-for-dpa-async "Copy to clipboard")
+## Full reports for DPA (Async)
 
 Due to the size of reports, DPA reporting runs on Snapchat’s asynchronous API and returns a file for the full DPA breakdown. The API call to the stats endpoint for a DPA report returns a report run ID. This run ID can be used to make a subsequent call to the stats\_report endpoint to check its status. Upon completion, a signed URL is generated to download the report as a CSV; this CSV has a time to live of 24 hours.
 
 > Stats request - Step 1
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats?breakdown=campaign&granularity=DAY&swipe_up_attribution_window=28_DAY&view_attribution_window=1_DAY&start_time=2023-03-17&end_time=2023-03-18&fields=product_impressions,swipes,spend&position_stats=false&platform_stats=false&report_dimension=product&omit_empty=true&async=true&async_format=csv" -H "Authorization: Bearer meowmeowmeow"
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "<ID>",
@@ -2944,7 +2916,7 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats?breakdown=
 }
 ```
 
-### Additional Request Parameters[​**](#additional-request-parameters "Copy to clipboard")
+### Additional Request Parameters
 
 These are the specific request parameters necessary to call the DPA Async report API
 
@@ -2954,7 +2926,7 @@ These are the specific request parameters necessary to call the DPA Async report
 | async             | true    |
 | async\_format     | csv     |
 
-### Response - async\_stats\_report Object[​**](#response---async_stats_report-object "Copy to clipboard")
+### Response - async\_stats\_report Object
 
 | Attribute       | Description                                                                                                                               | Values                                                                                                                                                       |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -2964,13 +2936,13 @@ These are the specific request parameters necessary to call the DPA Async report
 
 > CSV request - Step 2
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats_report?report_run_id=ASYNC_STATS:11111e-32222-48af-8dbc-2cf8a8904ee6" -H "Authorization: Bearer  meowmeowmeow"
 ```
 
 > Report is running
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "<ID>",
@@ -2989,7 +2961,7 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats_report?rep
 
 > Report is completed
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "<ID>",
@@ -3006,11 +2978,11 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats_report?rep
 }
 ```
 
-## Top-K report for DPA[​**](#top-k-report-for-dpa "Copy to clipboard")
+## Top-K report for DPA
 
 To support UI reporting and understand the performance of DPA among products with the highest level of spend, Snapchat supports a Top-K report, which will return the top 50 products per entity by impression volume (Campaign, Ad Set, and Ad). This API is similar to the standard reporting API used for non DPA ads.
 
-### Additional Request Parameters[​**](#additional-request-parameters-1 "Copy to clipboard")
+### Additional Request Parameters
 
 These are the specific request parameters necessary to call the DPA Async report API
 
@@ -3018,11 +2990,11 @@ These are the specific request parameters necessary to call the DPA Async report
 | ----------------- | ------------- |
 | report\_dimension | product\_topk |
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats?breakdown=campaign&granularity=TOTAL&swipe_up_attribution_window=28_DAY&view_attribution_window=1_DAY&start_time=2020-03-17T00:00:00-07:00&end_time=2020-03-25T00:00:00-07:00&fields=product_impressions,swipes,spend,total_installs,conversion_purchases&position_stats=false&platform_stats=false&report_dimension=product_topk&omit_empty=true" -H "Authorization: Bearer meowmeowmeow"
 ```
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5fb4467d00ff07d2b1b1968d810001737e616473617069736300016275696c642d36393939316436622d312d3430332d3100010142",
@@ -3159,9 +3131,7 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/stats?breakdown=
 }
 ```
 
-Show more▼
-
-## Viewability Metrics[​**](#viewability-metrics "Copy to clipboard")
+## Viewability Metrics
 
 Viewability Metrics are available given the following criteria;
 
@@ -3170,7 +3140,7 @@ Viewability Metrics are available given the following criteria;
 * Metrics cannot be broken down by Insights
 * Story Ads are not covered by these metrics
 
-### Metrics[​**](#metrics-1 "Copy to clipboard")
+### Metrics
 
 | Metric                   | API field                  | Description                                                                                                                                                                                                           |
 | ------------------------ | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3181,7 +3151,7 @@ Viewability Metrics are available given the following criteria;
 | Gross Impressions        | gross\_impressions         | Total impressions delivered, this includes invalid traffic which is excluded from spend & all other delivery metrics.                                                                                                 |
 | Paid Impressions         | paid\_impressions          | The total number of times your ad was served to a Snapchatter. Tracked when the ad fully renders on a device for the first time during a Snapchatter’s viewing session. These impressions are net of invalid traffic. |
 
-## Audience filters[​**](#audience-filters "Copy to clipboard")
+## Audience filters
 
 Audience filters were deprecated on 1 February 2023, this reporting information is preserved for Audience Filters created prior to the deprecation.
 
@@ -3196,14 +3166,14 @@ Audience filters were deprecated on 1 February 2023, this reporting information 
 
 Stats are available at the Ad, Ad Squad and Campaign levels and are supported for all granularities: HOUR, DAY, TOTAL and LIFETIME.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adsquads/419d41d7-e4d4-4c13-803c-55e140a0ec1c/stats?granularity=LIFETIME&fields=paid_impressions,shares,saves,spend,uniques,earned_impressions"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "59b9cde600ff04b518a3c18db20001737e616473617069736300016275696c642d31386433356533662d312d3130302d3100010148",
@@ -3231,23 +3201,23 @@ curl "https://adsapi.snapchat.com/v1/adsquads/419d41d7-e4d4-4c13-803c-55e140a0ec
 }
 ```
 
-### HTTP Request[​**](#http-request-9 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adsquads/{adsquad-id}/stats`
 
-### Parameters[​**](#parameters-8 "Copy to clipboard")
+### Parameters
 
 | Parameter  | Description                 |
 | ---------- | --------------------------- |
 | adsquad-id | Audience filter Ad squad ID |
 
-## Create Lead Gen Report[​**](#create-lead-gen-report "Copy to clipboard")
+## Create Lead Gen Report
 
 This request initiates a lead gen report for an Ad Account given the selected start time and end time, the request returns a Report id in the form of `report_run_id` which is then used to retrieve the report itself.
 
 Data collected via Lead Gen Ads is not stored for more than 30 days, this also means that the start time can't be more than 30 days in the past.
 
-```
+```shell
 curl -X POST  \
   -H "Authorization: Bearer meowmeowmeow" \
   https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/leads_report?async_format=csv&start_time=2021-12-01T00:00:00-07:00&end_time=2021-12-14T00:00:00-07:00
@@ -3255,7 +3225,7 @@ curl -X POST  \
 
 > The above command returns a report\_run\_id:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "61b8c10a00ff08449824e366290001737e616473617069736300016275696c642d38333537336364642d312d3530332d3000010159",
@@ -3271,11 +3241,11 @@ curl -X POST  \
 }
 ```
 
-### HTTP Request[​**](#http-request-10 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/leads_report`
 
-### Parameters[​**](#parameters-9 "Copy to clipboard")
+### Parameters
 
 | Parameter     | Default value | Description              |
 | ------------- | ------------- | ------------------------ |
@@ -3283,7 +3253,7 @@ curl -X POST  \
 | start\_time   |               | Start time in ISO format |
 | end\_time     |               | End time in ISO format   |
 
-## Fetch Lead Gen Report[​**](#fetch-lead-gen-report "Copy to clipboard")
+## Fetch Lead Gen Report
 
 This request uses the `report_run_id` in order to fetch the status of a report.
 
@@ -3291,14 +3261,14 @@ If the report is ready the request returns the URL of a list of leads in CSV for
 
 When a report is completed the url for downloading the data is found in the result attribute. This URL is valid for 48 hours.
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/leads_report?report_run_id=ASYNC_STATS:7766eab2-643e-4117-8b58-c9ee3fe854f3" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > Example #1 - Report in progress
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "61b8bf2d00ff07c8f092caf50b0001737e616473617069736300016275696c642d38333537336364642d312d3530332d3000010142",
@@ -3314,14 +3284,14 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/leads_report?report_run_id=ASYNC_STATS:7766eeb2-643e-4117-8b58-c9ee3fe854f3" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > Example #2 - Completed report
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "61b8bf2d00ff07c8f092caf50b0001737e616473617069736300016275696c642d38333537336364642d312d3530332d3000010142",
@@ -3338,17 +3308,17 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-### HTTP Request[​**](#http-request-11 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/leads_report`
 
-### Parameters[​**](#parameters-10 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default value | Description                                                |
 | --------------- | ------------- | ---------------------------------------------------------- |
 | report\_run\_id | Report id     | The Report id returned by API request to initiate a report |
 
-### Lead Gen Report[​**](#lead-gen-report "Copy to clipboard")
+### Lead Gen Report
 
 This is a list of fields in the Lead Gen Report and their properties.
 
@@ -3383,6 +3353,6 @@ This is a list of fields in the Lead Gen Report and their properties.
 | Consent 2        | String   | Disclaimers: 80<br />Answer: 5<br />Total: 86 | No                                         | Disclaimer in the consent section of the form and the user's response. Data is a key-value string in the following format:<br />disclaimer<!-- -->:answer<br />"answer" will be "true" if the user consented and "false" if they did not consent.                                                                                                                                                                                                                                                                                                                                       | do you consent?<!-- -->:true<br /><https://www.example.com>:false                                                                                                                     |
 | Preferred Status | String   | Preferred \| Non-Preferred                    | No                                         | Indicates whether this lead is preferred or non-preferred based on the responses to the qualifying questions.                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Preferred                                                                                                                                                                             |
 
-### Example Lead Gen Report[​**](#example-lead-gen-report "Copy to clipboard")
+### Example Lead Gen Report
 
 Here is an example Lead Gen Report .csv file. All the sample data is made-up; no actual user data is included.

@@ -4,7 +4,7 @@ The Snapchat Marketing API implements rate limits to ensure infrastructure stabi
 
 Rate limits are implemented both at App and Token level, the App is able to support an overall average volume of 20 requests/second, individual Access tokens issued by the App can make requests at an average of 10 requests/second.
 
-## 429 Error Code[​**](#429-error-code "Copy to clipboard")
+## 429 Error Code
 
 If you reach the rate limit, you will start receiving an HTTP 429 *Too Many Requests* response.
 

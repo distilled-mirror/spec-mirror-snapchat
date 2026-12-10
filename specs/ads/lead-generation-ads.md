@@ -2,13 +2,13 @@
 
 Lead generation ads allow you to present the user with a form when they interact with the ad.
 
-## Lead Generation Forms[​**](#lead-generation-forms "Copy to clipboard")
+## Lead Generation Forms
 
 A `lead_generation_form` entity contains the properties of each form, and a [`creative` entity](https://developers.snap.com/marketing-api/Ads-API/creatives) for a lead ad has a reference to this form through the field `lead_generation_form_id`.
 
 > JSON Example of the Lead Generation Form entity
 
-```
+```json
 {
     "name": "Form name",
     "description": "This is the description of my lead gen form",
@@ -61,8 +61,6 @@ A `lead_generation_form` entity contains the properties of each form, and a [`cr
 }
 ```
 
-Show more▼
-
 | Attribute             | Description                                                                                                                                       | Required                                                 | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | name                  | Lead generation form name.                                                                                                                        | Yes                                                      | A text string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -74,7 +72,7 @@ Show more▼
 | banner\_media\_id     | Media ID of the form's banner image.                                                                                                              | No                                                       | A text string that contains a media ID.<br /><br />**Minimum Image Size:** 750x230<br />**Maximum Image Size:** 1875x575<br />**Aspect Ratio:** 75:23<br />**Max File Size:** 5 MB                                                                                                                                                                                                                                                                                                                                                       |
 | end\_page\_properties | End page properties which show after form submission.                                                                                             | No                                                       | An [End Page Properties](#end-page-properties) object that contains information about the end page properties of the form.                                                                                                                                                                                                                                                                                                                                                                                                               |
 
-### Custom Form Field Properties[​**](#custom-form-field-properties "Copy to clipboard")
+### Custom Form Field Properties
 
 | Attribute                 | Description                                                    | Required                                                                               | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -82,11 +80,11 @@ Show more▼
 | description               | Description of the question being asked                        | Yes                                                                                    | A text string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | multiple\_choice\_options | List of multiple choice options available for users to answer. | Yes if type is `MULTIPLE_CHOICE_SINGLE_SELECTION` or `MULTIPLE_CHOICE_MULTI_SELECTION` | A list of JSON objects that represent multiple choices available for a user to answer the question. Each element of the list is an object that contains the required string `choice_description` (examples can be [seen below](#multiple-choice-option-example)).<br /><br />Elements in the list can also be marked as preferred by adding the optional `option_preferred_status` field. Learn more about Preferred options [in the section below](#preferred-choice-options). |
 
-### Multiple Choice Option Example[​**](#multiple-choice-option-example "Copy to clipboard")
+### Multiple Choice Option Example
 
 By default, multiple choice options can be represented with just a `choice_description` as shown below:
 
-```
+```json
 {
   "multiple_choice_options": [
     {
@@ -102,13 +100,13 @@ By default, multiple choice options can be represented with just a `choice_descr
 }
 ```
 
-### Preferred Choice Options[​**](#preferred-choice-options "Copy to clipboard")
+### Preferred Choice Options
 
 NOTE: Only one question per form can use preferred options.
 
 Multiple choice questions (of type `MULTIPLE_CHOICE_SINGLE_SELECTION`) can mark one or more options as being preferred. To do so, all options in that question need to be marked as either `PREFERRED` or `NOT_PREFERRED` using the `option_preferred_status` field. Questions using the field need to have a minimum of one `PREFERRED` and one `NOT_PREFERRED` option.
 
-```
+```json
 {
   "multiple_choice_options": [
     {
@@ -127,7 +125,7 @@ Multiple choice questions (of type `MULTIPLE_CHOICE_SINGLE_SELECTION`) can mark 
 }
 ```
 
-### Legal Disclosure Properties[​**](#legal-disclosure-properties "Copy to clipboard")
+### Legal Disclosure Properties
 
 | Attribute             | Description                                              | Required | Possible Values                                                                                                                                                                                                                                                                                                                                                     |
 | --------------------- | -------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -135,20 +133,20 @@ Multiple choice questions (of type `MULTIPLE_CHOICE_SINGLE_SELECTION`) can mark 
 | description           | A description of the terms that the user must agree to.  | Yes      | A text string. Max length is 80 characters.                                                                                                                                                                                                                                                                                                                         |
 | consent\_form\_fields | Description of the consent needed and if it is required. | No       | A list of JSON objects that represent consents that must be given by the user when submitting the form. Each element of the list is a simple object that contains a text string `consent_description` and a boolean property `required`:<br /><br />`{"consent_description": "I agree to the terms", "required": true }`<br /><br />Can contain up to two elements. |
 
-### End Page Properties[​**](#end-page-properties "Copy to clipboard")
+### End Page Properties
 
 | Attribute        | Description                                                    | Required | Possible Values                                                                                                                                              |
 | ---------------- | -------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | call\_to\_action | The call-to-action button copy to show to the user.            | Yes      | VIEW\_WEBSITE, BOOK\_NOW, LEARN\_MORE, DONATE, SPECIAL\_OFFER, SCHEDULE\_NOW, BUY\_TICKETS, TEST\_DRIVE, APPLY\_NOW, GET\_COUPON, CLAIM\_SAMPLE, FREE\_TRIAL |
 | url              | URL of site to show when the call-to-action button is clicked. | Yes      | Any valid URL.                                                                                                                                               |
 
-## Form Requirements[​**](#form-requirements "Copy to clipboard")
+## Form Requirements
 
 * `FIRST_NAME` and `LAST_NAME` fields must be included
 * At least one of the `EMAIL` field or the `PHONE_NUMBER` field must be included.
 * The `ADDRESS` and `POSTAL_CODE` fields cannot both be included in the same form.
 
-## How to create a Lead Generation Ad[​**](#how-to-create-a-lead-generation-ad "Copy to clipboard")
+## How to create a Lead Generation Ad
 
 Creating a Lead Generation Ad consists of the following steps:
 
@@ -157,15 +155,15 @@ Creating a Lead Generation Ad consists of the following steps:
 3. Create a Creative entity using the `lead_generation_form_id` from step 2.
 4. Use the creative created in step 3 to create a Lead Generation ad.
 
-## Creating a header banner image for your form[​**](#creating-a-header-banner-image-for-your-form "Copy to clipboard")
+## Creating a header banner image for your form
 
 Use the Create Media endpoint to create a media object for your banner's header image. Refer to the [Media entity documentation](https://developers.snap.com/marketing-api/Ads-API/media) for more details.
 
 Banner images must have a minimum size of *750x230*, a maximum size of *1875x575*, and a *75:23* aspect ratio. The max file size for a banner image is *5 MB*.
 
-## Creating a Lead Generation Form[​**](#creating-a-lead-generation-form "Copy to clipboard")
+## Creating a Lead Generation Form
 
-```
+```shell
 curl -X POST \
   -d '{"lead_generation_forms":[{"privacy_policy_url":"https://www.example.com","name":"My Lead Gen Form","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"PHONE_NUMBER"},{"type":"ADDRESS"},{"type":"BIRTHDAY_DATE"},{"type":"JOB_TITLE"},{"type":"COMPANY_NAME"},{"type":"CUSTOM","custom_form_field_properties":{"type":"TEXT","description":"What is your favorite word?"}},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_MULTI_SELECTION","description":"What is your favorite color?","multiple_choice_options":[{"choice_description":"Red"},{"choice_description":"Blue"},{"choice_description":"Green"}]}}],"legal_disclosures":{"title":"legal title","description":"legal description","consent_form_fields":[{"consent_description":"Do you consent to the terms?","required":true}]},"banner_media_id":"d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2"}]}' \
   -H "Content-Type: application/json" \
@@ -175,7 +173,7 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "3f45ba66-a70a-4528-80fc-7ade7baf6473",
@@ -265,11 +263,9 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
 }
 ```
 
-Show more▼
+## Creating a Lead Generation Creative using a lead generation form
 
-## Creating a Lead Generation Creative using a lead generation form[​**](#creating-a-lead-generation-creative-using-a-lead-generation-form "Copy to clipboard")
-
-```
+```shell
 curl -X POST \
   -d '{"creatives":[{"ad_account_id":"8adc3db7-8148-4fbf-999c-8d2266369d74","name":"My Lead Gen Creative","type":"LEAD_GENERATION","headline":"This is my headline","brand_name":"Great brand","shareable":true,"call_to_action":"SIGN_UP","top_snap_media_id":"3m08b7ea-2dc6-4854-a44f-b3am70665b32","profile_properties":{"profile_id":"2e44b569-0632-4cf1-a4ac-116544681eb2"},"lead_generation_form_id":"9e91fbc4-7cc3-4cd0-ad11-c40c94859091"}]}'
   -H "Content-Type: application/json" \
@@ -277,9 +273,9 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/creatives
 ```
 
-## Creating a Lead Generation Ad using a creative[​**](#creating-a-lead-generation-ad-using-a-creative "Copy to clipboard")
+## Creating a Lead Generation Ad using a creative
 
-```
+```shell
 curl -X POST \
   -d '{"ads":[{"ad_squad_id":"123456bd-8300-45f9-b335-9a3592b5f95c","creative_id":"35fce3af-e1c7-46d4-a075-79180a3073ef","name":"My Lead Generation Ad","type":"LEAD_GENERATION","status":"ACTIVE"}]}' \
   -H "Content-Type: application/json" \
@@ -287,7 +283,7 @@ curl -X POST \
   https://adsapi.snapchat.com/v1/adsquads/123456bd-8300-45f9-b335-9a3592b5f95c/ads
 ```
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "61f48d3000ff091ecf5f32b8c10001737e616473617069736300016275696c642d61353730363532632d312d3531322d3000010125",
@@ -321,9 +317,9 @@ curl -X POST \
 
 For Lead Generation Ads, `type` property must be set to `LEAD_GENERATION`.
 
-## Example - Create a form with a header banner, and three multiple choice questions.[​**](#example---create-a-form-with-a-header-banner-and-three-multiple-choice-questions "Copy to clipboard")
+## Example - Create a form with a header banner, and three multiple choice questions.
 
-```
+```shell
 curl -X POST \
   -d '{"lead_generation_forms":[{"name":"Form with lots of information","privacy_policy_url":"https://www.example.com","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"EMAIL"},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_SINGLE_SELECTION","description":"What is your age range?","multiple_choice_options":[{"choice_description":"0-14"},{"choice_description":"15-25"},{"choice_description":"25-50"},{"choice_description":"Over 50"}]}},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_MULTI_SELECTION","description":"Which of these foods do you like?","multiple_choice_options":[{"choice_description":"Hamburgers"},{"choice_description":"Pizza"},{"choice_description":"Salad"},{"choice_description":"Steak"}]}},{"type":"CUSTOM","custom_form_field_properties":{"type":"TEXT","description":"What is your favorite movie?"}}],"banner_media_id":"d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2"}]}' \
   -H "Content-Type: application/json" \
@@ -333,7 +329,7 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "3922cb1e-4435-46cf-9387-3e3a4b469cd9",
@@ -421,11 +417,9 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
 }
 ```
 
-Show more▼
+## Example - Create a form with no header banner and two consent fields.
 
-## Example - Create a form with no header banner and two consent fields.[​**](#example---create-a-form-with-no-header-banner-and-two-consent-fields "Copy to clipboard")
-
-```
+```shell
 curl -X POST \
   -d '{"lead_generation_forms":[{"name":"Form with consent","privacy_policy_url":"https://www.example.com","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"PHONE_NUMBER"}],"legal_disclosures":{"title":"Legal Terms","description":"These are our terms","consent_form_fields":[{"consent_description":"I read your terms","required":true},{"consent_description":"I agree to your terms","required":true}]}} ]}' \
   -H "Content-Type: application/json" \
@@ -435,7 +429,7 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "61f9cbe000ff06c274effe15af0001737e616473617069736300016275696c642d37353461666336622d312d3531332d3000010135",
@@ -485,32 +479,30 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
 }
 ```
 
-Show more▼
-
-## Get Lead Generation Form using Lead Generation Id[​**](#get-lead-generation-form-using-lead-generation-id "Copy to clipboard")
+## Get Lead Generation Form using Lead Generation Id
 
 This endpoint retrieves lead generation form using the lead\_generation\_form\_id.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/lead_generation_forms/{lead_generation_form_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter                  | Description                        |
 | -------------------------- | ---------------------------------- |
 | lead\_generation\_form\_id | The ID of the Lead generation Form |
 
-### Example - Get Lead Generation Form using Lead Generation Id[​**](#example---get-lead-generation-form-using-lead-generation-id "Copy to clipboard")
+### Example - Get Lead Generation Form using Lead Generation Id
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/lead_generation_forms/{lead_generation_form_id}" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "test-req-id-1234-abcd-5678-efgh",
@@ -548,32 +540,30 @@ curl "https://adsapi.snapchat.com/v1/lead_generation_forms/{lead_generation_form
 }
 ```
 
-Show more▼
-
-## Get Lead Generation Forms under an Ad Account[​**](#get-lead-generation-forms-under-an-ad-account "Copy to clipboard")
+## Get Lead Generation Forms under an Ad Account
 
 This endpoint retrieves lead generation forms under an Ad Account.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/lead_generation_forms`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description              |
 | --------------- | ------------------------ |
 | ad\_account\_id | The ID of the Ad Account |
 
-### Example - Get Lead Generation Forms under an Ad Account[​**](#example---get-lead-generation-forms-under-an-ad-account "Copy to clipboard")
+### Example - Get Lead Generation Forms under an Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/lead_generation_forms" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "test-req-id-1111-2222-3333-4444",
@@ -691,17 +681,15 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/lead_generation_
 }
 ```
 
-Show more▼
-
-## Webhook Integrations[​**](#webhook-integrations "Copy to clipboard")
+## Webhook Integrations
 
 Webhook integrations allow you to receive lead data in real-time as users submit leads through Snap's lead generation forms. Only one webhook integration can be created per form.
 
-### Webhook Requirements[​**](#webhook-requirements "Copy to clipboard")
+### Webhook Requirements
 
 * You must have `Organization Admin` access to the ad account where you want to create a webhook integration.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 Fields that are marked as Always Present are included with all webhooks. Other fields may or may not appear in webhooks depending on how the advertiser set up the form.
 
@@ -746,7 +734,7 @@ Fields that are marked as Always Present are included with all webhooks. Other f
 
 **Example Webhook Payload**
 
-```
+```text
 {
   "last_name": "Doe",
   "ad_squad_id": "886bed67-548a-41ce-bb25-2704c32fcb92",
@@ -766,24 +754,24 @@ Fields that are marked as Always Present are included with all webhooks. Other f
 }
 ```
 
-## Create a new Webhook Integration[​**](#create-a-new-webhook-integration "Copy to clipboard")
+## Create a new Webhook Integration
 
 Creates a webhook integration tied to a lead generation form. While the integration is active, Snap will send a webhook for every lead that is submitted through the specified form. With the webhook integration, Snap will also provide an HMAC secret that could be used to verify the authenticity of the webhook events.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `POST /v1/lead_gen/integrations/public_webhook`
 
-### Body Parameters[​**](#body-parameters "Copy to clipboard")
+### Body Parameters
 
 | Parameter    | Description                                                                     |
 | ------------ | ------------------------------------------------------------------------------- |
 | form\_id     | ID of the form you would like to set up an integration with.                    |
 | webhook\_url | The URL to which Snap will send webhook events **whenever a lead** is received. |
 
-### Example - Create a new Webhook Integration[​**](#example---create-a-new-webhook-integration "Copy to clipboard")
+### Example - Create a new Webhook Integration
 
-```
+```shell
 curl -X POST \
   -d '{"webhook_integrations":[{"form_id":"d3b752b7-2937-4632-a38a-fb30c2c6a23a","webhook_url":"https://www.test.com"}]}' \
   -H "Content-Type: application/json" \
@@ -793,7 +781,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "requestId": "22a099ea-cae0-4e0b-8047-c642cdb61f5e",
   "requestStatus": "200",
@@ -813,41 +801,41 @@ curl -X POST \
 }
 ```
 
-## Send Test Lead Data[​**](#send-test-lead-data "Copy to clipboard")
+## Send Test Lead Data
 
 This endpoint triggers sample / dummy data ([see example](#dummy-data-sent-with-test-event)) to be sent to the webhook URL associated with that integration as a way of running a quick end-to-end test.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `GET /v1/lead_gen/integrations/{integration_id}/test`
 
-### URL Parameters[​**](#url-parameters-2 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description                                                                   |
 | --------------- | ----------------------------------------------------------------------------- |
 | integration\_id | ID of the webhook integration for which you would like to retrieve test data. |
 
-### Example - Send Test Lead Data[​**](#example---send-test-lead-data "Copy to clipboard")
+### Example - Send Test Lead Data
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/lead_gen/integrations/{integration_id}/test" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_id": "1077db71-7648-493c-aaa4-79545a30c050",
   "request_status": "200"
 }
 ```
 
-### Dummy Data sent with Test Event[​**](#dummy-data-sent-with-test-event "Copy to clipboard")
+### Dummy Data sent with Test Event
 
 For every request made to the /test endpoint, the following form data gets sent, regardless whether the form details match your current form:
 
-```
+```json
 {
   "form_id": "02705624-4602-4474-8705-706385f3f2de",
   "form_name": "Snap Lead Generation Form",
@@ -867,31 +855,31 @@ For every request made to the /test endpoint, the following form data gets sent,
 }
 ```
 
-## Get All Webhook Integrations under a Form[​**](#get-all-webhook-integrations-under-a-form "Copy to clipboard")
+## Get All Webhook Integrations under a Form
 
 Fetch the list of all integrations for a certain partner type linked to the given form ID.
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `GET /v1/lead_gen/forms/{form_id}/integrations?partner_type=PUBLIC_WEBHOOK`
 
-### URL Parameters[​**](#url-parameters-3 "Copy to clipboard")
+### URL Parameters
 
 | Parameter     | Description                                                     |
 | ------------- | --------------------------------------------------------------- |
 | form\_id      | ID of the form you are querying for integrations.               |
 | partner\_type | Type of webhook integrations. Should be set to `PUBLIC_WEBHOOK` |
 
-### Example - Get All Webhook Integrations under a Form[​**](#example---get-all-webhook-integrations-under-a-form "Copy to clipboard")
+### Example - Get All Webhook Integrations under a Form
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/lead_gen/forms/{form_id}/integrations?partner_type=PUBLIC_WEBHOOK" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "requestId": "d849e937-5dc6-45a8-a2ea-3b41448dcd6b",
   "requestStatus": "200",
@@ -909,23 +897,23 @@ curl "https://adsapi.snapchat.com/v1/lead_gen/forms/{form_id}/integrations?partn
 }
 ```
 
-## Delete a Webhook Integration[​**](#delete-a-webhook-integration "Copy to clipboard")
+## Delete a Webhook Integration
 
 Deletes a specified webhook integration. When deleted, Snap will stop sending webhook events for the associated form integration. To add another webhook integration, call the [create a webhook integration endpoint](#create-a-new-webhook-integration) again.
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `DELETE /v1/lead_gen/integrations/{integration_id}`
 
-### URL Parameters[​**](#url-parameters-4 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description                                             |
 | --------------- | ------------------------------------------------------- |
 | integration\_id | ID of the webhook integration you would like to delete. |
 
-### Example - Delete a Webhook Integration[​**](#example---delete-a-webhook-integration "Copy to clipboard")
+### Example - Delete a Webhook Integration
 
-```
+```shell
 curl -X DELETE \
   -H "Authorization: Bearer meowmeowmeow" \
   https://adsapi.snapchat.com/v1/lead_gen/integrations/{integration_id}
@@ -933,20 +921,20 @@ curl -X DELETE \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6f0f1a56-3eda-4474-8d50-05edd2ce2c36"
 }
 ```
 
-## Optional Message Authentication[​**](#optional-message-authentication "Copy to clipboard")
+## Optional Message Authentication
 
 When you create a public webhook integration, the [response](#create-a-new-webhook-integration) will carry an `hmacSecret` value which you can use to verify that a webhook event came from Snap. Webhooks contain a Signature header that you can validate against, this secret will be same for all integrations under same ad account.
 
 You can perform this validation by following the steps below to generate a signature and then ensure that it matches the contents of the webhook's Signature header.
 
-### Generating and Validating the Signature[​**](#generating-and-validating-the-signature "Copy to clipboard")
+### Generating and Validating the Signature
 
 **Step 1**
 
@@ -964,11 +952,11 @@ Compute an HMAC with the SHA256 hash function. Use the `hmacSecret` you received
 
 Compare the signature generated in Step 2 with the contents of the webhook's Signature header. If they match, you have validated that the webhook came from Snap.
 
-### Example code for generating the signature[​**](#example-code-for-generating-the-signature "Copy to clipboard")
+### Example code for generating the signature
 
 The example below tests the signature generation process in Go, using arabic and special characters in the JSON body.
 
-```
+```go
 package main
 
 import (
@@ -1009,5 +997,3 @@ func main() {
 	}
 }
 ```
-
-Show more▼

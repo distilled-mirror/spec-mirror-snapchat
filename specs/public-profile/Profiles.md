@@ -2,7 +2,7 @@
 
 In this section we will go through using different APIs for different scenarios.
 
-## The Public Profile Entity[​**](#the-public-profile-entity "Copy to clipboard")
+## The Public Profile Entity
 
 | Field                                        | Description                                                                                                           | Is Public | Possible Values                                                                                                   |   |
 | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------- | - |
@@ -42,13 +42,13 @@ In this section we will go through using different APIs for different scenarios.
 | mega\_profile\_logo\_url   | Url string for logo image, which is 90px wide            |                 |   |   |   |   |
 | manage\_profile\_logo\_url | Url string for logo image, which is 640px wide           |                 |   |   |   |   |
 
-### Note[​**](#note "Copy to clipboard")
+### Note
 
 Snap public profile APIs are read only.
 
-## Retrieving Profile information[​**](#retrieving-profile-information "Copy to clipboard")
+## Retrieving Profile information
 
-### Get Profiles by Organization ID[​**](#get-profiles-by-organization-id "Copy to clipboard")
+### Get Profiles by Organization ID
 
 This endpoint will return all Profiles that the user has permission to access in the designated Organization ID. If the user has no Membership in the Organization the request will fail and the response AUTHORIZATION\_PERMISSION\_DENIED with be returned.
 
@@ -93,7 +93,7 @@ GET [https://businessapi.snapchat.com/v1/organizations/{organization\_id}/public
 
 **Example**
 
-```
+```text
 curl
     "https://businessapi.snapchat.com/v1/organizations/40d6719b-da09-410b-9185-0cc9c0dfed1d/public_profiles?limit=10&cursor=xxxx"
     -H "Authorization: Bearer <ACCESS_TOKEN>"
@@ -101,7 +101,7 @@ curl
 
 **Response**
 
-```
+```text
 {
   "request_id": "ce0066a8-cdaa-4c1f-9537-4d85e0d5357f",
   "request_status": "SUCCESS",
@@ -135,9 +135,7 @@ curl
 }
 ```
 
-Show more▼
-
-### Get Profile by Profile ID[​**](#get-profile-by-profile-id "Copy to clipboard")
+### Get Profile by Profile ID
 
 This endpoint retrieves the Profile for the designated Profile ID. If the user doesn't have permission to access the Profile the request will fail and the response AUTHORIZATION\_PERMISSION\_DENIED will be returned.
 
@@ -147,7 +145,7 @@ GET [https://businessapi.snapchat.com/v1/public\_profiles/{profile\_id}](https:/
 
 **Example**
 
-```
+```text
 curl
     "https://businessapi.snapchat.com/v1/public_profiles/76da494b-76bc-4bbb-bb27-c5a66fb0d1ab"
     -H "Authorization: Bearer <ACCESS_TOKEN>"
@@ -155,7 +153,7 @@ curl
 
 **Response**
 
-```
+```text
 {
   "request_id": "9dcaf5ea-6132-4a72-ad1d-940d19fe4c7a",
   "request_status": "SUCCESS",
@@ -184,7 +182,7 @@ curl
 }
 ```
 
-### Get Profile ID by Auth Token[​**](#get-profile-id-by-auth-token "Copy to clipboard")
+### Get Profile ID by Auth Token
 
 This endpoint retrieves a user’s public profile given a user token.
 
@@ -196,7 +194,7 @@ GET <https://businessapi.snapchat.com/v1/public_profiles/my_profile>
 
 **Example**
 
-```
+```text
 curl
     "https://businessapi.snapchat.com/v1/public_profiles/my_profile"
     -H "Authorization: Bearer <ACCESS_TOKEN>"
@@ -204,7 +202,7 @@ curl
 
 **Response**
 
-```
+```text
 {
   "request_id": "6d5cbed2-5bc3-4279-b3b5-939c9b2ef084",
   "request_status": "SUCCESS",

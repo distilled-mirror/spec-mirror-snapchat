@@ -4,7 +4,7 @@ A *Lookalike* segment can be created from a first-party seed Customer List segme
 
 If the original seed Segment has new identfiers added to it, the *Lookalike* segment will also be updated with new users.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute           | Description                          | Required | Possible Values |
 | ------------------- | ------------------------------------ | -------- | --------------- |
@@ -15,7 +15,7 @@ If the original seed Segment has new identfiers added to it, the *Lookalike* seg
 | retention\_in\_days | # of days to retain audience members | R        | (Max 180)       |
 | source\_type        | Data source type                     | R        | LOOKALIKE       |
 
-### Creation Spec Details[​**](#creation-spec-details "Copy to clipboard")
+### Creation Spec Details
 
 | Attribute             | Description                         | Required | Possible Values                      |
 | --------------------- | ----------------------------------- | -------- | ------------------------------------ |
@@ -24,9 +24,9 @@ If the original seed Segment has new identfiers added to it, the *Lookalike* seg
 | countries             | List of ISO-2 Country Code          | R        | \["UK", "US"] OR \["US"] etc         |
 | country \[Deprecated] | ISO-2 Country Code                  | R        |                                      |
 
-## Create an Lookalike Segment[​**](#create-an-lookalike-segment "Copy to clipboard")
+## Create an Lookalike Segment
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -36,7 +36,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "57e18036000733c0f1abd670",
@@ -67,11 +67,11 @@ curl -X POST \
 
 This endpoint will create a Customer List Lookalike Segment within a specified ad account.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |

@@ -2,13 +2,13 @@
 
 The Snap App ID is a unique ID set up by an advertiser to verify ownership of their apps, the Snap App ID maps to iOS and/or Android and is used for both App Install marketing and re-engagement via the Deep Link ad format.
 
-## Setting the Snap App ID[​**](#setting-the-snap-app-id "Copy to clipboard")
+## Setting the Snap App ID
 
 The Snap App ID is set up via [Snap Business Manager](https://businesshelp.snapchat.com/s/article/snap-app-id) using the App name and the app identifiers from the iOS Apple store (numerical value) and the Google Play Store (eg "com.x.y"), if you wish to share events with an MMP you can pick the MMP within the Snap App settings.
 
 Once your Snap App ID has been set up via Snap Business Manager a Snap App entity will have been created under your Organization, it's possible to fetch this entity via an API request.
 
-### Snap App entity attributes[​**](#snap-app-entity-attributes "Copy to clipboard")
+### Snap App entity attributes
 
 | Attribute                   | Description                 | Required  | Possible Values                          |
 | --------------------------- | --------------------------- | --------- | ---------------------------------------- |
@@ -19,16 +19,16 @@ Once your Snap App ID has been set up via Snap Business Manager a Snap App entit
 | android\_app\_url           | Google Play store ID        | Read-only | eg "com.x.y"                             |
 | android\_app\_url\_verified | Android verification status | Read-only | true                                     |
 
-## Get all Snap Apps under an Organization[​**](#get-all-snap-apps-under-an-organization "Copy to clipboard")
+## Get all Snap Apps under an Organization
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e0a51098/mobile_apps?limit=200" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6005af2e00ff056460e3b8f73e0001737e616473617069736300016275696c642d34343839623532342d312d3431342d3000010142",
@@ -71,31 +71,29 @@ curl "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e
 }
 ```
 
-Show more▼
-
 This endpoint retrieves all Mobile Apps under an Organization.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/{organization_id}/mobile_apps`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description               |
 | --------------- | ------- | ------------------------- |
 | ad\_account\_id |         | Ad Account ID             |
 | limit           |         | integer, min 50, max 1000 |
 
-## Get all Snap Apps under an Ad Account[​**](#get-all-snap-apps-under-an-ad-account "Copy to clipboard")
+## Get all Snap Apps under an Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/7ebc489b-2120-47ed-95f8-3fe1b26ca997/mobile_apps" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "60abc6ea00ff0a33fdabf6a9c00001737e616473617069736300016275696c642d37356261303735372d312d3434392d3200010119",
@@ -134,30 +132,28 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/7ebc489b-2120-47ed-95f8-3fe1b26c
 }
 ```
 
-Show more▼
-
 This endpoint retrieves all Mobile Apps associated with an Ad Account.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{adaccount_id}/mobile_apps`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-## Get a specific Snap App[​**](#get-a-specific-snap-app "Copy to clipboard")
+## Get a specific Snap App
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/mobile_apps/9b5b83ec-c593-4a64-9c6d-a0eb9da0edb9" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6005afef00ff00ff53c3310c98d70001737e616473617069736300016275696c642d34343839623532342d312d3431342d3000010147",
@@ -187,11 +183,11 @@ curl "https://adsapi.snapchat.com/v1/mobile_apps/9b5b83ec-c593-4a64-9c6d-a0eb9da
 
 This endpoint retrieves a specific Mobile App.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/mobile_apps/{mobile_app_id}`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter     | Default | Description   |
 | ------------- | ------- | ------------- |

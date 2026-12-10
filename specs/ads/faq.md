@@ -1,20 +1,20 @@
 # FAQ
 
-## Setting up your app[​**](#setting-up-your-app "Copy to clipboard")
+## Setting up your app
 
-### Can I use this API without a redirect url?[​**](#can-i-use-this-api-without-a-redirect-url "Copy to clipboard")
+### Can I use this API without a redirect url?
 
 You cannot use this API without a redirect\_uri, but this part of the API is only used for authentication. part, it's fully possible for you to carry out the authentication part only once per user of the API.
 
-### How can I edit an existing redirect\_url[​**](#how-can-i-edit-an-existing-redirect_url "Copy to clipboard")
+### How can I edit an existing redirect\_url
 
 You cannot edit an existing redirect\_uri instead you will need to set up a new app with the redirect\_uri that you wish to use.
 
-### Can I use this API to make server to server requests?[​**](#can-i-use-this-api-to-make-server-to-server-requests "Copy to clipboard")
+### Can I use this API to make server to server requests?
 
 Yes, only the user authorization process of this API requires you to use a client (browser), this is needed in order to obtain the tokens that makes it possible to query the API (Access token and Refresh token). Once you have these two tokens, you can use them alongside your API client specific details in order to query the API in a server to server fashion.
 
-### What should the redirect url be? Do you have any rules around it?[​**](#what-should-the-redirect-url-be-do-you-have-any-rules-around-it "Copy to clipboard")
+### What should the redirect url be? Do you have any rules around it?
 
 The redirect URL should be a SSL hosted URL you control, or that you can set up. The purpose of the URL is to pass the code parameter which you will need in order to set up your first access token and refresh token.
 
@@ -29,24 +29,24 @@ After successful authentication the code parameter will be attached on the end o
 
 A step-by-step instruction for the full Authentication process can be found here: [Authentication Guide](/marketing-api/Ads-API/authentication.md)
 
-### I can't see OAuth apps section in Business Manager\*[​**](#i-cant-see-oauth-apps-section-in-business-manager "Copy to clipboard")
+### I can't see OAuth apps section in Business Manager\*
 
 * The user account which you are logged into needs to be an Organization admin
 * The URL where the Oauth App Dashboard can be found on the following URL where YOUR\_ORGANIZATION\_ID needs to be replaced with your Organization ID: `https://business.snapchat.com/YOUR_ORGANIZATION_ID/settings/business-details`
 
-## User Permissions and OAuth[​**](#user-permissions-and-oauth "Copy to clipboard")
+## User Permissions and OAuth
 
-### When does the Access token and the Refresh token expire?[​**](#when-does-the-access-token-and-the-refresh-token-expire "Copy to clipboard")
+### When does the Access token and the Refresh token expire?
 
 The refresh token does not expire, but will cease to function if the user it is tied to has their access removed.
 
 The access token has an attribute `expires_in` which specifies the duration in seconds, a new access token will be valid for 3600 seconds = 60 minutes.
 
-### Do I need to generate a new access token if my user gets added to a new Organization/Ad Accounts?[​**](#do-i-need-to-generate-a-new-access-token-if-my-user-gets-added-to-a-new-organizationad-accounts "Copy to clipboard")
+### Do I need to generate a new access token if my user gets added to a new Organization/Ad Accounts?
 
 No, the access token is specific to the Snapchat account used, so if ad accounts are added or removed, it is reflected without the need to generate new tokens. However if you are added to a new Organization you will need to accept the invitation in the Welcome email.
 
-### We previously had access to the Ads API but lost access after the user who set it up left[​**](#we-previously-had-access-to-the-ads-api-but-lost-access-after-the-user-who-set-it-up-left "Copy to clipboard")
+### We previously had access to the Ads API but lost access after the user who set it up left
 
 It’s possible that the employee used their own account when setting up the Access and Refresh token. If this is the case you need to generate new tokens, for a user account which you need to maintain and store the details for so that they do not get lost if an employee leaves your company.
 
@@ -58,7 +58,7 @@ It’s possible that the employee used their own account when setting up the Acc
 
 * Note that if you use the Organisation Admin role for the new Snapchat account this role comes with powerful permissions as it can Create/Edit/Delete entities in any of the Ad accounts under the org.
 
-### How do I revoke access for an App?[​**](#how-do-i-revoke-access-for-an-app "Copy to clipboard")
+### How do I revoke access for an App?
 
 You need to log in to the Snapchat account which has authorised the OAuth App access in order to revoke the access for that App.
 
@@ -68,9 +68,9 @@ You need to log in to the Snapchat account which has authorised the OAuth App ac
 4. The page will show you a list of all Applications that has been authorised to use your Ads API permissions on your behalf.
 5. Delete the app in question from the list.
 
-## Making API requests and interpreting responses[​**](#making-api-requests-and-interpreting-responses "Copy to clipboard")
+## Making API requests and interpreting responses
 
-### Can I use the Python requests library[​**](#can-i-use-the-python-requests-library "Copy to clipboard")
+### Can I use the Python requests library
 
 Yes, however when using the Python requests library to [upload Media files](/marketing-api/Ads-API/media.md) you need to remove one of the headers.
 
@@ -78,11 +78,11 @@ When using the Python requests library to upload files you should **not** includ
 
 When setting the headers in requests this should be sufficient:<br />`headers = {'Authorization': 'Bearer ACCESS_TOKEN'}`
 
-### Is the updated\_at attribute on Ad level affected by Ad Review?[​**](#is-the-updated_at-attribute-on-ad-level-affected-by-ad-review "Copy to clipboard")
+### Is the updated\_at attribute on Ad level affected by Ad Review?
 
 Yes it is, the **updated\_at** attribute is updated when the review status of the Ad changes.
 
-### When requesting an entity I get the error message "Resource can not be found - error\_code: E3003" what does it mean?[​**](#when-requesting-an-entity-i-get-the-error-message-resource-can-not-be-found---error_code-e3003-what-does-it-mean "Copy to clipboard")
+### When requesting an entity I get the error message "Resource can not be found - error\_code: E3003" what does it mean?
 
 This type of error message (E3003) shows up in two different situations:
 
@@ -101,7 +101,7 @@ To check if the entity has been deleted you can use the Audit logs for the entit
 
 > This response means you do not have permission to access the Audit logs for the given entity
 
-```
+```json
 {
   "request_status": "ERROR",
   "request_id": "UNIQUE_ID",
@@ -115,7 +115,7 @@ To check if the entity has been deleted you can use the Audit logs for the entit
 
 > This response means the entity ID is incorrect, there has never been an entity with this ID
 
-```
+```json
 {
   "request_status": "ERROR",
   "request_id": "UNIQUE_ID",
@@ -139,9 +139,9 @@ If the user doesn’t have access to the Ad Account they are attempting to acces
 
 If the user in question has access to the Ad Account already, but has got incorrect permissions, you can [amend their Role](https://businesshelp.snapchat.com/en-US/article/roles-permissions) to match the permissions they need to carry out the intended task.
 
-## Fetching Reporting via the API[​**](#fetching-reporting-via-the-api "Copy to clipboard")
+## Fetching Reporting via the API
 
-### What Role do I need to fetch Campaign reporting from an Ad Account?[​**](#what-role-do-i-need-to-fetch-campaign-reporting-from-an-ad-account "Copy to clipboard")
+### What Role do I need to fetch Campaign reporting from an Ad Account?
 
 * The user in question needs to be a *Member* of the Organization where the Ad Account lives, this also means they have to accept the invitation which is sent to the Member *email*
 * The user also needs to be a *Member* of the Ad Account
@@ -149,11 +149,11 @@ If the user in question has access to the Ad Account already, but has got incorr
 
 This can be managed by using the API for [Members](/marketing-api/Ads-API/members.md) and [Roles](/marketing-api/Ads-API/roles.md), or it can be handled within [Snap Business Manager](https://businesshelp.snapchat.com/en-US/a/manage-members) where the role is referred to as *Data Manager*.
 
-### Is there a way to get dummy data from the API whilst developing my reporting App?[​**](#is-there-a-way-to-get-dummy-data-from-the-api-whilst-developing-my-reporting-app "Copy to clipboard")
+### Is there a way to get dummy data from the API whilst developing my reporting App?
 
 Yes, you can get dummy data if you add **test=true** to any reporting API request, that will return dummy data.
 
-### My daily reporting job has started failing.[​**](#my-daily-reporting-job-has-started-failing "Copy to clipboard")
+### My daily reporting job has started failing.
 
 If your reporting was working, and then suddenly started failing, there is a possibility that daylight savings are the cause of this.
 
@@ -167,7 +167,7 @@ In the situation that you request a report where the start\_time is in a period 
 
 You should take daylight savings into account for your application when structuring reporting requests.
 
-### How do metrics in the Snap Ads Manager map to fields in the Snap Marketing API?[​**](#how-do-metrics-in-the-snap-ads-manager-map-to-fields-in-the-snap-marketing-api "Copy to clipboard")
+### How do metrics in the Snap Ads Manager map to fields in the Snap Marketing API?
 
 The following table shows how some of the common metrics in the Snap Ads Manager translate to fields in the Marketing API. *Calculated Metrics* in the Snap Ads Manager do not directly map to fields in the Marketing API. A description of how these metrics are calculated in the Ad Manager can be found in the Notes column.
 

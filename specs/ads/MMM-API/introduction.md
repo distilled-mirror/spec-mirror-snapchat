@@ -2,11 +2,9 @@
 
 The Marketing Mix Modeling (MMM) API is a read-only, asynchronous reporting API for any org Snap has enabled for MMM API access. It's built primarily for MMM measurement vendors, giving them a standardized, automated feed of Snap campaign performance data, replacing fragmented workarounds like Ads Manager CSV exports, shared user tokens, or managed offline extracts.
 
-Source of truth
+> **Note:** The MMM API reads from the same pipeline that powers Ads Manager. Numbers reconcile with what advertisers see in the UI.
 
-The MMM API reads from the same pipeline that powers Ads Manager. Numbers reconcile with what advertisers see in the UI.
-
-## Who it's for[​**](#who-its-for "Copy to clipboard")
+## Who it's for
 
 The MMM API is for any org Snap has enabled for MMM API access, most commonly MMM measurement vendors who need Snap delivery and spend data to feed into a marketing mix model. It is **not** for:
 
@@ -14,7 +12,7 @@ The MMM API is for any org Snap has enabled for MMM API access, most commonly MM
 * General performance reporting: use the Ads API's [Measurement](/marketing-api/Ads-API/measurement.md) endpoints instead
 * Any workflow that requires write access to an advertiser's account
 
-## How it differs from the Ads API[​**](#how-it-differs-from-the-ads-api "Copy to clipboard")
+## How it differs from the Ads API
 
 |             | Ads API                                | MMM API                                                                |
 | ----------- | -------------------------------------- | ---------------------------------------------------------------------- |
@@ -23,7 +21,7 @@ The MMM API is for any org Snap has enabled for MMM API access, most commonly MM
 | Output      | Many endpoints, real-time queries      | One async report request → CSV/JSON download                           |
 | Audience    | Advertisers, agencies, tool builders   | Any org enabled for MMM API access (typically MMM measurement vendors) |
 
-## Access model[​**](#access-model "Copy to clipboard")
+## Access model
 
 Getting data out of the MMM API requires three things to all be true at once:
 
@@ -33,7 +31,7 @@ Getting data out of the MMM API requires three things to all be true at once:
 
 If any one of these is missing, the API returns an error rather than partial data. See [Troubleshooting](/marketing-api/Ads-API/MMM-API/troubleshooting.md) for the exact status codes.
 
-## Next steps[​**](#next-steps "Copy to clipboard")
+## Next steps
 
 | If you want to...                                         | Start here                                                                                     |
 | --------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |

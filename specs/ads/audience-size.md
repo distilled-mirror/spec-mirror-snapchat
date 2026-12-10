@@ -2,9 +2,9 @@
 
 The *Audience Size* API returns an estimated range of potential reach for a given targeting spec.
 
-## By Ad Squad Spec[​**](#by-ad-squad-spec "Copy to clipboard")
+## By Ad Squad Spec
 
-```
+```shell
  curl -X POST \
    -H "Content-Type: application/json" \
    -d '{"name": "App Install, United States, All Genders, 13-24", "status": "ACTIVE", "type": "SNAP_ADS", "targeting": {"geos": [{"country_code": "us"}],"demographics": [{"age_groups": ["13-17","18-20","21-24"]}]}, "placement": "CONTENT", "bid_micro": 6000000, "auto_bid": false, "daily_budget_micro": 50000000, "delivery_constraint": "DAILY_BUDGET", "optimization_goal": "APP_INSTALLS", "included_content_types": ["SCIENCE_TECHNOLOGY"]}' \
@@ -14,7 +14,7 @@ The *Audience Size* API returns an estimated range of potential reach for a give
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5848847200ff049b9c18549b500001737e616473617069736300016275696c642d39323764616530622d312d32372d3300010124",
@@ -25,21 +25,21 @@ The *Audience Size* API returns an estimated range of potential reach for a give
 }
 ```
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/audience_size_v2`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description   |
 | --------------- | ------------- |
 | ad\_account\_id | Ad Account ID |
 
-## By Ad Squad ID[​**](#by-ad-squad-id "Copy to clipboard")
+## By Ad Squad ID
 
 Using the `audience_size` endpoint for getting the audience size is currently supported but will be deprecated in the future. Please update your calls to use `audience_size_v2`
 
-```
+```shell
 curl -X GET
   -H "Content-Type: application/json"  \
   -H "Authorization: Bearer meowmeowmeow" \
@@ -48,7 +48,7 @@ curl -X GET
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "58474ee700ff017f0381aeb1a90001737e616473617069736300016275696c642d32356261313161372d312d32372d3100010120",
@@ -62,21 +62,21 @@ curl -X GET
 
 This endpoint retrieves the estimated audience size for a specific ad squad.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adsquads/{ad_squad_id}/audience_size_v2`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter     | Description |
 | ------------- | ----------- |
 | ad\_squad\_id | Ad squad ID |
 
-## By Targeting Spec[​**](#by-targeting-spec "Copy to clipboard")
+## By Targeting Spec
 
 This method of getting the audience size is currently supported but will be deprecated in the future. Please update your calls to use `audience_size_v2` using Ad Squad ID or Ad Squad Spec
 
-```
+```shell
  curl -X POST \
    -H "Content-Type: application/json" \
    -d '{"geos":[{"country_code": "us"}], "demographics": [{"age_groups": ["21-24"]}]}' \
@@ -86,7 +86,7 @@ This method of getting the audience size is currently supported but will be depr
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5848847200ff049b9c18549b500001737e616473617069736300016275696c642d39323764616530622d312d32372d3300010124",
@@ -99,11 +99,11 @@ This method of getting the audience size is currently supported but will be depr
 
 This endpoint retrieves the estimated audience size for a specific targeting spec, whether or not the targeting is in use by an ad squad.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/<ID>/audience_size`
 
-### URL Parameters[​**](#url-parameters-2 "Copy to clipboard")
+### URL Parameters
 
 | Parameter | Description              |
 | --------- | ------------------------ |

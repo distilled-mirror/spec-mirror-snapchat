@@ -2,31 +2,31 @@
 
 Dynamic ads power automated, personalized ad experiences based off of a set of predefined product catalogs.
 
-## Overview[​**](#overview "Copy to clipboard")
+## Overview
 
 Setting up Dynamic Product Ads allows us to help you generate ads automatically based on a live product catalog. This let's you advertise products at scale by removing the requirement of manual ad creation.
 
 To create Dynamic Product Ads we must first setup and configure entities with specific fields.
 
-### Setup[​**](#setup "Copy to clipboard")
+### Setup
 
-#### A. Setup Product Catalog & Feed[​**](#a-setup-product-catalog--feed "Copy to clipboard")
+#### A. Setup Product Catalog & Feed
 
 1. Create a [Product Catalog](#product-catalog) for your Organization.
 2. Create a [Product Feed](#product-feed) under this catalog, providing the URL to your product data file (e.g., CSV, XML) and a schedule for Snap to fetch it.
 
-Your feed file must contain all required product attributes (ID, title, image link, price, etc.). Click [here](https://businesshelp.snapchat.com/s/article/product-catalog-specs?language=en_US) for more details.
+> **Warning:** Your feed file must contain all required product attributes (ID, title, image link, price, etc.). Click [here](https://businesshelp.snapchat.com/s/article/product-catalog-specs?language=en_US) for more details.
 
-#### B. Feed Upload & Processing[​**](#b-feed-upload--processing "Copy to clipboard")
+#### B. Feed Upload & Processing
 
 1. Snap systems will fetch your product feed based on the prescribed [feed schedule](#schedule-attributes).
 2. The products from your feed are processed and ingested into your Product Catalog. You can monitor the status and summary of these [uploads](#feed-upload).
 
-#### C. Create Product Sets (Optional)[​**](#c-create-product-sets-optional "Copy to clipboard")
+#### C. Create Product Sets (Optional)
 
 1. Define [Product Sets](#product-set) within your catalog using filters to group relevant products for different ad strategies (e.g., "Best Sellers," "New Arrivals," "Items on Sale")
 
-#### D. Create a DPA Campaign[​**](#d-create-a-dpa-campaign "Copy to clipboard")
+#### D. Create a DPA Campaign
 
 1. Create a [Campaign](/marketing-api/Ads-API/campaigns.md)
 2. Set the appropriate objective: \_ `objective_v2_type: SALES` [for version 2](/marketing-api/Ads-API/campaigns.md#:~:text=SALES)
@@ -36,28 +36,28 @@ Your feed file must contain all required product attributes (ID, title, image li
    recommended \_ `objective: CATALOG_SALES` [for legacy](/marketing-api/Ads-API/campaigns.md#:~:text=CATALOG_SALES)
 3. Associate the catalog: \* set `product_properties` to point to the `catalog5_id` as illustrated [here](#create-the-campaign)
 
-#### E. Create a DPA Ad Squad[​**](#e-create-a-dpa-ad-squad "Copy to clipboard")
+#### E. Create a DPA Ad Squad
 
 1. Create an Ad Squad [set for DPA](#create-the-ad-squad) under the Campaign from the previous step.
 2. FACT CHECK - Similar to the Campaign entity, the Ad Squad entity requires the `product_properties` field but expects a `product_set_id` from which this Ad Squad's ads will dynamically pull products
 3. [Setup](#product_audiences) `targeting`, including `product_audiences` for retargeting users who interacted with items from this (or another) product set.
 4. Define `pixel_id` or `event_sources` for tracking
 
-#### F. Create a Dynamic Template (if not using a default)[​**](#f-create-a-dynamic-template-if-not-using-a-default "Copy to clipboard")
+#### F. Create a Dynamic Template (if not using a default)
 
 1. Design how your product information will be displayed in the ad using [Dynamic Templates](#dynamic-templates). This involves specifying layouts, text fields (e.g., title, price), colors, and overlays.
 
-#### G. Create a DPA Creative[​**](#g-create-a-dpa-creative "Copy to clipboard")
+#### G. Create a DPA Creative
 
 1. Create a [Creative](#create-a-creative) with `render_type: DYNAMIC`
 2. In `dynamic_render_properties`, provide the `dynamic_template_id` and the same `product_set_id` that you used in the **Ad Squad**.
 
-#### H. Create the Ad[​**](#h-create-the-ad "Copy to clipboard")
+#### H. Create the Ad
 
 1. Create an [Ad](#create-the-ad) entity, linking your DPA **Creative** to your DPA `Ad Squad`
 2. Set the **Ad** `render_type` to `DYNAMIC`.
 
-### Conclusion[​**](#conclusion "Copy to clipboard")
+### Conclusion
 
 When this ad is served, Snap's Ad system dynamically selects products from the Product Set specified in the Ad Squad and Creative. It then uses the Dynamic Template to arrange the product information (title, image, price, etc. from your feed) into the visual ad that the user sees. This allows for highly personalized and relevant ads without manually creating an ad for each product.
 
@@ -65,11 +65,11 @@ The process for [Dynamic Collection Ads](/marketing-api/Ads-API/dynamic-collecti
 
 This interconnected system allows you to automate the creation and delivery of personalized product ads at scale by leveraging existing or new product feeds.
 
-## Product Catalog[​**](#product-catalog "Copy to clipboard")
+## Product Catalog
 
 A detailed spec of the Catalog and available file formats can be found in the following [article](https://businesshelp.snapchat.com/en-US/article/catalog-format), the current item limit of a Product Catalog is 10 million items. The permission `Organization Admin` is required to create, update or delete a Product Catalog.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                 | Description                                                                   | Required  | Possible Values                                                                                                                           |
 | ------------------------- | ----------------------------------------------------------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
@@ -80,15 +80,15 @@ A detailed spec of the Catalog and available file formats can be found in the fo
 | default\_product\_set\_id | Default product set that includes all the products in the catalog             | Read-only |                                                                                                                                           |
 | event\_sources            | List of Pixel IDs and/or the Snap App IDs that reports events for the Catalog | O         | \[ {"id": "aa1a11aa-a111-1a11-1a1a-a1aa1aa1aaa","type": "MOBILE\_APP"}, {"id": "2bbb22b2-b22bb-2bb2-22b2-222b22b222bb","type": "PIXEL"} ] |
 
-### API Limits[​**](#api-limits "Copy to clipboard")
+### API Limits
 
 * Max # of catalogs per organization: 200
 * Max # of catalogs per batch: 10
 * Catalog name length: 1-375
 
-## Create a Catalog[​**](#create-a-catalog "Copy to clipboard")
+## Create a Catalog
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -98,7 +98,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f73b68a00ff0e59830e4d95c80001737e616473617069736300016275696c642d63326234383933652d312d3338392d3000010129",
@@ -131,19 +131,19 @@ curl -X POST \
 
 This creates a Catalog under the organization
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/organizations/{organization_id}/catalogs`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Update a Catalog[​**](#update-a-catalog "Copy to clipboard")
+## Update a Catalog
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -153,7 +153,7 @@ curl -X PUT \
 
 > The above request updates the name of the Catalog and adds an additional PIXEL to the event\_sources, it returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f73cddc00ff0167a5aa92d5900001737e616473617069736300016275696c642d63326234383933652d312d3338392d300001012c",
@@ -188,32 +188,30 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
 This request updates the specified Catalog.
 
 IMPORTANT! The API expects the entire object when updating any fields. Omitting attributes that have default values will reset those attributes to the default.
 
-### Attributes that can be updated[​**](#attributes-that-can-be-updated "Copy to clipboard")
+### Attributes that can be updated
 
 | Attribute      | Description                                                               | Required | Possible Values                                                                                                                        |
 | -------------- | ------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | name           | End time                                                                  | R        |                                                                                                                                        |
 | event\_sources | The Pixel IDs and/or the Snap App IDs that reports events for the Catalog | O        | {"id": "aa1a11aa-a111-1a11-1a1a-a1aa1aa1aaa","type": "MOBILE\_APP"}, {"id": "2bbb22b2-b22bb-2bb2-22b2-222b22b222bb","type": "PIXEL"} ] |
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/organizations/{organization_id}/catalogs`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Get All Catalogs[​**](#get-all-catalogs "Copy to clipboard")
+## Get All Catalogs
 
-```
+```shell
 curl
 "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e0a51058/catalogs?limit=100" \
   -H "Authorization: Bearer meowmeowmeow"
@@ -221,7 +219,7 @@ curl
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5d6f282800ff099634a02909d20001737e7465616d6b6f363139000161646d616e616765722d6170693a6275696c642d36373633363336342d312d3238352d300001014e",
@@ -273,23 +271,21 @@ curl
 }
 ```
 
-Show more▼
-
 This request will retrieve a list of all the catalogs within an organization
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/{organization_id}/catalogs`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Get a specific Catalog[​**](#get-a-specific-catalog "Copy to clipboard")
+## Get a specific Catalog
 
-```
+```shell
 curl
 "https://adsapi.snapchat.com/v1/catalogs/0e854f6a-523a-4f9e-8b82-5a9071e023a6" \
   -H "Authorization: Bearer meowmeowmeow"
@@ -297,7 +293,7 @@ curl
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f7ef67500ff053956b806c94a0001737e616473617069736300016275696c642d31663731616139352d312d3339312d3100010118",
@@ -326,26 +322,26 @@ curl
 
 This request retrieves a specific Catalog.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/catalogs/{catalog_id}`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | catalog\_id |         | Catalog ID  |
 
-## Delete a Catalog[​**](#delete-a-catalog "Copy to clipboard")
+## Delete a Catalog
 
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/catalogs/bbe607b2-03ab-4387-9cb6-0cc6c2cc4b44" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f74cc3a00ff02642c414049a30001737e616473617069736300016275696c642d63326234383933652d312d3338392d300001010f",
@@ -355,17 +351,17 @@ curl -X DELETE "https://adsapi.snapchat.com/v1/catalogs/bbe607b2-03ab-4387-9cb6-
 
 This request deletes a specific Catalog.
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/catalogs/{catalog_id}`
 
-### Parameters[​**](#parameters-4 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | catalog\_id |         | Catalog ID  |
 
-### ERRORS[​**](#errors "Copy to clipboard")
+### ERRORS
 
 | Error                                                    | Cause                                                                       |
 | -------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -376,11 +372,11 @@ This request deletes a specific Catalog.
 | NOT\_FOUND                                               | Thrown when catalog is not found                                            |
 | FORBIDDEN                                                | Thrown when catalog cannot be accessed by this user                         |
 
-## Product Feed[​**](#product-feed "Copy to clipboard")
+## Product Feed
 
 The relationship between a Catalog and a Product feed is currently 1:1, there can only ever be one Product Feed under a Catalog.
 
-### Product Feed attributes[​**](#product-feed-attributes "Copy to clipboard")
+### Product Feed attributes
 
 | Attribute         | Description                                                                                                                  | Required | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
 | ----------------- | ---------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -394,7 +390,7 @@ The relationship between a Catalog and a Product feed is currently 1:1, there ca
 
 > Sample schedule #1 - This schedule is set to fetch a non-password protected feed 15 minutes past every hour given the America/Los\_Angeles timezone
 
-```
+```json
 "schedule": {
     "interval_type": "HOURLY",
     "timezone": "America/Los_Angeles",
@@ -405,7 +401,7 @@ The relationship between a Catalog and a Product feed is currently 1:1, there ca
 
 > Sample schedule #2 - This schedule is set to fetch a non-password protected every Tuesday at 6 am given the Europe/Berlin timezone, since minute is left out it defaults to 0
 
-```
+```json
 "schedule": {
     "interval_type": "WEEKLY",
     "timezone": "Europe/Berlin",
@@ -417,7 +413,7 @@ The relationship between a Catalog and a Product feed is currently 1:1, there ca
 
 > Sample schedule #3 - This schedule is set to fetch a password protected FTP hosted feed on the 10th day of every month at 6:30 AM given the Europe/London timezone
 
-```
+```json
 "schedule": {
     "interval_type": "MONTHLY",
     "timezone": "Europe/London",
@@ -430,7 +426,7 @@ The relationship between a Catalog and a Product feed is currently 1:1, there ca
 }
 ```
 
-### Schedule attributes[​**](#schedule-attributes "Copy to clipboard")
+### Schedule attributes
 
 The schedule attribute allows you to define how often Snap should fetch your Product Feed, the attributes you can use vary depending on the interval type that you pick.
 
@@ -447,7 +443,7 @@ The schedule attribute allows you to define how often Snap should fetch your Pro
 | hour               | Represents the hour setting                                                                  | See below table                         | 00-23                                                          |
 | minute             | Represents the minute setting                                                                | See below table                         | 00-59                                                          |
 
-### interval\_type required values[​**](#interval_type-required-values "Copy to clipboard")
+### interval\_type required values
 
 Different interval settings require different attributes, this table outlines which attributes that can be included.
 
@@ -458,25 +454,25 @@ Different interval settings require different attributes, this table outlines wh
 | DAILY          | -              | -             | R    | R      | O               | 1-31 , specifies the number of days in between each fetch  |
 | HOURLY         | -              | -             | -    | R      | O               | 1-23 , specifies the number of hours in between each fetch |
 
-## Create a Product Feed[​**](#create-a-product-feed "Copy to clipboard")
+## Create a Product Feed
 
 This request creates a Product Feed, it allows for the option to specify a schedule and URL for retrieving an updated Product Feed.
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/product_feeds`
 
-### Parameters[​**](#parameters-5 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | feed\_id  |         | Feed ID     |
 
-## Example 1 - Creating a PRIMARY Product Feed[​**](#example-1---creating-a-primary-product-feed "Copy to clipboard")
+## Example 1 - Creating a PRIMARY Product Feed
 
 Setting up a PRIMARY feed with a scheduile
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -486,7 +482,7 @@ curl -X POST \
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f74db4600ff0d85ee173e68b30001737e616473617069736300016275696c642d63326234383933652d312d3338392d3000010149",
@@ -513,11 +509,11 @@ curl -X POST \
 }
 ```
 
-## Example 2 - Creating a SUPPLEMENTAL Product Feed[​**](#example-2---creating-a-supplemental-product-feed "Copy to clipboard")
+## Example 2 - Creating a SUPPLEMENTAL Product Feed
 
 Setting up a Supplemental feed with a schedule, the request uses the Product Feed ID of the Product Feed created in example 1; 63397464-b02e-4da5-93d7-fc00e4ac9a5b , setting this as the value of the parent\_feed\_id.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -528,7 +524,7 @@ curl -X POST \
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "8501b552-e7b2-4a19-8efa-8a6f4d6eade7",
@@ -559,21 +555,21 @@ curl -X POST \
 }
 ```
 
-## Update a Product Feed[​**](#update-a-product-feed "Copy to clipboard")
+## Update a Product Feed
 
 This request updates a specific Product Feed.
 
-### HTTP Request[​**](#http-request-6 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/product_feeds`
 
-### Parameters[​**](#parameters-6 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | feed\_id  |         | Feed ID     |
 
-```
+```shell
 curl -X PUT \
   -d '{"product_feeds":[{"id":"b5139779-d001-4f12-ae33-d86a2faf05a6","catalog_id":"79ae292e-7ec7-4ed7-a0c4-7567731e9c78","name":"Badger Burrow supplies","default_currency":"GBP","status":"ACTIVE","schedule":{"url":"ftp://93.184.216.34/timber_product_feed.csv","username":"H0neyBadger","password":"BeezAreCool99","interval_type":"HOURLY","interval_count":"4","timezone":"PST","hour":"12","minute":"30"}}]}' \
   -H "Content-Type: application/json" \
@@ -583,7 +579,7 @@ curl -X PUT \
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f74bfb500ff05f08282c21d6d0001737e616473617069736300016275696c642d63326234383933652d312d3338392d300001012e",
@@ -610,21 +606,21 @@ curl -X PUT \
 }
 ```
 
-## Get all Product Feeds[​**](#get-all-product-feeds "Copy to clipboard")
+## Get all Product Feeds
 
 This request lists all Product Feeds under the Catalog, at the moment there can only be one Product Feed under the catalog.
 
-### HTTP Request[​**](#http-request-7 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/product_feeds`
 
-### Parameters[​**](#parameters-7 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | feed\_id  |         | Feed ID     |
 
-```
+```shell
 curl
 "https://adsapi.snapchat.com/v1/catalogs/19bc3acf-20ce-444f-9829-c3e635ead3a9/product_feeds" \
   -H "Authorization: Bearer meowmeowmeow"
@@ -632,7 +628,7 @@ curl
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f74d7e000ff0ec7804b0e6f540001737e616473617069736300016275696c642d63326234383933652d312d3338392d3000010105",
@@ -660,21 +656,21 @@ curl
 }
 ```
 
-## Get a specific Product Feed[​**](#get-a-specific-product-feed "Copy to clipboard")
+## Get a specific Product Feed
 
 This request returns a specific Product Feed based on the Product Feed id.
 
-### HTTP Request[​**](#http-request-8 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/product_feeds/{product_feed_id}`
 
-### Parameters[​**](#parameters-8 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | feed\_id  |         | Feed ID     |
 
-```
+```shell
 curl
 "https://adsapi.snapchat.com/v1/product_feeds/b5139779-d001-4f12-ae33-d86a2faf05a9" \
   -H "Authorization: Bearer meowmeowmeow"
@@ -682,7 +678,7 @@ curl
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f74d7f300ff025b1dcfd518760001737e616473617069736300016275696c642d63326234383933652d312d3338392d3000010136",
@@ -709,28 +705,28 @@ curl
 }
 ```
 
-## Delete a Product Feed[​**](#delete-a-product-feed "Copy to clipboard")
+## Delete a Product Feed
 
 This request deletes a specific Product Feed.
 
-### HTTP Request[​**](#http-request-9 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/product_feeds/{product_feed_id}`
 
-### Parameters[​**](#parameters-9 "Copy to clipboard")
+### Parameters
 
 | Parameter         | Default | Description |
 | ----------------- | ------- | ----------- |
 | product\_feed\_id |         | Feed ID     |
 
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/product_feeds/ab2ac629-b218-4699-9e19-6946d17faaa3" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f74d24400ff06f46ef9a8b6c00001737e616473617069736300016275696c642d63326234383933652d312d3338392d3000010155",
@@ -738,13 +734,13 @@ curl -X DELETE "https://adsapi.snapchat.com/v1/product_feeds/ab2ac629-b218-4699-
 }
 ```
 
-## Feed Upload[​**](#feed-upload "Copy to clipboard")
+## Feed Upload
 
 A Feed Upload is an individual upload of new data to the Product feed, when using the Product Feed **schedule** attribute the Feed Uploads are created automatically by the API at the set timings as specified by the **schedule** setting.
 
 It's possible to create a Feed Upload without using the **schedule** attribute, this is suitable for feeds that remain largely static and only need to be updated occasionally. Such an upload is referred to as a one time upload, one time uploads can only happen in product feeds where there is no **schedule** attribute defined.
 
-### Feed Upload attributes[​**](#feed-upload-attributes "Copy to clipboard")
+### Feed Upload attributes
 
 | Attribute    | Description                                                                                                                                                                                                                                                                     | Required                                | Possible Values                                      |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------- |
@@ -757,7 +753,7 @@ It's possible to create a Feed Upload without using the **schedule** attribute, 
 | status       | Indicates the current status of the upload                                                                                                                                                                                                                                      | Read only                               | INITIALIZED, FETCHING, PROCESSING, COMPLETE, ERRORED |
 | summary      | A summary of the items affected by the upload including errors and recommendations                                                                                                                                                                                              | Read only                               |                                                      |
 
-### Feed Upload Status[​**](#feed-upload-status "Copy to clipboard")
+### Feed Upload Status
 
 | Status attribute | Description                                                                               |
 | ---------------- | ----------------------------------------------------------------------------------------- |
@@ -767,7 +763,7 @@ It's possible to create a Feed Upload without using the **schedule** attribute, 
 | COMPLETE         | The file was downloaded and the catalog was updated                                       |
 | ERRORED          | All products in the upload failed because of a problem with the download or with the file |
 
-### Feed Upload Summary[​**](#feed-upload-summary "Copy to clipboard")
+### Feed Upload Summary
 
 | Summary attribute     | Description                                      | Possible Values                |
 | --------------------- | ------------------------------------------------ | ------------------------------ |
@@ -778,7 +774,7 @@ It's possible to create a Feed Upload without using the **schedule** attribute, 
 | items\_with\_warnings | Number of items that have a warning              |                                |
 | issues\_summary       | Summary of all errors and recommendations        | see errors and recommendations |
 
-### Errors and Recommendations[​**](#errors-and-recommendations "Copy to clipboard")
+### Errors and Recommendations
 
 | Recommendation                                         | Description                                                       |
 | ------------------------------------------------------ | ----------------------------------------------------------------- |
@@ -846,21 +842,21 @@ It's possible to create a Feed Upload without using the **schedule** attribute, 
 | CAT\_FEED\_FILE\_SIZE\_TOO\_LARGE                                                  | The file is above the 14 gb file size for product feeds             |
 | CAT\_FEED\_FILE\_NO\_DATA                                                          | File containing feed is empty or cannot be fully parsed             |
 
-## Get all Feed Uploads[​**](#get-all-feed-uploads "Copy to clipboard")
+## Get all Feed Uploads
 
 This request lists the 200 latest Feed Uploads for the Product feed in order of creation.
 
-### HTTP Request[​**](#http-request-10 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/product_feeds/{product_feed_id}/feed_uploads`
 
-### Parameters[​**](#parameters-10 "Copy to clipboard")
+### Parameters
 
 | Parameter         | Default | Description |
 | ----------------- | ------- | ----------- |
 | product\_feed\_id |         | Feed ID     |
 
-```
+```shell
 curl
 "https://adsapi.snapchat.com/v1/product_feeds/c03a1fd9-97f2-4f87-a1c2-7696a8d6bde8/feed_uploads" \
   -H "Authorization: Bearer meowmeowmeow"
@@ -868,7 +864,7 @@ curl
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f7e5a1b00ff0d38ed96d3af7c0001737e616473617069736300016275696c642d31663731616139352d312d3339312d3100010105",
@@ -936,9 +932,7 @@ curl
 }
 ```
 
-Show more▼
-
-## Create a Feed Upload[​**](#create-a-feed-upload "Copy to clipboard")
+## Create a Feed Upload
 
 The Create Feed upload request is used to create a one off Feed Upload for a Product Feed where the schedule attribute has not been defined, this is also sometimes referred to as an "on-demand" upload or one-time upload.
 
@@ -947,7 +941,7 @@ When using the `update_type` UPSERT option it's possible to delete items from th
 1. Create a Product Feed without the **schedule** attribute.
 2. Create a Feed Upload specifying **url** and **update\_type**, if the url is password protected **username** and **password** are required.
 
-### Body[​**](#body "Copy to clipboard")
+### Body
 
 | Attribute    | Description                                                                                                                                                                                                                                                                     | Required                                | Possible Values |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | --------------- |
@@ -958,19 +952,19 @@ When using the `update_type` UPSERT option it's possible to delete items from th
 
 This API request cannot be used to create a Feed Upload for a Product Feed that contains the **schedule** attribute.
 
-### HTTP Request[​**](#http-request-11 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/product_feeds/{product_feed_id}/feed_uploads`
 
-### Parameters[​**](#parameters-11 "Copy to clipboard")
+### Parameters
 
 | Parameter         | Default | Description |
 | ----------------- | ------- | ----------- |
 | product\_feed\_id |         | Feed ID     |
 
-### Example 1 - Feed upload using `update_type` REPLACE[​**](#example-1---feed-upload-using-update_type-replace "Copy to clipboard")
+### Example 1 - Feed upload using `update_type` REPLACE
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -980,7 +974,7 @@ curl -X POST \
 
 > The above request creates a Product Feed without the **scheduling** attribute, a prerequisite for creating a Feed Upload:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f7e532800ff070665a0c9d0a00001737e616473617069736300016275696c642d31663731616139352d312d3339312d310001010b",
@@ -1000,7 +994,7 @@ curl -X POST \
 }
 ```
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -1010,7 +1004,7 @@ curl -X POST \
 
 > The above request creates a one time upload of the designated file to the Product feed, the **update\_type** REPLACE value stipulates all items in the current feed will be replaced by the items in the new file:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f7db87900ff0627f67519a13a0001737e616473617069736300016275696c642d31663731616139352d312d3339312d3100010121",
@@ -1034,9 +1028,9 @@ curl -X POST \
 }
 ```
 
-### Example 2 - Feed upload using `update_type` UPSERT with deletion[​**](#example-2---feed-upload-using-update_type-upsert-with-deletion "Copy to clipboard")
+### Example 2 - Feed upload using `update_type` UPSERT with deletion
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -1046,7 +1040,7 @@ curl -X POST \
 
 > The above request creates a one time upload of the designated file to the Product feed, the **update\_type** UPSERT value stipulates all new items in the uploaded feed will be added, items already present in the Product feed will be preserved and items marked as true in the `delete` column of the feed will be deleted:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f7db87900ff0627f67519a13a0001737e616473617069736300016275696c642d31663731616139352d312d3339312d3100010121",
@@ -1072,21 +1066,21 @@ curl -X POST \
 }
 ```
 
-## Get a Feed Upload[​**](#get-a-feed-upload "Copy to clipboard")
+## Get a Feed Upload
 
 This request will fetch a specific Feed upload, the Feed upload contains a summary of any recommendations or feedback for the latest executed upload.
 
-### HTTP Request[​**](#http-request-12 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/product_feeds/{product_feed_id}/feed_uploads`
 
-### Parameters[​**](#parameters-12 "Copy to clipboard")
+### Parameters
 
 | Parameter         | Default | Description |
 | ----------------- | ------- | ----------- |
 | product\_feed\_id |         | Feed ID     |
 
-```
+```shell
 curl
 "https://adsapi.snapchat.com/v1/feed_uploads/ea7534f3-5576-4698-b48c-5a955aca0747" \
   -H "Authorization: Bearer meowmeowmeow"
@@ -1094,7 +1088,7 @@ curl
 
 > The above request returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f7d150400ff0b8aba6ba67c710001737e616473617069736300016275696c642d31663731616139352d312d3339312d3100010121",
@@ -1125,9 +1119,9 @@ curl
 }
 ```
 
-## Catalog Diagnostics[​**](#catalog-diagnostics "Copy to clipboard")
+## Catalog Diagnostics
 
-```
+```shell
 curl -X POST \
   -d '{"facets": [{"property": "BRAND"}], "filter": {"AVAILABILITY": {"EQ": "IN_STOCK"}}}' \
   -H "Content-Type: application/json" \
@@ -1137,7 +1131,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ed4fe0a00ff00ff18b512bc3ae30001737e616473617069736300016275696c642d36653163373061642d312d3335352d3000010154",
@@ -1171,26 +1165,24 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
 Catalog diagnostics allows you to group existing items given the properties you define, either for an entire Catalog, or for a single Product Set.
 
 The `facets` body allows you to specify a property to group items by. You can also use a single AND/OR operator to select up to ten additional item properties, this is defined within the `filter` part the request, you can filter by up to ten item properties using AND/OR.
 
 If you want to keep the grouping to a single Product Set you can do so by using the `product_set_id` within the `filter` part of the request.
 
-### HTTP Request[​**](#http-request-13 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/facets?limit=100`
 
-### Parameters[​**](#parameters-13 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Required | Description                                              |
 | ----------- | -------- | -------------------------------------------------------- |
 | catalog\_id | R        | Catalog ID                                               |
 | limit       | O        | Integer, min 1, max 50, the number of groupings returned |
 
-### Attributes[​**](#attributes-1 "Copy to clipboard")
+### Attributes
 
 These attributes can be used within the `facets` part of
 
@@ -1199,7 +1191,7 @@ These attributes can be used within the `facets` part of
 | property  | The property you want to group products by                 | R        | AGE\_GROUP, AVAILABILITY, BASE\_PRICE\_CURRENCY, BRAND, COLOR, CONDITION, CUSTOM\_LABEL\_0, CUSTOM\_LABEL\_1, CUSTOM\_LABEL\_2, CUSTOM\_LABEL\_3, CUSTOM\_LABEL\_4, GENDER, GOOGLE\_PRODUCT\_CATEGORY, ITEM\_GROUP\_ID, MATERIAL, PATTERN, PRICE\_CURRENCY, PRODUCT\_TYPE, SIZEEL\_3, CUSTOM\_LABEL\_4, GOOGLE\_PRODUCT\_CATEGORY, ITEM\_GROUP\_ID, MATERIAL, PATTERN, SALE\_PRICE\_CURRENCY, SIZE, AGE\_GROUP, AVAILABILITY, COLOR, CONDITION, GENDER, PRICE\_CURRENCY, LOYALTY\_PROGRAM, ACTIVITY, LOCALITY, POSTAL\_CODE, COUNTRY\_CODE, ORIGIN\_AIRPORT, DESTINATION\_AIRPORT, ORIGIN\_CITY, DESTINATION\_CITY |
 | filter    | Optional filtering, can use one logical operator (AND, OR) | O        | PRODUCT\_SET\_ID, AGE\_GROUP, AVAILABILITY, BRAND, COLOR, CONDITION, CUSTOM\_LABEL\_0, CUSTOM\_LABEL\_1, CUSTOM\_LABEL\_2, CUSTOM\_LABEL\_3, CUSTOM\_LABEL\_4, GENDER, GOOGLE\_PRODUCT\_CATEGORY, ITEM\_GROUP\_ID, MATERIAL, PATTERN, PRICE\_CURRENCY, PRODUCT\_TYPE, SIZE, BASE\_PRICE\_AMOUNT, SALE\_PRICE\_AMOUNT, NEIGHBORHOOD, STAR\_RATING, LOYALTY\_PROGRAM, ACTIVITY, LOCALITY, POSTAL\_CODE, COUNTRY\_CODE, NUMBER\_OF\_RATERS, GUEST\_RATING\_SCORE, ORIGIN\_AIRPORT, DESTINATION\_AIRPORT, ORIGIN\_CITY, DESTINATION\_CITY                                                                              |
 
-### Filter Operator[​**](#filter-operator "Copy to clipboard")
+### Filter Operator
 
 | Operator         | Description                                                                                           | Can be used with       |
 | ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
@@ -1220,11 +1212,11 @@ These attributes can be used within the `facets` part of
 | I\_IS\_ANY       | Is any of the list - Case insensitive. Only works with strings containing alphanumeric characters     | List of Strings        |
 | I\_IS\_NOT\_ANY  | Is not any of the list - Case insensitive. Only works with strings containing alphanumeric characters | List of Strings        |
 
-## Example 1 - Diagnostics[​**](#example-1---diagnostics "Copy to clipboard")
+## Example 1 - Diagnostics
 
-### Diagnostics for a single Product Set using product\_set\_id[​**](#diagnostics-for-a-single-product-set-using-product_set_id "Copy to clipboard")
+### Diagnostics for a single Product Set using product\_set\_id
 
-```
+```shell
 curl -X POST \
   -d '{"facets": [{"property": "BRAND"}], "filter": {"PRODUCT_SET_ID": {"EQ": "99246572-4c2b-4e66-935c-1b1ee1ea2360"}}}' \
   -H "Content-Type: application/json" \
@@ -1234,7 +1226,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ed517ff0000ff0a11b020203f100001737e616473617069736300016275696c642d36653163373061642d312d3335352d300001014f",
@@ -1260,11 +1252,11 @@ curl -X POST \
 }
 ```
 
-## Example 2 - Diagnostics[​**](#example-2---diagnostics "Copy to clipboard")
+## Example 2 - Diagnostics
 
-### Diagnostics using several AND operators (gender, availablity, size)[​**](#diagnostics-using-several-and-operators-gender-availablity-size "Copy to clipboard")
+### Diagnostics using several AND operators (gender, availablity, size)
 
-```
+```shell
 curl -X POST \
   -d '{"facets": [{"property": "BRAND"}], "filter": {"AND": [{"GENDER": {"EQ": "UNISEX"}},{"AVAILABILITY": {"EQ": "IN_STOCK"}},{"SIZE": {"EQ": "M"}}]}}' \
   -H "Content-Type: application/json" \
@@ -1274,7 +1266,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ed5252800ff0e424ba54e30da0001737e616473617069736300016275696c642d36653163373061642d312d3335352d3000010115",
@@ -1300,11 +1292,11 @@ curl -X POST \
 }
 ```
 
-## Example 3 - Diagnostics[​**](#example-3---diagnostics "Copy to clipboard")
+## Example 3 - Diagnostics
 
-### Diagnostics using several AND operators (product\_set\_id, gender, availablity, size)[​**](#diagnostics-using-several-and-operators-product_set_id-gender-availablity-size "Copy to clipboard")
+### Diagnostics using several AND operators (product\_set\_id, gender, availablity, size)
 
-```
+```shell
 curl -X POST \
   -d '{"facets": [{"property": "BRAND"}], "filter": {"AND": [{"PRODUCT_SET_ID": {"EQ":"99246572-4c2b-4e66-935c-1b1ee1ea2360"}},{"GENDER": {"EQ": "UNISEX"}},{"AVAILABILITY": {"EQ": "IN_STOCK"}},{"SIZE": {"EQ": "M"}}]}}' \
   -H "Content-Type: application/json" \
@@ -1314,7 +1306,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ed5252800ff0e424ba54e30da0001737e616473617069736300016275696c642d36653163373061642d312d3335352d3000010115",
@@ -1340,27 +1332,27 @@ curl -X POST \
 }
 ```
 
-## Product Search[​**](#product-search "Copy to clipboard")
+## Product Search
 
 The product search is used to search a catalog for products given a provided filter, each level of the filter can only have one operator and we allow up to two levels of nesting, for each operator we can have up to 10 fields
 
-### HTTP Request[​**](#http-request-14 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/products/search`
 
-### Request Parameters[​**](#request-parameters "Copy to clipboard")
+### Request Parameters
 
 | Parameter   | Required | Description |
 | ----------- | -------- | ----------- |
 | catalog\_id | R        | Catalog ID  |
 
-### Body Parameters[​**](#body-parameters "Copy to clipboard")
+### Body Parameters
 
 | Parameter | Required | Description                                                                  |
 | --------- | -------- | ---------------------------------------------------------------------------- |
 | limit     | O        | this pagination variable specifies the number of products per page 50 - 1000 |
 
-### Filter properties[​**](#filter-properties "Copy to clipboard")
+### Filter properties
 
 | Property                  | Possible values                                                          | Description          |
 | ------------------------- | ------------------------------------------------------------------------ | -------------------- |
@@ -1389,7 +1381,7 @@ The product search is used to search a catalog for products given a provided fil
 | PRODUCT\_STATUS           | COMPLETE, FAILED                                                         |                      |
 | MEDIA\_ELIGIBLE\_AD\_TYPE | APP\_INSTALL, REMOTE\_WEBPAGE, DEEPLINK\_ATTACHMENT                      |                      |
 
-### Filter Operator[​**](#filter-operator-1 "Copy to clipboard")
+### Filter Operator
 
 | Operator         | Description                                                                                           | Can be used with       |
 | ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
@@ -1410,11 +1402,11 @@ The product search is used to search a catalog for products given a provided fil
 | I\_IS\_ANY       | Is any of the list - Case insensitive. Only works with strings containing alphanumeric characters     | List of Strings        |
 | I\_IS\_NOT\_ANY  | Is not any of the list - Case insensitive. Only works with strings containing alphanumeric characters | List of Strings        |
 
-## Example 1 - Product Search[​**](#example-1---product-search "Copy to clipboard")
+## Example 1 - Product Search
 
 Request the entire Product Catalog using a pagination of 50 products, setting `"limit":50` attribute achieves this.
 
-```
+```shell
 curl -X POST \
   -d '{"limit": 50}' \
   -H "Content-Type: application/json" \
@@ -1424,7 +1416,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this (this response has been shortened):
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5f19a01000ff00fff430ee807f720001737e616473617069736300016275696c642d63616265303361622d312d3336392d3000010108",
@@ -1514,13 +1506,11 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Example 2 - Product Search[​**](#example-2---product-search "Copy to clipboard")
+## Example 2 - Product Search
 
 Request all products within a specific Product Set.
 
-```
+```shell
 curl -X POST \
   -d '{"limit": 50,"filter": {"PRODUCT_SET_ID": {"EQ": "dcaa2832-48bd-4df6-8ba5-0edac83971c2"}}}' \
   -H "Content-Type: application/json" \
@@ -1530,7 +1520,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this (this response has been shortened):
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5f19a9fc00ff0356de38dde9990001737e616473617069736300016275696c642d63616265303361622d312d3336392d3000010131",
@@ -1606,13 +1596,11 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Example 3 - Product Search[​**](#example-3---product-search "Copy to clipboard")
+## Example 3 - Product Search
 
 Request all products in a feed where the media failed due to being unavailable.
 
-```
+```shell
 curl -X POST \
   -d '{"limit": 50,"filter":{"PRODUCT_STATUS": {"EQ": "FAILED_MEDIA"}}}' \
   -H "Content-Type: application/json" \
@@ -1622,7 +1610,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this (this response has been shortened):
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5f1af77c00ff075e0536d7780d0001737e616473617069736300016275696c642d32363038643739372d312d3337302d3000010145",
@@ -1711,13 +1699,11 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Example 4 - Product Search[​**](#example-4---product-search "Copy to clipboard")
+## Example 4 - Product Search
 
 Request all products within a specific Product Set, where the title attribute contains the term 'jacket' or 'hat', and where the availability is in stock and the product status is complete.
 
-```
+```shell
 curl -X POST \
   -d '{"filter": {"AND": [{"OR": [{"TITLE": {"I_CONTAINS": "jacket"}},{"TITLE": {"I_CONTAINS": "hat"}}]},{"PRODUCT_STATUS": {"EQ": "COMPLETE"}},{"AVAILABILITY": {"EQ": "IN_STOCK" }},{"PRODUCT_SET_ID": {"EQ": "99246572-4c2b-4e66-935c-1b1ee1ea2360"}}]}}' \
   -H "Content-Type: application/json" \
@@ -1727,7 +1713,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this (this response has been shortened):
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5f1ad42e00ff09810a9af6828c0001737e616473617069736300016275696c642d32363038643739372d312d3337302d300001015d",
@@ -1803,29 +1789,27 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Hotel Search[​**](#hotel-search "Copy to clipboard")
+## Hotel Search
 
 The hotel search is used to search a catalog for hotels given a provided filter, each level of the filter can only have one operator and we allow up to two levels of nesting, for each operator we can have up to 10 fields
 
-### HTTP Request[​**](#http-request-15 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/hotels/search`
 
-### Request Parameters[​**](#request-parameters-1 "Copy to clipboard")
+### Request Parameters
 
 | Parameter   | Required | Description |
 | ----------- | -------- | ----------- |
 | catalog\_id | R        | Catalog ID  |
 
-### Body Parameters[​**](#body-parameters-1 "Copy to clipboard")
+### Body Parameters
 
 | Parameter | Required | Description                                                                  |
 | --------- | -------- | ---------------------------------------------------------------------------- |
 | limit     | O        | this pagination variable specifies the number of products per page 50 - 1000 |
 
-### Filter properties[​**](#filter-properties-1 "Copy to clipboard")
+### Filter properties
 
 | Property              | Possible values                                     | Description          |
 | --------------------- | --------------------------------------------------- | -------------------- |
@@ -1854,7 +1838,7 @@ The hotel search is used to search a catalog for hotels given a provided filter,
 | PRODUCT\_STATUS       | COMPLETE, FAILED                                    |                      |
 | ELIGIBLE\_AD\_TYPE    | APP\_INSTALL, REMOTE\_WEBPAGE, DEEPLINK\_ATTACHMENT |                      |
 
-### Filter Operator[​**](#filter-operator-2 "Copy to clipboard")
+### Filter Operator
 
 | Operator         | Description                                                                                           | Can be used with       |
 | ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
@@ -1875,11 +1859,11 @@ The hotel search is used to search a catalog for hotels given a provided filter,
 | I\_IS\_ANY       | Is any of the list - Case insensitive. Only works with strings containing alphanumeric characters     | List of Strings        |
 | I\_IS\_NOT\_ANY  | Is not any of the list - Case insensitive. Only works with strings containing alphanumeric characters | List of Strings        |
 
-## Example 1 - Hotel Search[​**](#example-1---hotel-search "Copy to clipboard")
+## Example 1 - Hotel Search
 
 Request the entire Hotel Catalog using a pagination of 50 products, setting `"limit":50` attribute achieves this.
 
-```
+```shell
 curl -X POST \
   -d '{"limit": 50}' \
   -H "Content-Type: application/json" \
@@ -1889,7 +1873,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this (this response has been shortened):
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5f19a01000ff00fff430ee807f720001737e616473617069736300016275696c642d63616265303361622d312d3336392d3000010108",
@@ -2044,13 +2028,11 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Example 2 - Hotel Search[​**](#example-2---hotel-search "Copy to clipboard")
+## Example 2 - Hotel Search
 
 Request all hotels within a specific Product Set, where the name attribute contains the term 'Snap' or 'elmwood', and the star rating is greater or equal than 3.5.
 
-```
+```shell
 curl -X POST \
   -d '{"filter": {"AND":[{"OR":[{"NAME": {"I_CONTAINS": "Snap"}},{"NAME": {"I_CONTAINS": "elmwood"}}]},{"STAR_RATING": {"GTE": "3.5"}}]}}' \
   -H "Content-Type: application/json" \
@@ -2060,7 +2042,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this (this response has been shortened):
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5f19a01000ff00fff430ee807f720001737e616473617069736300016275696c642d63616265303361622d312d3336392d3000010108",
@@ -2140,29 +2122,27 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Flight Search[​**](#flight-search "Copy to clipboard")
+## Flight Search
 
 The flight search is used to search a catalog for flights given a provided filter, each level of the filter can only have one operator and we allow up to two levels of nesting, for each operator we can have up to 10 fields
 
-### HTTP Request[​**](#http-request-16 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/flights/search`
 
-### Request Parameters[​**](#request-parameters-2 "Copy to clipboard")
+### Request Parameters
 
 | Parameter   | Required | Description |
 | ----------- | -------- | ----------- |
 | catalog\_id | R        | Catalog ID  |
 
-### Body Parameters[​**](#body-parameters-2 "Copy to clipboard")
+### Body Parameters
 
 | Parameter | Required | Description                                                                  |
 | --------- | -------- | ---------------------------------------------------------------------------- |
 | limit     | O        | this pagination variable specifies the number of products per page 50 - 1000 |
 
-### Filter properties[​**](#filter-properties-2 "Copy to clipboard")
+### Filter properties
 
 | Property             | Possible values                                     | Description          |
 | -------------------- | --------------------------------------------------- | -------------------- |
@@ -2181,7 +2161,7 @@ The flight search is used to search a catalog for flights given a provided filte
 | PRODUCT\_STATUS      | COMPLETE, FAILED                                    |                      |
 | ELIGIBLE\_AD\_TYPE   | APP\_INSTALL, REMOTE\_WEBPAGE, DEEPLINK\_ATTACHMENT |                      |
 
-### Filter Operator[​**](#filter-operator-3 "Copy to clipboard")
+### Filter Operator
 
 | Operator         | Description                                                                                           | Can be used with       |
 | ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
@@ -2202,11 +2182,11 @@ The flight search is used to search a catalog for flights given a provided filte
 | I\_IS\_ANY       | Is any of the list - Case insensitive. Only works with strings containing alphanumeric characters     | List of Strings        |
 | I\_IS\_NOT\_ANY  | Is not any of the list - Case insensitive. Only works with strings containing alphanumeric characters | List of Strings        |
 
-## Example 1 - Flight Search[​**](#example-1---flight-search "Copy to clipboard")
+## Example 1 - Flight Search
 
 Request the entire Flight Catalog using a pagination of 50 products, setting `"limit":50` attribute achieves this.
 
-```
+```shell
 curl -X POST \
   -d '{"limit": 50}' \
   -H "Content-Type: application/json" \
@@ -2216,7 +2196,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this (this response has been shortened):
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5f19a01000ff00fff430ee807f720001737e616473617069736300016275696c642d63616265303361622d312d3336392d3000010108",
@@ -2326,13 +2306,11 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
-## Example 2 - Flight Search[​**](#example-2---flight-search "Copy to clipboard")
+## Example 2 - Flight Search
 
 Request all flights within a specific Product Set, where the origin airport attribute contains the term 'BWI'.
 
-```
+```shell
   -d '{"filter": {"ORIGIN_AIRPORT": {"CONTAINS": "BWI"}}}' \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
@@ -2341,7 +2319,7 @@ Request all flights within a specific Product Set, where the origin airport attr
 
 > The above command returns JSON structured like this (this response has been shortened):
 
-```
+```json
 {
     "request_status": "SUCCESS",
     "request_id": "5f19a01000ff00fff430ee807f720001737e616473617069736300016275696c642d63616265303361622d312d3336392d3000010108",
@@ -2447,9 +2425,7 @@ Request all flights within a specific Product Set, where the origin airport attr
 }
 ```
 
-Show more▼
-
-## Product Set[​**](#product-set "Copy to clipboard")
+## Product Set
 
 A product set is a group of products defined by a filter object, it defines which products are dynamically pulled into the product set. Filters are parsed as a strict condition tree. The following rules apply when parsing filters.
 
@@ -2458,14 +2434,14 @@ A product set is a group of products defined by a filter object, it defines whic
 * **Property Key Uniqueness (Critical):** A property field name (like `ID` or `BRAND`) can only appear exactly once in your filter request payload.
 * **No Field Duplication in Logic Blocks:** You cannot bypass the 1,000-item limit by splitting your items into multiple duplicate blocks under an `OR` or `AND` array wrapper. Doing so will trigger a `CAT_VALIDATION_ERROR_INVALID_FILTER_EXPRESSION` error.
 
-## Create a Product Set[​**](#create-a-product-set "Copy to clipboard")
+## Create a Product Set
 
 | Parameter | Description                                |
 | --------- | ------------------------------------------ |
 | name      | Name of the Product Set                    |
 | filter    | Filter rule to be applied. See table below |
 
-### Product Set Filter[​**](#product-set-filter "Copy to clipboard")
+### Product Set Filter
 
 | Parameter         | Description                                  |
 | ----------------- | -------------------------------------------- |
@@ -2474,7 +2450,7 @@ A product set is a group of products defined by a filter object, it defines whic
 | filter operator   | The operator to be used                      |
 | filter value      | The value to be matched                      |
 
-### Filter Operator[​**](#filter-operator-4 "Copy to clipboard")
+### Filter Operator
 
 | Operator         | Description                                                                                           | Can be used with       |
 | ---------------- | ----------------------------------------------------------------------------------------------------- | ---------------------- |
@@ -2495,7 +2471,7 @@ A product set is a group of products defined by a filter object, it defines whic
 | I\_IS\_ANY       | Is any of the list - Case insensitive. Only works with strings containing alphanumeric characters     | List of Strings        |
 | I\_IS\_NOT\_ANY  | Is not any of the list - Case insensitive. Only works with strings containing alphanumeric characters | List of Strings        |
 
-### Product attributes And Supported Filters[​**](#product-attributes-and-supported-filters "Copy to clipboard")
+### Product attributes And Supported Filters
 
 | Product Attribute         | Filter Operators Supported | Filter Value                                                             |
 | ------------------------- | -------------------------- | ------------------------------------------------------------------------ |
@@ -2521,7 +2497,7 @@ A product set is a group of products defined by a filter object, it defines whic
 | SIZE                      | ALL                        | String, List of Strings                                                  |
 | TITLE                     | ALL                        | String, List of Strings                                                  |
 
-### API Limits[​**](#api-limits-1 "Copy to clipboard")
+### API Limits
 
 * Max # of product sets per catalog: 50
 * Max # of product sets per batch: 50
@@ -2530,42 +2506,42 @@ A product set is a group of products defined by a filter object, it defines whic
 * List of Strings for all IS\_ANY queries max length: 10
 * Any string filter value length: 1-255
 
-### Product Set Filter Entry Examples[​**](#product-set-filter-entry-examples "Copy to clipboard")
+### Product Set Filter Entry Examples
 
-### TITLE contains “Red Shoes"[​**](#title-contains-red-shoes "Copy to clipboard")
+### TITLE contains “Red Shoes"
 
-```
+```shell
 {"TITLE": {
        "CONTAINS": "Red Shoes"
    }
 }
 ```
 
-### BRAND is any of “brand1”, “brand2”[​**](#brand-is-any-of-brand1-brand2 "Copy to clipboard")
+### BRAND is any of “brand1”, “brand2”
 
-```
+```shell
 {"BRAND": {
        "IS_ANY": ["brand1", "brand2"]
    }
 }
 ```
 
-### AVAILABILITY is IN\_STOCK[​**](#availability-is-in_stock "Copy to clipboard")
+### AVAILABILITY is IN\_STOCK
 
 Note: Caps separated by underscore should be used for enums.
 
-```
+```shell
 {"AVAILABILITY": {
        "EQ": "IN_STOCK"
    }
 }
 ```
 
-### PRICE\_AMOUNT greater than US$15.50[​**](#price_amount-greater-than-us1550 "Copy to clipboard")
+### PRICE\_AMOUNT greater than US$15.50
 
 Note: Float value should be wrapped in a string
 
-```
+```shell
 {"AND": [
        {"PRICE_AMOUNT": {
                "GT": "15.50"
@@ -2579,11 +2555,11 @@ Note: Float value should be wrapped in a string
 }
 ```
 
-### Filter for 1,000 products based on the item ID[​**](#filter-for-1000-products-based-on-the-item-id "Copy to clipboard")
+### Filter for 1,000 products based on the item ID
 
 1,000 values is the limit for a filter based on the `ID` field
 
-```
+```shell
 {
   "ID": {
     "IS_ANY": [
@@ -2596,11 +2572,11 @@ Note: Float value should be wrapped in a string
 }
 ```
 
-### Filter for a shared attribute[​**](#filter-for-a-shared-attribute "Copy to clipboard")
+### Filter for a shared attribute
 
 All items marked with the value **summer\_2026** in the `CUSTOM_LABEL_0` column will be selected for the product set, there is no limit to how many items this can encompass.
 
-```
+```shell
 {
   "CUSTOM_LABEL_0": {
     "EQ": "summer_2026"
@@ -2608,11 +2584,11 @@ All items marked with the value **summer\_2026** in the `CUSTOM_LABEL_0` column 
 }
 ```
 
-### Filter chaining[​**](#filter-chaining "Copy to clipboard")
+### Filter chaining
 
 Price greater than $15.50 and availability is in stock. Only one operator is allowed at a time.
 
-```
+```shell
 {"AND": [
        {"PRICE_AMOUNT": {
                "GT": "15.50"
@@ -2626,9 +2602,9 @@ Price greater than $15.50 and availability is in stock. Only one operator is all
 }
 ```
 
-## Create a Product Set[​**](#create-a-product-set-1 "Copy to clipboard")
+## Create a Product Set
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
 -d '{"product_sets": [{"name": "In Stock", "filter": {"AVAILABILITY": {"EQ": "IN_STOCK"}}}]}' \
@@ -2637,7 +2613,7 @@ https://adsapi.snapchat.com/v1/catalogs/306544db-be30-472c-ab87-c277b4d61d0f/pro
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "caf894e2-3bd1-420a-ae3a-5b1a19289488",
@@ -2663,24 +2639,24 @@ https://adsapi.snapchat.com/v1/catalogs/306544db-be30-472c-ab87-c277b4d61d0f/pro
 
 This creates an Product Set within a Catalog.
 
-### Attributes[​**](#attributes-2 "Copy to clipboard")
+### Attributes
 
 | Attribute | Description               | Required | Possible Values  |
 | --------- | ------------------------- | -------- | ---------------- |
 | name      | Name of the Product Set   | Yes      |                  |
 | filter    | Filter rule to be applied | Yes      | See tables above |
 
-### HTTP Request[​**](#http-request-17 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/product_sets`
 
-### Parameters[​**](#parameters-14 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | catalog\_id |         | Catalog ID  |
 
-### ERRORS[​**](#errors-1 "Copy to clipboard")
+### ERRORS
 
 | Error                                                                    | Cause                                                                       |
 | ------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
@@ -2694,9 +2670,9 @@ This creates an Product Set within a Catalog.
 | CAT\_VALIDATION\_ERROR\_READ\_LIMIT\_MUST\_BE\_SPECIFIED                 | Thrown if only pagination cursor is provided but not an explicit read limit |
 | CAT\_VALIDATION\_ERROR\_INVALID\_CURSOR                                  | Thrown if the pagination cursor provided by the user is invalid             |
 
-## Update a Product Set[​**](#update-a-product-set "Copy to clipboard")
+## Update a Product Set
 
-```
+```shell
 curl -X PUT -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
 -d '{"product_sets": [{ "id": "8d2d659e-0e3c-4938-a417-09d1a8fa4348","name": "In Stock & Red","filter": {"AND": [{"AVAILABILITY": {"EQ": "IN_STOCK"}},{"COLOR": {"IS_ANY": ["red"]}}]}}]}' \
@@ -2705,7 +2681,7 @@ https://adsapi.snapchat.com/v1/product_sets
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "caf894e2-3bd1-420a-ae3a-5b1a19289488",
@@ -2740,26 +2716,26 @@ https://adsapi.snapchat.com/v1/product_sets
 
 This endpoint will update a specified Product Set.
 
-### HTTP Request[​**](#http-request-18 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/product_sets`
 
-### Parameters[​**](#parameters-15 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | catalog\_id |         | Catalog ID  |
 
-## Delete a Product Set[​**](#delete-a-product-set "Copy to clipboard")
+## Delete a Product Set
 
-```
+```shell
 curl -X DELETE -H https://adsapi.snapchat.com/v1/product_sets/8d2d659e-0e3c-4938-a417-09d1a8fa4348 \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "caf894e2-3bd1-420a-ae3a-5b1a19289488",
@@ -2769,19 +2745,19 @@ curl -X DELETE -H https://adsapi.snapchat.com/v1/product_sets/8d2d659e-0e3c-4938
 
 This endpoint will delete a specified Product Set.
 
-### HTTP Request[​**](#http-request-19 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/product_sets/{product_set_id}`
 
-### Parameters[​**](#parameters-16 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | catalog\_id |         | Catalog ID  |
 
-## Get All Product Sets[​**](#get-all-product-sets "Copy to clipboard")
+## Get All Product Sets
 
-```
+```shell
 curl
 "https://adsapi.snapchat.com/v1/catalogs/306544db-be30-472c-ab87-c277b4d61d0f/product_sets?cursor=abc123&limit=50" \
   -H "Authorization: Bearer meowmeowmeow"
@@ -2789,7 +2765,7 @@ curl
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "caf894e2-3bd1-420a-ae3a-5b1a19289488",
@@ -2818,19 +2794,19 @@ curl
 
 This endpoint will get all the Product Sets within the Catalog.
 
-### HTTP Request[​**](#http-request-20 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/catalogs/{catalog_id}/product_sets?cursor=abc123&limit=50`
 
-### Parameters[​**](#parameters-17 "Copy to clipboard")
+### Parameters
 
 | Parameter   | Default | Description |
 | ----------- | ------- | ----------- |
 | catalog\_id |         | Catalog ID  |
 
-## Get a Product Set by ID[​**](#get-a-product-set-by-id "Copy to clipboard")
+## Get a Product Set by ID
 
-```
+```shell
 curl
 "https://adsapi.snapchat.com/v1/product_sets/8d2d659e-0e3c-4938-a417-09d1a8fa4348" \
   -H "Authorization: Bearer meowmeowmeow"
@@ -2838,7 +2814,7 @@ curl
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "caf894e2-3bd1-420a-ae3a-5b1a19289488",
@@ -2864,17 +2840,17 @@ curl
 
 This endpoint will get a specified Product Set.
 
-### HTTP Request[​**](#http-request-21 "Copy to clipboard")
+### HTTP Request
 
 `GET: https://adsapi.snapchat.com/v1/product_sets/{product_set_id}`
 
-### Parameters[​**](#parameters-18 "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description    |
 | ---------------- | ------- | -------------- |
 | product\_set\_id |         | Product Set ID |
 
-## Create the Campaign[​**](#create-the-campaign "Copy to clipboard")
+## Create the Campaign
 
 For DPA, the following fields have been updated or added to the Campaign object:
 
@@ -2882,13 +2858,13 @@ For DPA, the following fields have been updated or added to the Campaign object:
 | ------------------- | ----------------------------------------------------- | -------- | --------------- |
 | product\_properties | Product Properties to be associated with the Campaign | Yes      | See table below |
 
-### product\_properties[​**](#product_properties "Copy to clipboard")
+### product\_properties
 
 | Attribute   | Description                                               | Required | Possible Values                                         |
 | ----------- | --------------------------------------------------------- | -------- | ------------------------------------------------------- |
 | catalog\_id | The Product Catalog ID to be associated with the Campaign | Yes      | "product\_properties": {"catalog\_id": "1bcfb8cd-2e57"} |
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -2898,7 +2874,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5d8bd65100ff0d03b71380cd950001737e616473617069736300016275696c642d34353936393233352d312d3239312d3100010119",
@@ -2925,11 +2901,11 @@ curl -X POST \
 }
 ```
 
-## Pixel[​**](#pixel "Copy to clipboard")
+## Pixel
 
 The Pixel associated with the Ad Account will be the one assumed as the event source for targeting.
 
-## Create the Ad Squad[​**](#create-the-ad-squad "Copy to clipboard")
+## Create the Ad Squad
 
 DPA Ad Squads have specific requirements for the `targeting` and `optimization_goal` attributes, DPA Ad Squads also require the `product_properties` attribute. Visit [Ad Squads](/marketing-api/Ads-API/ad-squads.md#attributes) for the full list.
 
@@ -2965,14 +2941,14 @@ For DPA, the following attribute has been added to the Ad Squad object. Only ret
 | ------------------- | ----------------------------------------------------- | -------- | --------------- |
 | product\_properties | Product Properties to be associated with the Ad Squad | R        | See table below |
 
-### product\_properties[​**](#product_properties-1 "Copy to clipboard")
+### product\_properties
 
 | Attribute         | Description                                           | Required  | Possible Values                                         |
 | ----------------- | ----------------------------------------------------- | --------- | ------------------------------------------------------- |
 | product\_set\_id  | The Product Set ID to be associated with the Ad Squad | R         | "product\_properties": {"catalog\_id": "1bcfb8cd-2e57"} |
 | catalog\_vertical | Catalog vertical, automatically set by the Catalog    | Read-only | COMMERCE, HOTELS, PLACES, FLIGHTS                       |
 
-### product\_audiences[​**](#product_audiences "Copy to clipboard")
+### product\_audiences
 
 | Attribute          | Description                                           | Required | Possible Values                                                           |
 | ------------------ | ----------------------------------------------------- | -------- | ------------------------------------------------------------------------- |
@@ -2981,13 +2957,13 @@ For DPA, the following attribute has been added to the Ad Squad object. Only ret
 | retention\_seconds | Retention in seconds                                  | R        | Min 86400 (1 day), Max 2592000 (30 days)                                  |
 | operation          | Operation to be applied                               | R        | INCLUDE or EXCLUDE                                                        |
 
-## Prospecting Ad Squad[​**](#prospecting-ad-squad "Copy to clipboard")
+## Prospecting Ad Squad
 
 Prospecting does not require that the Snap Pixel is activated at Ad Account level and associated with the Ad Squad, having a pixel however will allow you to track PIXEL\_PURCHASE events which along with the purchase value and transaction id will allow you to calculate a Return on Ad Spend.
 
-### Prospecting Example[​**](#prospecting-example "Copy to clipboard")
+### Prospecting Example
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adsquads": [{"name": "DPA Prospecting Ad Squad example","optimization_goal": "IMPRESSIONS","status": "ACTIVE","campaign_id": "4114749d-7362-42e8-b05d-48ef7984a91d","type": "SNAP_ADS","targeting": {"regulated_content": false,"geos": [{"country_code": "us"}],"product_audiences": [{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "PAGE_VIEW","retention_seconds": 1209600,"operation": "EXCLUDE"},{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "ADD_CART","retention_seconds": 1209600,"operation": "EXCLUDE"},{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "PURCHASE","retention_seconds": 1209600,"operation": "EXCLUDE"},{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "VIEW_CONTENT","retention_seconds": 1209600,"operation": "EXCLUDE"}],"auto_expansion_options":{"interest_expansion_option":{"enabled": true},"custom_audience_expansion_option":{"enabled": true}}},"placement_v2": {"config": "AUTOMATIC"},"billing_event": "IMPRESSION","bid_strategy": "AUTO_BID","daily_budget_micro": 50000000,"start_time": "2020-06-16T23:25:34.370Z","end_time": "2020-06-21T06:59:59.000Z","pixel_id": "9315b2c2-3680-411d-b6c1-d17de25fc1e0","delivery_constraint": "DAILY_BUDGET","pacing_type": "STANDARD","product_properties": {"product_set_id": "da17a495-0392-448f-b4f4-f027ecdcb794"}}]}' \
@@ -2996,7 +2972,7 @@ https://adsapi.snapchat.com/v1/campaigns/4114749d-7362-42e8-b05d-48ef7984a91d/ad
 
 > The above example request for Prospecting returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5eea238500ff08f85033418b420001737e616473617069736300016275696c642d37316537353330622d312d3335392d3300010129",
@@ -3078,19 +3054,17 @@ https://adsapi.snapchat.com/v1/campaigns/4114749d-7362-42e8-b05d-48ef7984a91d/ad
 }
 ```
 
-Show more▼
-
 In the following example of `product_audiences` we target all users who haven't triggered the specific events PAGE\_VIEW, ADD\_CART, PURCHASE, VIEW\_CONTENT on your website/app for the past 14 days = 1209600 seconds.
 
 `"product_audiences": [`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "PAGE_VIEW",`<br />`"retention_seconds": 1209600,`<br />`"operation": "EXCLUDE"`<br />`},`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "ADD_CART",`<br />`"retention_seconds": 1209600,`<br />`"operation": "EXCLUDE"`<br />`},`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "PURCHASE",`<br />`"retention_seconds": 1209600,`<br />`"operation": "EXCLUDE"`<br />`},`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "VIEW_CONTENT",`<br />`"retention_seconds": 1209600,`<br />`"operation": "EXCLUDE"`<br />`}`<br />`]`
 
-## Retargeting Ad Squad[​**](#retargeting-ad-squad "Copy to clipboard")
+## Retargeting Ad Squad
 
 Retargeting requires that you have a Pixel activated and associated with the Ad Squad.
 
-### Retargeting Example 1[​**](#retargeting-example-1 "Copy to clipboard")
+### Retargeting Example 1
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adsquads": [{"name": "DPA Retargeting Ad Squad - Viewers and Add Cart","optimization_goal": "SWIPES","status": "ACTIVE","campaign_id": "4114749d-7362-42e8-b05d-48ef7984a91d","type": "SNAP_ADS","targeting": {"regulated_content": false,"geos": [{"country_code": "us"}],"product_audiences": [{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "PAGE_VIEW","retention_seconds": 1209600,"operation": "INCLUDE"},{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "ADD_CART","retention_seconds": 1209600,"operation": "INCLUDE"},{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "PURCHASE","retention_seconds": 1209600,"operation": "EXCLUDE"},{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "VIEW_CONTENT","retention_seconds": 1209600,"operation": "INCLUDE"}],"auto_expansion_options":{"interest_expansion_option":{"enabled": true},"custom_audience_expansion_option":{"enabled": true}}},"placement_v2": {"config": "AUTOMATIC"},"billing_event": "IMPRESSION","bid_strategy": "TARGET_COST","bid_micro": 1000000,"daily_budget_micro": 50000000,"start_time": "2020-06-16T23:25:34.370Z","end_time": "2020-06-21T06:59:59.000Z","pixel_id": "9315b2c2-3680-411d-b6c1-d17de25fc1e0","delivery_constraint": "DAILY_BUDGET","pacing_type": "STANDARD","product_properties": {"product_set_id": "da17a495-0392-448f-b4f4-f027ecdcb794"}}]}' \
@@ -3099,7 +3073,7 @@ https://adsapi.snapchat.com/v1/campaigns/4114749d-7362-42e8-b05d-48ef7984a91d/ad
 
 > The above request for Retargeting Example 1 returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5eea3a9800ff07b42dbea034bf0001737e616473617069736300016275696c642d37316537353330622d312d3335392d3300010122",
@@ -3180,15 +3154,13 @@ https://adsapi.snapchat.com/v1/campaigns/4114749d-7362-42e8-b05d-48ef7984a91d/ad
 }
 ```
 
-Show more▼
-
 In the following example of `product_audiences` we target all users who have triggered the specific events PAGE\_VIEW, ADD\_CART, VIEW\_CONTENT, but not triggered a PURCHASE event on your website/app in the past 14 days = 1209600 seconds.
 
 `"product_audiences": [`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "PAGE_VIEW",`<br />`"retention_seconds": 1209600,`<br />`"operation": "INCLUDE"`<br />`},`<br />`{ ``"product_set": "{{product_set_id}}",`<br />`"event_type": "VIEW_CONTENT",`<br />`"retention_seconds": 1209600,`<br />`"operation": "INCLUDE"`<br />`},`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "ADD_CART",`<br />`"retention_seconds": 1209600,`<br />`"operation": "INCLUDE"`<br />`},`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "PURCHASE",`<br />`"retention_seconds": 1209600,`<br />`"operation": "EXCLUDE"`<br />`}`<br />`]`
 
-### Retargeting Example 2[​**](#retargeting-example-2 "Copy to clipboard")
+### Retargeting Example 2
 
-```
+```shell
 curl -X POST -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   -d '{"adsquads": [{"name": "DPA Retargeting Ad Squad - Add Cart","optimization_goal": "PIXEL_PURCHASE","status": "ACTIVE","campaign_id": "4114749d-7362-42e8-b05d-48ef7984a91d","type": "SNAP_ADS","targeting": {"regulated_content": false,"geos": [{"country_code": "us"}],"product_audiences": [{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "ADD_CART","retention_seconds": 2592000,"operation": "INCLUDE"},{"product_set": "da17a495-0392-448f-b4f4-f027ecdcb794","event_type": "PURCHASE","retention_seconds": 2592000,"operation": "EXCLUDE"}],"auto_expansion_options":{"interest_expansion_option":{"enabled": true},"custom_audience_expansion_option":{"enabled": true}}},"placement_v2": {"config": "AUTOMATIC"},"billing_event": "IMPRESSION","bid_strategy": "TARGET_COST","bid_micro": 1000000,"daily_budget_micro": 50000000,"start_time": "2020-06-16T23:25:34.370Z","end_time": "2020-06-21T06:59:59.000Z","pixel_id": "9315b2c2-3680-411d-b6c1-d17de25fc1e0","delivery_constraint": "DAILY_BUDGET","pacing_type": "STANDARD","product_properties": {"product_set_id": "da17a495-0392-448f-b4f4-f027ecdcb794"}}]}' \
@@ -3197,7 +3169,7 @@ https://adsapi.snapchat.com/v1/campaigns/4114749d-7362-42e8-b05d-48ef7984a91d/ad
 
 > The above request for Retargeting Example 2 returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5eea3a9800ff07b42dbea034bf0001737e616473617069736300016275696c642d37316537353330622d312d3335392d3300010122",
@@ -3265,13 +3237,11 @@ https://adsapi.snapchat.com/v1/campaigns/4114749d-7362-42e8-b05d-48ef7984a91d/ad
 }
 ```
 
-Show more▼
-
 In the following example of `product_audiences` we target all users who have triggered ADD\_CART, but not triggered a PURCHASE event on your website/app, in the past 30 days = 2592000 seconds.
 
 `"product_audiences": [`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "ADD_CART",`<br />`"retention_seconds": 2592000,`<br />`"operation": "INCLUDE"`<br />`},`<br />`{`<br />`"product_set": "{{product_set_id}}",`<br />`"event_type": "PURCHASE",`<br />`"retention_seconds": 2592000,`<br />`"operation": "EXCLUDE"`<br />`}`<br />`]`
 
-## Create a Creative[​**](#create-a-creative "Copy to clipboard")
+## Create a Creative
 
 For DPA, the following fields have been updated or added to the Creative object. Only Creatives of type WEB\_VIEW, APP\_INSTALL and DEEP\_LINK are supported now. To view the full list of Creative attributes visit [this](/marketing-api/Ads-API/creatives.md).
 
@@ -3284,14 +3254,14 @@ For DPA, the following fields have been updated or added to the Creative object.
 
 > IMPORTANT! Shopify advertisers using the [Snapchat Ads App for Shopify](https://apps.shopify.com/snapchat-ads) will have their "snap\_campaign\_id" URL parameter set to a default, unique identifier for web view and deep link ads. This is to ensure proper attribution in the Shopify Admin Dashboard. The "snap\_campaign\_id" URL parameter cannot be overwritten by the Snapchat URL Macros builder or with url\_macro\_parameters.
 
-### dynamic\_render\_properties[​**](#dynamic_render_properties "Copy to clipboard")
+### dynamic\_render\_properties
 
 | Attribute             | Description                                                                       | Required | Possible Values                                                                                                       |
 | --------------------- | --------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------- |
 | dynamic\_template\_id | ID of the Dynamic template to be used                                             | R        | Dynamic Template ID                                                                                                   |
 | product\_set\_id      | ID of the Product Set from which products will be selected to be shown in the ads | Yes      | Valid Product Set ID. Product Set must exist. Product Set must have products. Must match Ad Squad’s product\_set\_id. |
 
-```
+```shell
 curl -X POST \
   -d '{"creatives": [{"name": "DPA Ad", "ad_account_id": "497979f0-ed17-4971-8288-054883f1cbca", "type": "WEB_VIEW", "headline": "Shopping Forever", "call_to_action": "SHOP_NOW", "render_type": "DYNAMIC", "url_macro_parameters": "utm_campaign=adset.name&utm_content=ad.id","profile_properties": {"profile_id": "c0ea278b-0449-4369-88d6-636e5d925f70"}, "dynamic_render_properties": {"dynamic_template_id": "75aa5c00-cabf-4b37-991a-7462ecf9a1cc", "product_set_id": "62984de1-0c0c-46e6-a21b-14e9cf5e2523"}}]}' \
   -H "Content-Type: application/json" \
@@ -3301,7 +3271,7 @@ https://adsapi.snapchat.com/v1/adaccounts/497979f0-ed17-4971-8288-054883f1cbca/c
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5d8c2f9c00ff051b94bb93a0a70001737e616473617069736300016275696c642d35653536303765312d312d3239312d3500010124",
@@ -3336,9 +3306,7 @@ https://adsapi.snapchat.com/v1/adaccounts/497979f0-ed17-4971-8288-054883f1cbca/c
 }
 ```
 
-Show more▼
-
-## Create the Ad[​**](#create-the-ad "Copy to clipboard")
+## Create the Ad
 
 For DPA, the following fields have been updated or added to the Ad object. To view the full list of Ads attributes visit [this](/marketing-api/Ads-API/ads.md)
 
@@ -3349,7 +3317,7 @@ For DPA, the following fields have been updated or added to the Ad object. To vi
 | type          | Type of the Ad                             | Yes      | Must be set to REMOTE\_WEBPAGE, APP\_INSTALL or DEEP\_LINK. If type is APP\_INSTALL or DEEP\_LINK, Campaign must contain “measurement\_spec” for proper tracking.            |
 | render\_type  | The render type for the Dynamic Product Ad | Required | DYNAMIC                                                                                                                                                                      |
 
-```
+```shell
 curl -X POST \
   -d '{"ads": [{"name": "DPA Ad", "ad_squad_id": "57d7ad65-1a40-40da-9443-6eafb15b0273", "creative_id": "bb0c57ca-8bf2-4f15-8162-704e9c33d88e", "status": "PAUSED", "type": "REMOTE_WEBPAGE", "render_type": "DYNAMIC"}]}' \
   -H "Content-Type: application/json" \
@@ -3359,7 +3327,7 @@ https://adsapi.snapchat.com/v1/adsquads/57d7ad65-1a40-40da-9443-6eafb15b0273/ads
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5d8c331f00ff0a2bc7749e4dbc0001737e616473617069736300016275696c642d35653536303765312d312d3239312d3500010145",
@@ -3383,11 +3351,11 @@ https://adsapi.snapchat.com/v1/adsquads/57d7ad65-1a40-40da-9443-6eafb15b0273/ads
 }
 ```
 
-## Dynamic Templates[​**](#dynamic-templates "Copy to clipboard")
+## Dynamic Templates
 
 Dynamic Templates allows you to construct your own product template for use with your Dynamic Ads. The Dynamic Template entity is made up of a combination of Overlays and Text Overlays which define what the template will look like when it renders.
 
-### Dynamic Template Attributes[​**](#dynamic-template-attributes "Copy to clipboard")
+### Dynamic Template Attributes
 
 | Name                   | Description                                                                     | Required | Possible Values                                                                                                                        |
 | ---------------------- | ------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------------------------------------------------------------------------------- |
@@ -3405,11 +3373,11 @@ Dynamic Templates allows you to construct your own product template for use with
 
 \* The CAROUSEL and SLIDESHOW layout requires that the Creative is a Collection Ad.
 
-### text\_fields - Catalog specific[​**](#text_fields---catalog-specific "Copy to clipboard")
+### text\_fields - Catalog specific
 
 The options available for the `text_fields` depends on the vertical of the Catalog.
 
-#### COMMERCE catalog[​**](#commerce-catalog "Copy to clipboard")
+#### COMMERCE catalog
 
 The options available to the `text_fields` attribute when using the COMMERCE catalog.
 
@@ -3433,7 +3401,7 @@ The options available to the `text_fields` attribute when using the COMMERCE cat
 | Custom Label 3 | customLabel\_3       |
 | Custom Label 4 | customLabel\_4       |
 
-#### HOTELS catalog[​**](#hotels-catalog "Copy to clipboard")
+#### HOTELS catalog
 
 The options available to the `text_fields` attribute when using the HOTELS catalog.
 
@@ -3454,7 +3422,7 @@ The options available to the `text_fields` attribute when using the HOTELS catal
 | Custom Label 3    | customLabel\_3       |
 | Custom Label 4    | customLabel\_4       |
 
-#### FLIGHTS catalog[​**](#flights-catalog "Copy to clipboard")
+#### FLIGHTS catalog
 
 The options available to the `text_fields` attribute when using the FLIGHT catalog.
 
@@ -3473,7 +3441,7 @@ The options available to the `text_fields` attribute when using the FLIGHT catal
 | Custom Label 3      | customLabel\_3       |
 | Custom Label 4      | customLabel\_4       |
 
-### Overlay Attributes[​**](#overlay-attributes "Copy to clipboard")
+### Overlay Attributes
 
 | Name                      | Description                             | Required                      | Possible Values                                                                                                          |
 | ------------------------- | --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
@@ -3484,7 +3452,7 @@ The options available to the `text_fields` attribute when using the FLIGHT catal
 | opacity                   | Opacity of the overlay                  | O                             | Integer, between 75-100                                                                                                  |
 | text\_overlay\_properties | Text Overlay                            | O                             | See Text Overlay table                                                                                                   |
 
-### Text Overlay Attributes[​**](#text-overlay-attributes "Copy to clipboard")
+### Text Overlay Attributes
 
 | Name         | Description                                                           | Required | Possible Values                                       |
 | ------------ | --------------------------------------------------------------------- | -------- | ----------------------------------------------------- |
@@ -3492,7 +3460,7 @@ The options available to the `text_fields` attribute when using the FLIGHT catal
 | shape\_color | Color of background of text overlay                                   | O        | Represented as three- or six-digit hexadecimal number |
 | text\_color  | Color of the text in the text overlay                                 | R        | Represented as three- or six-digit hexadecimal number |
 
-## Preferred Image Tags[​**](#preferred-image-tags "Copy to clipboard")
+## Preferred Image Tags
 
 If a product feed includes the columns for additional images (`image.url` and `image.tag`) there is an option to use the attribute `preferred_image_tags` in the Dynamic Template.
 
@@ -3500,7 +3468,7 @@ When a Dynamic Template includes the `preferred_image_tags` attribute the Templa
 
 If no corresponding image url can be found in the product feed the image in the `image_link` column will be used for the Creative.
 
-### Preferred Image Tags Example[​**](#preferred-image-tags-example "Copy to clipboard")
+### Preferred Image Tags Example
 
 Here is a product feed that includes the columns required for additional images to be pulled into a Creative via the Dynamic Template.
 
@@ -3511,7 +3479,7 @@ Here is a product feed that includes the columns required for additional images 
 
 The below Dynamic Template uses `preferred_image_tags`, in this case the logic is instructed to look for the tag value *spectacles\_friday*, since this value is present in the Product feed the corresponding image URL in the product feed will be used for the Creative.
 
-```
+```json
 {
   "dynamic_template": {
     "name": "Preferred Image tags demo Template",
@@ -3525,7 +3493,7 @@ The below Dynamic Template uses `preferred_image_tags`, in this case the logic i
 }
 ```
 
-## Preferred Video Tags[​**](#preferred-video-tags "Copy to clipboard")
+## Preferred Video Tags
 
 A product feed can be used with Videos if it contains the columns `video.url` and `video.tag`.
 
@@ -3535,7 +3503,7 @@ If no video is found in the product feed, the logic will instead look at the `pr
 
 If neither a video or image can be found, the image in the `image_link` column will be used for the Creative.
 
-### Preferred Video Tags Example[​**](#preferred-video-tags-example "Copy to clipboard")
+### Preferred Video Tags Example
 
 Here is a product feed that includes the columns required for both additional images and for a video to be pulled into a Creative using a Dynamic Template.
 
@@ -3546,7 +3514,7 @@ Here is a product feed that includes the columns required for both additional im
 
 The below Dynamic Template specifies both `preferred_video_tags` and `preferred_image_tags`, the order of preference would be to first use the video for the tag `spectacles_hand` , if the video isn't available the second choice would be the image for the tag `spectacles_friday`, if that image isn't available the image in the `image_link` column will be used for the Creative.
 
-```
+```json
 {
   "dynamic_template": {
     "name": "Preferred Video and Image Tags demo Template",
@@ -3561,18 +3529,18 @@ The below Dynamic Template specifies both `preferred_video_tags` and `preferred_
 }
 ```
 
-## Media Requirements[​**](#media-requirements "Copy to clipboard")
+## Media Requirements
 
 The Media used for IMAGE/FRAME overlays within a Dynamic Template have the following requirements.
 
-### File Requirements[​**](#file-requirements "Copy to clipboard")
+### File Requirements
 
 | Name          | Description   | File Type  | File Dimension   | File size   |
 | ------------- | ------------- | ---------- | ---------------- | ----------- |
 | Overlay Frame | Used as frame | JPG or PNG | 1080px \* 1920px | maximum 2mb |
 | Overlay Image | Used as logo  | JPG or PNG | 200px \* 200px   | maximum 2mb |
 
-### Media Requirements[​**](#media-requirements-1 "Copy to clipboard")
+### Media Requirements
 
 | Attribute       | Description   | Required | Possible Values |
 | --------------- | ------------- | -------- | --------------- |
@@ -3581,9 +3549,9 @@ The Media used for IMAGE/FRAME overlays within a Dynamic Template have the follo
 | type            | Media Type    | R        | IMAGE           |
 | visibility      |               | R        | INVISIBLE       |
 
-## Create Dynamic Template[​**](#create-dynamic-template "Copy to clipboard")
+## Create Dynamic Template
 
-```
+```shell
 curl -X POST \
   -d '{"dynamic_templates": [{"ad_account_id": "82225ba6-7559-4000-9663-bace8adff5f2","name": "Test Template III","ios_url": "https://ads-interfaces.sc-cdn.net/adformats/templates/V2/index.html","android_url": "https://ads-interfaces.sc-cdn.net/adformats/templates/V2/index.html","layout": "FILL_WIDTH","text_fields": ["title","price"],"background_color": "FFFF00","overlay_specs": [{"type": "IMAGE","media_id": "e292db69-139f-41fb-b79b-4cb7ab2e9840","position": "BOTTOM_LEFT"},{"type": "FRAME","media_id": "e8aa0151-9a6f-48a0-bcaa-82fc4f714161","position": "CENTER","opacity": "80"},{"type": "TEXT","text": "meow meow","position": "BOTTOM_RIGHT","opacity": "80","text_overlay_properties": {"shape": "CIRCLE","shape_color": "09C","text_color": "4287F5"}},{"type": "TEXT","text": "woof woof","position": "TOP_RIGHT","opacity": "80","text_overlay_properties": {"shape": "PILL","shape_color": "09C","text_color": "000"}}]}]}' \
   -H "Content-Type: application/json" \
@@ -3593,7 +3561,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ee4011200ff030f7b28c958f70001737e616473617069736300016275696c642d32313965343130312d312d3335382d310001010a",
@@ -3652,23 +3620,21 @@ curl -X POST \
 }
 ```
 
-Show more▼
-
 This request creates a Dynamic Template.
 
-### HTTP Request[​**](#http-request-22 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/dynamic_templates`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description                                                         |
 | --------------- | ------------------------------------------------------------------- |
 | ad\_account\_id | The ID of the Ad Account where the Dynamic Template will be created |
 
-## Update Dynamic Template[​**](#update-dynamic-template "Copy to clipboard")
+## Update Dynamic Template
 
-```
+```shell
 curl -X PUT \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -3678,7 +3644,7 @@ curl -X PUT \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ee7660600ff0b01c7922c0efc0001737e616473617069736300016275696c642d32313965343130312d312d3335382d310001011e",
@@ -3738,30 +3704,28 @@ curl -X PUT \
 }
 ```
 
-Show more▼
-
 This request updates a Dynamic Template.
 
-### HTTP Request[​**](#http-request-23 "Copy to clipboard")
+### HTTP Request
 
 `PUT https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/dynamic_templates`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description              |
 | --------------- | ------------------------ |
 | ad\_account\_id | The ID of the Ad Account |
 
-## Get Dynamic Template by ID[​**](#get-dynamic-template-by-id "Copy to clipboard")
+## Get Dynamic Template by ID
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/dynamic_templates/baf5c1d9-7a86-4453-aba1-b27a9ce8348b" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ee3ec5000ff0553580d379f2c0001737e616473617069736300016275696c642d32313965343130312d312d3335382d3100010133",
@@ -3821,30 +3785,28 @@ curl "https://adsapi.snapchat.com/v1/dynamic_templates/baf5c1d9-7a86-4453-aba1-b
 }
 ```
 
-Show more▼
-
 This request gets a Template by it's template id.
 
-### HTTP Request[​**](#http-request-24 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/dynamic_templates/{dynamic_template_id}`
 
-### URL Parameters[​**](#url-parameters-2 "Copy to clipboard")
+### URL Parameters
 
 | Parameter             | Description                                |
 | --------------------- | ------------------------------------------ |
 | dynamic\_template\_id | The ID of the Dynamic Template to retrieve |
 
-## Get Dynamic Templates by Ad Account ID[​**](#get-dynamic-templates-by-ad-account-id "Copy to clipboard")
+## Get Dynamic Templates by Ad Account ID
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/dynamic_templates" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ee4060700ff0d381e5ae4f67a0001737e616473617069736300016275696c642d32313965343130312d312d3335382d3100010107",
@@ -3955,20 +3917,18 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-Show more▼
-
 This request gets all Dynamic Templates under an Ad Account.
 
-### HTTP Request[​**](#http-request-25 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/dynamic_templates`
 
-### URL Parameters[​**](#url-parameters-3 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description              |
 | --------------- | ------------------------ |
 | ad\_account\_id | The ID of the Ad Account |
 
-## Reporting[​**](#reporting "Copy to clipboard")
+## Reporting
 
 All standard reporting metrics and granularities are supported for DPA. Please refer to the [DPA reporting section](/marketing-api/Ads-API/measurement.md#reporting-for-dynamic-product-ads-dpa) for more details

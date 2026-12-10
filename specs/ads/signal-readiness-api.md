@@ -2,7 +2,7 @@
 
 Using the Signal Readiness API, partners can access the Signal Readiness scores and recommendations that are available to advertisers in [Events Manager](https://businesshelp.snapchat.com/s/article/events-manager) within Snap Ads Manager.
 
-## What is the Signal Readiness Score?[​**](#what-is-the-signal-readiness-score "Copy to clipboard")
+## What is the Signal Readiness Score?
 
 The Signal Readiness Score indicates how effective the customer parameters and identity signals passed with your app and web conversion events may be at matching to a Snapchat account.
 
@@ -10,28 +10,28 @@ Matched events help you deliver your ads to Snapchatters who are more likely to 
 
 Learn more about Signal Readiness in this [help center article](https://businesshelp.snapchat.com/s/article/event-quality-score).
 
-## Understanding Your Signal Readiness Score[​**](#understanding-your-signal-readiness-score "Copy to clipboard")
+## Understanding Your Signal Readiness Score
 
 There are three scores that indicate how effective the parameters you are sending are at matching to a Snapchat account.
 
 ![Signal Readiness Explainer](/assets/images/signal-readiness-explainer-b6ba08b642e88f3e8db1801c462f5285.png)
 
-## Using this API for a Public-Facing UI[​**](#using-this-api-for-a-public-facing-ui "Copy to clipboard")
+## Using this API for a Public-Facing UI
 
 This API is intended for approved partners and advertisers to troubleshoot or monitor signal readiness for internal purposes. Any use of data from this API on a public-facing user interface must first be reviewed and approved by the Snap team. If you would like to display information from this API publicly, please contact your Snap representative for approval.
 
-## Authentication[​**](#authentication "Copy to clipboard")
+## Authentication
 
 This API requires you to pass a bearer token in the Authorization header:
 
-```
+```shell
 curl 'https://adsapi.snapchat.com/v1/pixels/{{Pixel Id}}/event_quality_scores' \
 --header 'Authorization: Bearer {{API ACCESS TOKEN HERE}}'
 ```
 
 This API accepts two types of tokens: the **Long Lived Conversions API token** and the **Snap OAuth token**.
 
-### Long Lived CAPI token[​**](#long-lived-capi-token "Copy to clipboard")
+### Long Lived CAPI token
 
 Follow the steps below to obtain a Long Lived CAPI Token. Long Lived tokens are valid until they are deleted in the Ads Manager.
 
@@ -41,48 +41,48 @@ Follow the steps below to obtain a Long Lived CAPI Token. Long Lived tokens are 
 4. You may generate multiple tokens and can also delete these tokens to invalidate them. These tokens do not expire and you do not need to refresh access.
 5. Long lived tokens can only be used for the pixel and app IDs that belong to the Org where the token has been generated.
 
-### Snap OAuth token[​**](#snap-oauth-token "Copy to clipboard")
+### Snap OAuth token
 
 This token can be obtained by following the OAuth flow described in this [documentation](/marketing-api/Ads-API/authentication.md). Note that OAuth tokens are only valid for 60 minutes and must be refreshed when they expire.
 
-## Rate Limiting[​**](#rate-limiting "Copy to clipboard")
+## Rate Limiting
 
 The rate limit differs depending on the token used.
 
 * **Long Lived CAPI Token**: We recommend a 1000 request/second limit.
 * **OAuth Token**: Rate limits are implemented both at App and Token level, the App is able to support an overall average volume of 20 requests/second, individual Access tokens issued by the App can make requests at an average of 10 requests/second.
 
-## API Spec[​**](#api-spec "Copy to clipboard")
+## API Spec
 
-### Pixel endpoint[​**](#pixel-endpoint "Copy to clipboard")
+### Pixel endpoint
 
-```
+```shell
 curl 'https://adsapi.snapchat.com/v1/pixels/{{Pixel Id}}/event_quality_scores?locale={{Locale Code}}' \
 --header 'Authorization: Bearer {{API ACCESS TOKEN HERE}}'
 ```
 
-#### Path parameters[​**](#path-parameters "Copy to clipboard")
+#### Path parameters
 
 | Parameter | Description                                              | Example                          |
 | --------- | -------------------------------------------------------- | -------------------------------- |
 | Pixel Id  | The ID of the pixel to get the event quality scores for. | `57ad1ad-600076e-58fa375-e19284` |
 
-#### Query parameters[​**](#query-parameters "Copy to clipboard")
+#### Query parameters
 
 | Parameter   | Description                                                                                                                                          | Example                   |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | Locale Code | The locale code to get the event quality scores for. Supported locales are `en-US`, `ar`, `fr-FR`, `de-DE`, `en-GB`, `zh-CN`, `es-ES`, `es-MX`, `es` | `es-ES`, `en-US`, `de-DE` |
 
-#### Sample request[​**](#sample-request "Copy to clipboard")
+#### Sample request
 
-```
+```shell
 curl 'https://adsapi.snapchat.com/v1/pixels/808bc6d0-4cd9-4b08-930f-f2912081eea5/event_quality_scores?locale=en-US' \
 --header 'Authorization: Bearer {{API ACCESS TOKEN HERE}}'
 ```
 
-#### Sample response[​**](#sample-response "Copy to clipboard")
+#### Sample response
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6808199600ff096f996664635e0001737e7465616d6b6f363139000161646d616e616765722d6170693a6275696c642d312d3937392d310001013e",
@@ -125,37 +125,35 @@ curl 'https://adsapi.snapchat.com/v1/pixels/808bc6d0-4cd9-4b08-930f-f2912081eea5
 }
 ```
 
-Show more▼
+### App endpoint
 
-### App endpoint[​**](#app-endpoint "Copy to clipboard")
-
-```
+```shell
 curl 'https://adsapi.snapchat.com/v1/mobile_apps/{{Snap App Id}}/event_quality_scores?locale={{Locale Code}}' \
 --header 'Authorization: Bearer {{API ACCESS TOKEN HERE}}'
 ```
 
-#### Path parameters[​**](#path-parameters-1 "Copy to clipboard")
+#### Path parameters
 
 | Parameter   | Description                                            | Example                          |
 | ----------- | ------------------------------------------------------ | -------------------------------- |
 | Snap App Id | The ID of the app to get the event quality scores for. | `57ad1ad-600076e-58fa375-e19284` |
 
-#### Query parameters[​**](#query-parameters-1 "Copy to clipboard")
+#### Query parameters
 
 | Parameter   | Description                                                                                                                                          | Example                   |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
 | Locale Code | The locale code to get the event quality scores for. Supported locales are `en-US`, `ar`, `fr-FR`, `de-DE`, `en-GB`, `zh-CN`, `es-ES`, `es-MX`, `es` | `es-ES`, `en-US`, `de-DE` |
 
-#### Sample request[​**](#sample-request-1 "Copy to clipboard")
+#### Sample request
 
-```
+```shell
 curl 'https://adsapi.snapchat.com/v1/mobile_apps/808bc6d0-4cd9-4b08-930f-f2912081eea5/event_quality_scores?locale=es-MX' \
 --header 'Authorization: Bearer {{API ACCESS TOKEN HERE}}'
 ```
 
-#### Sample response[​**](#sample-response-1 "Copy to clipboard")
+#### Sample response
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "6808294b00ff0659765ed71b150001737e7465616d6b6f363139000161646d616e616765722d6170693a6275696c642d312d3937392d3100010123",
@@ -192,9 +190,7 @@ curl 'https://adsapi.snapchat.com/v1/mobile_apps/808bc6d0-4cd9-4b08-930f-f291208
 }
 ```
 
-Show more▼
-
-### Response fields[​**](#response-fields "Copy to clipboard")
+### Response fields
 
 | Field                  | Description                                    | Examples                               |
 | ---------------------- | ---------------------------------------------- | -------------------------------------- |

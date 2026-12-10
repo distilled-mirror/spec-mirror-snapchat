@@ -2,26 +2,26 @@
 
 An Organization represents an brand, partner or ad agency, creation happens via [Snap Business Manager](https://business.snapchat.com/).
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute | Description       | Required | Possible Values |
 | --------- | ----------------- | -------- | --------------- |
 | name      | Organization name | R        |                 |
 
-## Create an Organization[​**](#create-an-organization "Copy to clipboard")
+## Create an Organization
 
 The only way to set up an Organization is to sign up for a [Business account](https://businesshelp.snapchat.com/en-US/article/get-started) with Snap Business Manager.
 
-## Get All Organizations[​**](#get-all-organizations "Copy to clipboard")
+## Get All Organizations
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/me/organizations" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57affee300ff0d91229fabb9710001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010110",
@@ -60,24 +60,22 @@ curl "https://adsapi.snapchat.com/v1/me/organizations" \
 }
 ```
 
-Show more▼
-
 This endpoint retrieves all organizations.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/me/organizations`
 
-## Get All Organizations with Ad Accounts[​**](#get-all-organizations-with-ad-accounts "Copy to clipboard")
+## Get All Organizations with Ad Accounts
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/me/organizations?with_ad_accounts=true" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5b985a7300ff0b4b064df945b80001737e616473617069736300016275696c642d33346634346232622d312d3230302d320001011f",
@@ -150,24 +148,22 @@ curl "https://adsapi.snapchat.com/v1/me/organizations?with_ad_accounts=true" \
 }
 ```
 
-Show more▼
-
 This endpoint retrieves all organizations the user has access to and the ad accounts beneath each of those organizations. The roles attribute holds shows the role that the user holds within the Ad Account in question, Ad Account roles are explain in the [Roles section](/marketing-api/Ads-API/roles.md).
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/me/organizations?with_ad_accounts=true`
 
-## Get a Specific Organization[​**](#get-a-specific-organization "Copy to clipboard")
+## Get a Specific Organization
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/organizations/40d6719b-da09-410b-9185-0cc9c0dfed1d" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5928472c00ff04f7eaae709d770001737e7465616d6b6f363139000161646d616e616765722d61706",
@@ -193,11 +189,11 @@ curl "https://adsapi.snapchat.com/v1/organizations/40d6719b-da09-410b-9185-0cc9c
 
 This endpoint retrieves a specific organization.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/<ID>`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter | Description                            |
 | --------- | -------------------------------------- |

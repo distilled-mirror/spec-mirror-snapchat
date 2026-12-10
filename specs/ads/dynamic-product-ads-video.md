@@ -2,13 +2,13 @@
 
 It's possible to supply a video asset for Dynamic Product Ads, in this scenario the product is referred to as Product Level Video Ads (PLV). When Dynamic Product Ads are fetching a video resource from a product feed a specific set up is needed.
 
-## Overview[​**](#overview "Copy to clipboard")
+## Overview
 
 Product Level Video Ads are dependent on a new attribute named `preferred_video_tags` at the Dynamic Template level, this attribute allows the user to specify a tag for the column in which a video can be found for a product. When a preferred video tag is provided on a Creative, Snap will acknowledge Product Level Video media for the ad and look for the corresponding video tag in the product.
 
 The new attribute `preferred_video_tags` works alongside the existing `preferred_image_tags` to create a fallback logic. The fallback logic allows advertisers to serve a 1:1 image in those cases where a video is not present for a product, this may be when there is a mix of video and non-video media available for products in the same product set, or when a video has failed to ingest.
 
-## Dynamic Product Ads - additions and requirements[​**](#dynamic-product-ads---additions-and-requirements "Copy to clipboard")
+## Dynamic Product Ads - additions and requirements
 
 Product level video ads build on the current Dynamic Product Ads that Snap offers and many entities remain the same, there has however been an introduction of some new attributes.
 
@@ -21,7 +21,7 @@ Product level video ads build on the current Dynamic Product Ads that Snap offer
 | **Creative**         | Types supported are WEB\_VIEW, APP\_INSTALL, DEEP\_LINK                                                                                      |
 | **Dynamic Template** | New attribute `preferred_video_tags` introduced, `layout` value is required to be `AUTOMATIC`, other layout values are not supported for PLV |
 
-## Preview Options[​**](#preview-options "Copy to clipboard")
+## Preview Options
 
 Product Level Video Ads can be previewed several different ways, if you wish to use the Creative Preview API to allow users to preview the Creative in your own application you can obtain the API reference document for the Creative Preview API by speaking to your named contact at Snap.
 
@@ -32,7 +32,7 @@ Product Level Video Ads can be previewed several different ways, if you wish to 
 | Snap Ads Manager (ads.snapchat.com)                                                                                                | ✅           |
 | Snapcode Preview (ads manager / marketing API)                                                                                     | ✅           |
 
-## Video file specifications[​**](#video-file-specifications "Copy to clipboard")
+## Video file specifications
 
 Video file specifications:
 
@@ -42,7 +42,7 @@ Video file specifications:
 * Min Duration: 3 seconds
 * .mp4 or .mov and H.264 encoded
 
-## Catalog Setup[​**](#catalog-setup "Copy to clipboard")
+## Catalog Setup
 
 Within the catalog, advertisers can provide one video per product using the `video` column in the product feed, video can have up to 20 `tag` columns that map to the video.
 
@@ -54,7 +54,7 @@ Within the catalog, advertisers can provide one video per product using the `vid
 | video\[0].tag\[...] | …                                                                   | …                                                       |
 | video\[0].tag\[19]  | spectacles\_chrome                                                  | tag that maps to video\[0]                              |
 
-## Product Search[​**](#product-search "Copy to clipboard")
+## Product Search
 
 The product search method can be used to verify that Video and Image media provided via the Product Feed has been ingested.
 
@@ -69,7 +69,7 @@ The `video_media` node contains `url`, `tags`, `internal_url_status` and `intern
 
 Image media stored in the `image[x].url` column is returned as `additional_media`, there can be up to 20 individual `image[x].url` columns per product, each one of these can have up to 20 individual `image[x].tag[y]` entries
 
-### Example - Product Search[​**](#example---product-search "Copy to clipboard")
+### Example - Product Search
 
 This product search surfaces the `video_media` node for the products within the Product Set, it also surfaces the `additional_media` which are additional images.
 
@@ -77,7 +77,7 @@ This product search surfaces the `video_media` node for the products within the 
 
 **Body:**
 
-```
+```json
 {
   "filter": {
     "AND": [
@@ -98,7 +98,7 @@ This product search surfaces the `video_media` node for the products within the 
 
 **Response:**
 
-```
+```json
 {
   "sub_request_status": "SUCCESS",
   "product": {
@@ -158,27 +158,25 @@ This product search surfaces the `video_media` node for the products within the 
 ...
 ```
 
-Show more▼
-
-## Dynamic Template Setup and Ad serving logic[​**](#dynamic-template-setup-and-ad-serving-logic "Copy to clipboard")
+## Dynamic Template Setup and Ad serving logic
 
 A minimum of two different attributes (`“layout”:”AUTOMATIC”` and `preferred_video_tags`) are required for the Dynamic Template entity in order to use Product level video ads, however it’s possible to also include preferred image tags (`preferred_image_tags`) to set a fallback to an image in case a video is not present for the product in question.
 
-### Layout[​**](#layout "Copy to clipboard")
+### Layout
 
 Product level videos require the Automatic layout (`“layout”:”AUTOMATIC”`), any other layouts (`FILL_WIDTH`, `FILL_HEIGHT`, `FIT` etc) will not surface a product video despite the presence of preferred video tags in the catalog and preferred video tags in the Dynamic Template.
 
-### Preferred Video Tags[​**](#preferred-video-tags "Copy to clipboard")
+### Preferred Video Tags
 
 To surface a video in ads it’s a requirement to use Preferred video tags (`preferred_video_tags`) , this attribute contains one or more tags referring to videos, listed in the priority that they should be used. Right now it’s only possible for a product feed to have one video per product, that video can have up to 20 tags.
 
-### Preferred Image Tags[​**](#preferred-image-tags "Copy to clipboard")
+### Preferred Image Tags
 
 Using preferred image tags (`preferred_image_tags`) is optional, if they are present in the dynamic template a fallback logic will look for the image(s) referred to in the preferred image tags if the intended Video media is not available.
 
 If an image is used the style of the Ad will use the new 1:1 ratio for Single Product ads which Snap introduced in Q3.
 
-### Ad serving - Fallback logic[​**](#ad-serving---fallback-logic "Copy to clipboard")
+### Ad serving - Fallback logic
 
 At the point of serving our algorithm will follow this logic:
 
@@ -188,7 +186,7 @@ At the point of serving our algorithm will follow this logic:
 
 ***
 
-### Ad serving - Fallback legend[​**](#ad-serving---fallback-legend "Copy to clipboard")
+### Ad serving - Fallback legend
 
 | Priority | Logic                                                             | Type  | Media Ratio |
 | -------- | ----------------------------------------------------------------- | ----- | ----------- |
@@ -198,7 +196,7 @@ At the point of serving our algorithm will follow this logic:
 
 ***
 
-## Example - Product feed and Dynamic Template[​**](#example---product-feed-and-dynamic-template "Copy to clipboard")
+## Example - Product feed and Dynamic Template
 
 Here is a product feed that makes use of both videos and images, and a Dynamic Template configuration that makes use of both preferred video tags and preferred image tags.
 
@@ -207,11 +205,11 @@ Here is a product feed that makes use of both videos and images, and a Dynamic T
 | A001 | Spectacles Classic | `https://developers.snap.com/assets/images/white-bg-spectacles3-1020x1020.jpg`  | 150   | IN\_STOCK    | `https://developers.snap.com/assets/images//spectacles-original.mov` | spectacles\_hand  | `https://developers.snap.com/assets/images/spectacles3-1020x1020.jpg`    | spectacles\_friday |
 | A002 | Spectacles Charger | `https://https://developers.snap.com/assets/images/white-bg-cable1020x1020.png` | 45    | IN\_STOCK    | `https://developers.snap.com/assets/images/spectacles-cable.mov`     | spectacles\_hand  | `https://developers.snap.com/assets/images/charging-cable-1020x1020.jpg` | spectacles\_friday |
 
-### Example - Dynamic Template with Preferred Video Tags[​**](#example---dynamic-template-with-preferred-video-tags "Copy to clipboard")
+### Example - Dynamic Template with Preferred Video Tags
 
 The below Dynamic Template uses `preferred_video_tags` and `preferred_image_tags`, the order of preference would be to first use the tag found in `preferred_video_tags`, if that video does not exist the entries in the `preferred_image_tags` would be used. If there is no matching image for the `preferred_image_tags` the ad would default to the `image_link`.
 
-```
+```json
 {
   "dynamic_template": {
     "name": "Dynamic Template for Domino Collection Ad",

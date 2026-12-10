@@ -7,7 +7,7 @@
 | 403         | Your org doesn't have access to the requested `ad_account_id`. Confirm the advertiser has shared the account at View tier and that a member of your org holds the Data Analyst/`reports` role on it (see [Onboarding](/marketing-api/Ads-API/MMM-API/onboarding.md#add-an-advertiser)). |
 | 404         | Either the `report_run_id` is unknown, or your org hasn't been enabled for MMM API access. If you've verified the run ID, contact your Snap point of contact to confirm your org's MMM allowlist status.                                                                                |
 
-## Access checklist[​**](#access-checklist "Copy to clipboard")
+## Access checklist
 
 If a report request is failing and the status code alone doesn't make the cause obvious, walk through this list in order:
 
@@ -17,4 +17,4 @@ If a report request is failing and the status code alone doesn't make the cause 
 4. **Has your org admin assigned the Data Analyst/`reports` role to the calling user on that account?** A share alone doesn't grant access; the role assignment does. Missing this also surfaces as a 403.
 5. **Is the request itself well-formed?** Check required fields, that `start_date` isn't before 2023-01-01, and parameter values against the [request reference](/marketing-api/Ads-API/MMM-API/request-and-download-reports.md#step-3-submit-a-report-request).
 
-A 404 on a report request can mean either an unknown `report_run_id` or an org that isn't MMM-enabled. There's no way to distinguish the two from the response alone, since both resolve the same way: confirm the run ID first, then check with Snap if it's correct.
+> **Note:** A 404 on a report request can mean either an unknown `report_run_id` or an org that isn't MMM-enabled. There's no way to distinguish the two from the response alone, since both resolve the same way: confirm the run ID first, then check with Snap if it's correct.

@@ -1,6 +1,6 @@
 # Get Started
 
-## Overview[​**](#overview "Copy to clipboard")
+## Overview
 
 1. **Activate access to the Snap Marketing API**
    <br />
@@ -12,23 +12,23 @@
    <br />
    Once allowlisted, use the [discover endpoint](/marketing-api/Public-Profile-API/CreatorDiscovery.md#discover-creators) to search for public profiles.
 
-## Access Request[​**](#access-request "Copy to clipboard")
+## Access Request
 
 This API requires allow listing to access. Once you have [obtained app credentials](#setting-up-the-oauth-app), send an email to your Snap point of contact with your OAuth client id and a description of your intended use. Please do not send your client secret.
 
-## Authentication[​**](#authentication "Copy to clipboard")
+## Authentication
 
 The Snapchat Marketing API uses access tokens to control access and authenticate requests, the access token will reflect the [user permissions](https://businesshelp.snapchat.com/s/article/roles-permissions?language=en_US) when used in API requests. The access token should be included in all API requests to the server in the Authorization header in the following way:
 
-```
+```sh
 Authorization: Bearer <ACCESS_TOKEN>
 ```
 
-## OAuth Set Up Steps[​**](#oauth-set-up-steps "Copy to clipboard")
+## OAuth Set Up Steps
 
 This section provides comprehensive instructions on setting up and using the Public Profile API and is designed to help you maximize your engagement and effectiveness on Snapchat.
 
-### Public vs Authorized Endpoints[​**](#public-vs-authorized-endpoints "Copy to clipboard")
+### Public vs Authorized Endpoints
 
 **Public Endpoints**: These endpoints do not require profile owner authorization and are useful for accessing basic metadata and stats about any Public Profile on Snapchat. They return only a subset of publicly available information. These endpoints share a common public prefix, such as `/public/v1/[PLURAL_PARENT_ENTITY_NAME]`.
 
@@ -37,7 +37,7 @@ This section provides comprehensive instructions on setting up and using the Pub
 1. **Creator OAuth**: Creators authorize data sharing via OAuth, allowing API partners to access a subset of endpoints specific to their profiles without requiring individual authorization.
 2. **Opt-in Data Sharing**: Creators may choose to share their insights publicly, facilitating access to authorized data without individual profile owner authorization.
 
-### Prerequisites For Using The Public Profile API[​**](#prerequisites-for-using-the-public-profile-api "Copy to clipboard")
+### Prerequisites For Using The Public Profile API
 
 To use the Public Profile API effectively, you will need an access token for every API request. This token represents the user making the request.
 
@@ -49,7 +49,7 @@ To use the Public Profile API effectively, you will need an access token for eve
 * **An OAuth App**. Set up within your organization. We advise reading this complete guide before setting up the OAuth App, as you will need to decide on a `redirect_uri` to use.
 * **A Software Tool**. Examples include Postman, Fiddler, or any application that allows you to send HTTP requests to our API servers.
 
-### Setting up the OAuth App[​**](#setting-up-the-oauth-app "Copy to clipboard")
+### Setting up the OAuth App
 
 1. Create a Snapchat user by downloading the mobile iOS or Android application from [here](https://www.snapchat.com/download).
 
@@ -69,7 +69,7 @@ To use the Public Profile API effectively, you will need an access token for eve
 
 6. Substitute the **client\_id** and **redirect\_uri** in this link:
    <!-- -->
-   ```
+   ```text
    https://accounts.snapchat.com/login/oauth2/authorize?response_type=code&client_id={your_client_id}&redirect_uri={your_redirect_uri}&scope=snapchat-profile-api&state=wmKkg0TWgppW8PTBZ20sldUmF7hwvU
    ```
    <!-- -->
@@ -85,13 +85,13 @@ To use the Public Profile API effectively, you will need an access token for eve
 
 At this stage, you should have obtained a **client\_id**, **client\_secret**, **code**, and **redirect\_uri**, which are necessary to generate access tokens.
 
-### Generating an Access Token[​**](#generating-an-access-token "Copy to clipboard")
+### Generating an Access Token
 
 Please follow the following steps to generate an access token that can be used to query the public endpoints of the Public Profile API.
 
 **Example Request**
 
-```
+```sh
 curl -X POST \
   -d "grant_type=authorization_code" \
   -d "client_id=7eacd8be-d6ac-41df-9129-c0f75a2c642d" \
@@ -103,7 +103,7 @@ curl -X POST \
 
 **Example Response**
 
-```
+```json
 {
   "access_token": "eyJpc3MiOiJodHRwczpcL1...TruHKTAUIh2XMxWvapkbyw",
   "token_type": "Bearer",
@@ -115,13 +115,13 @@ curl -X POST \
 
 Make sure to store the **access token** and **refresh token** in your backend and use it in your backend to make calls to the endpoints of our API.
 
-### Refreshing an Access Token[​**](#refreshing-an-access-token "Copy to clipboard")
+### Refreshing an Access Token
 
 Maintaining continuous access to Snapchatʼs Public Profile API is crucial for ongoing operations and data retrieval without interruption. This section details the process for refreshing an access token once it expires. Access tokens are designed with a limited lifespan to enhance security, requiring a refresh to extend their validity. By following these instructions, you can ensure that your application retains active and authorized access to both public and authorized endpoints, allowing uninterrupted management and analysis of Public Profile data.
 
 **Example Request**
 
-```
+```sh
 curl -X POST \
  -d "refresh_token={refresh_token}" \
  -d "client_id={client_id}" \
@@ -132,7 +132,7 @@ curl -X POST \
 
 **Example Response**
 
-```
+```json
 {
   "access_token": "eyJpc3MiOiJodHRwczpcL1...upvJnQSoQ",
   "token_type": "Bearer",
@@ -144,7 +144,7 @@ curl -X POST \
 
 More information on refreshing access tokens can be found [here](https://developers.snap.com/marketing-api/Ads-API/authentication#refresh-the-access-token).
 
-### Querying Public Profile API Public Endpoints[​**](#querying-public-profile-api-public-endpoints "Copy to clipboard")
+### Querying Public Profile API Public Endpoints
 
 The `/public` endpoints of the Public Profile API do not require authentication from individual users. Please follow the steps in the [Setting up the OAuth App](#setting-up-the-oauth-app) section if you only want to interact with public endpoints.
 
@@ -152,14 +152,14 @@ An example of a public endpoint is the [Get Profile by Profile ID](/marketing-ap
 
 **Example Request**
 
-```
+```sh
 curl "https://businessapi.snapchat.com/public/v1/public_profiles/76da494b-76bc-4bbb-bb27-c5a66fb0d1ab" \
 -H "Authorization: Bearer eyJpc3MiOiJodHRwczpcL1…upvJnQSoQ"
 ```
 
 **Example Response**
 
-```
+```json
 {
   "request_id": "e52d33c1-73e4-48d4-bbaa-aa24a2afd2e2",
   "request_status": "SUCCESS",
@@ -190,7 +190,7 @@ curl "https://businessapi.snapchat.com/public/v1/public_profiles/76da494b-76bc-4
 
 More on the Profiles API can be found [here](https://developers.snap.com/marketing-api/Public-Profile-API/Profiles).
 
-### Querying Public Profile API Authorized Endpoints[​**](#querying-public-profile-api-authorized-endpoints "Copy to clipboard")
+### Querying Public Profile API Authorized Endpoints
 
 To access public profile data about creators and brands through authorized endpoints, partners must first obtain authorization from these creators. This process involves sending a specific authorization URL to creators, which they must visit to grant permissions.
 
@@ -202,7 +202,7 @@ To access public profile data about creators and brands through authorized endpo
 
      GET
 
-     ```
+     ```sh
      https://accounts.snapchat.com/login/oauth2/authorize?response_type=code&client_id={your_client_id}&redirect_uri={your_redirect_uri}&scope=snapchat-profile-api&state={unique_state}
      ```
 
@@ -225,7 +225,7 @@ To access public profile data about creators and brands through authorized endpo
 
    * **Example request**
 
-     ```
+     ```sh
      curl -X POST \
      -d "grant_type=authorization_code&code={authorization_code}&redirect_uri={your_redirect_uri}&client_id={your_client_id}&client_secret={your_client_secret}" \
      https://accounts.snapchat.com/login/oauth2/token
@@ -237,13 +237,13 @@ To access public profile data about creators and brands through authorized endpo
 
 This process ensures secure and authorized access to sensitive creator data, supporting your application's needs for analytics and content management from Snapchat.
 
-### Troubleshooting Set Up[​**](#troubleshooting-set-up "Copy to clipboard")
+### Troubleshooting Set Up
 
 * **Why am I receiving an Internal Server Error 500 when trying to retrieve snaps by story ID?**<br />The error occurs because the request is processing too much data, leading to a timeout. You can resolve this issue by specifying the `created_at` and `ended_at` parameters in your request. This approach limits the data range, ensuring the query is manageable and efficient. For example, to access Snaps from May 1st to May 15th, 2024, your request would look like this:
 
   GET
 
-  ```
+  ```sh
   https://businessapi.snapchat.com/v1/public_profiles/c3aa5dcf-8538-4f4f-8f00-117466b8cfda/stories/8e85d9b8-fd14-593c-9df5-2deb5c9d4566/snaps?created_at=2024-05-01T00:00:00Z&ended_at=2024-05-15T00:00:00Z
   ```
 

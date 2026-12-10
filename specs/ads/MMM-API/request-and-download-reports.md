@@ -2,11 +2,11 @@
 
 Once your org is set up and at least one advertiser has shared an ad account with the Data Analyst role assigned (see [Onboarding](/marketing-api/Ads-API/MMM-API/onboarding.md)), use this flow whenever you need data. The MMM API is asynchronous: submit a report request, poll for completion, then download the file. All requests use the base URL `https://adsapi.snapchat.com`.
 
-## Step 1: Get a valid access token[​**](#step-1-get-a-valid-access-token "Copy to clipboard")
+## Step 1: Get a valid access token
 
 An `access_token` is valid for 3600 seconds. If it's expired, get a new one with your `refresh_token`:
 
-```
+```shell
 curl -X POST \
   -d "grant_type=refresh_token" \
   -d "refresh_token={refresh_token}" \
@@ -15,20 +15,20 @@ curl -X POST \
   https://accounts.snapchat.com/login/oauth2/access_token
 ```
 
-## Step 2: Enumerate your shared ad accounts[​**](#step-2-enumerate-your-shared-ad-accounts "Copy to clipboard")
+## Step 2: Enumerate your shared ad accounts
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/me/source_organizations?shared_entity_type=ad_account" \
   -H "Authorization: Bearer {access_token}"
 ```
 
 The response lists each advertiser organization and the ad accounts it has shared with you, along with the roles your org holds on each account. If an account you expect is missing, no member of your org has been assigned a role on it yet. Return to [Onboarding, Step 3](/marketing-api/Ads-API/MMM-API/onboarding.md#step-3-assign-the-data-analyst-role).
 
-## Step 3: Submit a report request[​**](#step-3-submit-a-report-request "Copy to clipboard")
+## Step 3: Submit a report request
 
 Send one request per ad account.
 
-```
+```shell
 curl -X POST \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {access_token}" \
@@ -52,7 +52,7 @@ curl -X POST \
 
 Response:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "...",
@@ -68,9 +68,9 @@ Response:
 }
 ```
 
-## Step 4: Poll for status[​**](#step-4-poll-for-status "Copy to clipboard")
+## Step 4: Poll for status
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/mmm/reports/{report_run_id}" \
   -H "Authorization: Bearer {access_token}"
 ```
@@ -84,7 +84,7 @@ curl "https://adsapi.snapchat.com/v1/mmm/reports/{report_run_id}" \
 
 Completed response:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "...",
@@ -101,11 +101,11 @@ Completed response:
 }
 ```
 
-## Step 5: Download the report[​**](#step-5-download-the-report "Copy to clipboard")
+## Step 5: Download the report
 
 Send a `GET` request to the `result` URL directly (no `Authorization` header needed). The response body is a CSV or JSON file, depending on the `format` you requested. The link expires after approximately 7 days; if it expires, re-poll the `report_run_id` to get a fresh one.
 
-## Limits[​**](#limits "Copy to clipboard")
+## Limits
 
 * **Earliest `start_date`:** 2023-01-01. This floor moves forward over time; there's no maximum lookback window.
 

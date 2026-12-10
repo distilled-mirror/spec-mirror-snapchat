@@ -1,15 +1,15 @@
 # User
 
-## Get Authenicated User[​**](#get-authenicated-user "Copy to clipboard")
+## Get Authenicated User
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/me"
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 "me": {
         "id": "a22b5575-9052-437e-96c1-db781d62d203",
         "updated_at": "2018-09-28T23:33:01.706Z",
@@ -30,6 +30,6 @@ curl "https://adsapi.snapchat.com/v1/me"
 
 This endpoint retrieves information about the Snapchat user that is represented by the access token used, the information includes the `snapchat_username`.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/me`

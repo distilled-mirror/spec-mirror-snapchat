@@ -2,7 +2,7 @@
 
 Ad Engagement Audiences provide a way to target users who have taken a specific action on ads with an ad account or specific campaign(s) within an ad account.
 
-## Attributes[​**](#attributes "Copy to clipboard")
+## Attributes
 
 | Attribute           | Description                              | Required | Possible Values                      |
 | ------------------- | ---------------------------------------- | -------- | ------------------------------------ |
@@ -13,7 +13,7 @@ Ad Engagement Audiences provide a way to target users who have taken a specific 
 | source\_subtype     | Overall data source subtype              | R        | AD\_ENGAGEMENT                       |
 | retention\_in\_days | # of days to retain audience members     | R        | Keep this value at 395 days          |
 
-### Engagement Specs[​**](#engagement-specs "Copy to clipboard")
+### Engagement Specs
 
 Each object in `engagement_specs` is OR(ed) by default, it's the only operative supported.
 
@@ -23,7 +23,7 @@ Each object in `engagement_specs` is OR(ed) by default, it's the only operative 
 | source\_type     | The entity type used to seed the audience                                                                            | R        | AD\_SQUAD, CAMPAIGN, AD\_ACCOUNT                                                                                                                   |
 | source\_id       | The ID of the entity used to seed the audience, these entities must live in the Ad Account specified for the segment | R        |                                                                                                                                                    |
 
-### Engagement type[​**](#engagement-type "Copy to clipboard")
+### Engagement type
 
 This table describes the user engagements available via the `engagement_type` attribute.
 
@@ -36,11 +36,11 @@ This table describes the user engagements available via the `engagement_type` at
 | Were served a paid Ad impression        | PAID\_IMPRESSIONS               |
 | Submitted a native lead generation form | NATIVE\_LEAD\_GEN\_SUBMITTED    |
 
-## Example request[​**](#example-request "Copy to clipboard")
+## Example request
 
 In this example, the first engagement spec item specifies any Promoted Story Tap within the specified *Campaign Id*. The second engagement spec item again sets the conditions of a Promoted Story Tap but this time within the specified *Ad Account Id*.
 
-```
+```text
 curl -X POST 'https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments' \
 --header 'Authorization: Bearer meowmeowmeow' \
 --header 'Content-Type: application/json' \

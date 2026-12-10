@@ -2,7 +2,7 @@
 
 The delivery status provides details of an entity's status given delivery within the Snap ad platform.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Entity       | Status                                                         | Description                                                                                                                           |
 | ------------ | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |

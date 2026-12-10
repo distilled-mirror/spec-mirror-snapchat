@@ -2,7 +2,7 @@
 
 An Automated Rule automates changes to Campaigns, Ad Squads and Ads. A rule takes 1 or 2 conditions. If it has two, both must be the same type. Each rule checks its conditions on a schedule, and when the conditions are met it runs an action, such as pausing or unpausing delivery. Rules belong to an Ad Account.
 
-### Automated Rule Attributes[​**](#automated-rule-attributes "Copy to clipboard")
+### Automated Rule Attributes
 
 | Attribute                | Description                                                                                                                                                                                                                               | Required                                                   | Possible Values                                               |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------------------------------------------------- |
@@ -23,7 +23,7 @@ An Automated Rule automates changes to Campaigns, Ad Squads and Ads. A rule take
 | associated\_ad\_entity   | The entity the rule is associated with                                                                                                                                                                                                    | Read-only                                                  | See [Automated Rule Enum Values](#automated-rule-enum-values) |
 | created\_time\_stamp     | Creation time in epoch milliseconds, returned as a string                                                                                                                                                                                 | Read-only                                                  | "1793129614503"                                               |
 
-#### ad\_entities[​**](#ad_entities "Copy to clipboard")
+#### ad\_entities
 
 | Attribute             | Description                                                                                                                                                                       | Required | Possible Values                                                             |
 | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------- |
@@ -33,7 +33,7 @@ An Automated Rule automates changes to Campaigns, Ad Squads and Ads. A rule take
 
 In `ad_entities`, Ad Squads use the entity type `AD_SET`. `AD_SQUAD` is not accepted in this field. All entities must belong to the Ad Account in the request path.
 
-#### condition[​**](#condition "Copy to clipboard")
+#### condition
 
 | Attribute                              | Description                                                                                                                                   | Required                   | Possible Values                                               |
 | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ------------------------------------------------------------- |
@@ -46,7 +46,7 @@ In `ad_entities`, Ad Squads use the entity type `AD_SET`. `AD_SQUAD` is not acce
 
 Set either `value_number` or `value_time` on a condition. A single TIME condition has two forms. When `value_time` is set, the rule takes no `rule_frequency` and `action_frequency` must be `ONCE_LIFETIME`. A TIME condition without `value_time` requires a `daily_custom` schedule in `rule_frequency`, which is how recurring rules, such as a weekly pause or activate, are built.
 
-#### action[​**](#action "Copy to clipboard")
+#### action
 
 | Attribute            | Description                                                                                                                                                                                                                                                    | Required | Possible Values                                               |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------- |
@@ -55,7 +55,7 @@ Set either `value_number` or `value_time` on a condition. A single TIME conditio
 | value\_number.amount | Adjustment amount for bid and budget actions. When unit is PERCENTAGE, the absolute value of amount must be between 1 and 100 (negative decreases, positive increases). Otherwise the service rejects the request with `status_code` 400 and an error message. | O        | 10                                                            |
 | value\_number.unit   | Unit for `value_number.amount`                                                                                                                                                                                                                                 | O        | See [Automated Rule Enum Values](#automated-rule-enum-values) |
 
-#### rule\_frequency[​**](#rule_frequency "Copy to clipboard")
+#### rule\_frequency
 
 Set either `daily_fixed` or `daily_custom`, not both.
 
@@ -70,7 +70,7 @@ Set either `daily_fixed` or `daily_custom`, not both.
 | daily\_custom.items\[].minute     | Minute of the hour the rule is evaluated (0-59)                                      | O        | 0 (default)                                                    |
 | daily\_custom.items\[].time\_zone | IANA time zone used for `hour` and `minute`                                          | R        | America/Los\_Angeles                                           |
 
-#### rule\_limits[​**](#rule_limits "Copy to clipboard")
+#### rule\_limits
 
 Set exactly one of `bid`, `daily_budget` or `lifetime_budget`, matching the action:
 
@@ -89,7 +89,7 @@ Other actions ignore `rule_limits`. Seasonal budget rules (`SEASONAL_BUDGET_ADJU
 | lifetime\_budget.maximum\_lifetime\_budget\_cap   | Maximum lifetime budget allowed for lifetime budget increase rules (greater than 0) | O        |                 |
 | lifetime\_budget.minimum\_lifetime\_budget\_floor | Minimum lifetime budget allowed for lifetime budget increase rules (0 or more)      | O        |                 |
 
-#### notification[​**](#notification "Copy to clipboard")
+#### notification
 
 | Attribute  | Description                                                                                                                                                                                                                                              | Required | Possible Values                 |
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------- |
@@ -98,7 +98,7 @@ Other actions ignore `rule_limits`. Seasonal budget rules (`SEASONAL_BUDGET_ADJU
 
 Micro-currency conversion: 1.00 local currency unit = 1000000 Micro-currency. This applies to the condition threshold (`value_number.value`). See [monetary values](/marketing-api/Ads-API/monetary-values.md) for details.
 
-### Errors[​**](#errors "Copy to clipboard")
+### Errors
 
 Errors are reported by one of two layers. Always check both the HTTP status and, for service errors, `status_code` in the response body.
 
@@ -111,7 +111,7 @@ Errors are reported by one of two layers. Always check both the HTTP status and,
 | 409          | Conflict, on create, update and when turning a rule ON. "A conflicting active rule already exists for the same entity and action type." |
 | 500          | Any other exception                                                                                                                     |
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "ef7009ab-0d9e-4566-bf45-b35127ee80d2",
@@ -124,27 +124,27 @@ Errors are reported by one of two layers. Always check both the HTTP status and,
 
 **Gateway errors.** The gateway rejects some requests before they reach the service, and returns a real HTTP error (not 200). It rejects invalid email addresses in `notification.email_ids` (E1008) and invalid entity IDs in `ad_entities` (E3004). For other failures, such as missing permissions or unknown Ad Accounts, see [Errors](/marketing-api/Ads-API/errors.md).
 
-## Create an Automated Rule[​**](#create-an-automated-rule "Copy to clipboard")
+## Create an Automated Rule
 
 This endpoint creates an Automated Rule within a specified Ad Account.
 
 If the new rule overlaps with an existing rule, the response includes `conflict_warnings`. When a rule for specific entities overlaps with a rule for the whole Ad Account, the more specific rule takes priority.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/smart-rules`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Description   |
 | --------------- | ------------- |
 | ad\_account\_id | Ad Account ID |
 
-### Example - Create an Automated Rule[​**](#example---create-an-automated-rule "Copy to clipboard")
+### Example - Create an Automated Rule
 
 This rule pauses an Ad Squad once it has spent more than 50.00 in a day. The rule is evaluated every day at 9:00 in the America/Los\_Angeles time zone.
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -154,7 +154,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "8db78718-881c-4f22-815d-51a890620fa3",
@@ -168,31 +168,31 @@ curl -X POST \
 }
 ```
 
-## Get a specific Automated Rule[​**](#get-a-specific-automated-rule "Copy to clipboard")
+## Get a specific Automated Rule
 
 This endpoint retrieves a specific Automated Rule.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/smart-rules/{rule_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description       |
 | --------------- | ----------------- |
 | ad\_account\_id | Ad Account ID     |
 | rule\_id        | Automated Rule ID |
 
-### Example - Get a specific Automated Rule[​**](#example---get-a-specific-automated-rule "Copy to clipboard")
+### Example - Get a specific Automated Rule
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/smart-rules/1be199c0-28ce-43dc-ada1-f7f608f70d2f" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "c791b681-cdb9-4d9e-9585-fc384bd587bd",
@@ -244,9 +244,7 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-Show more▼
-
-## Automated Rule Enum Values[​**](#automated-rule-enum-values "Copy to clipboard")
+## Automated Rule Enum Values
 
 | Attribute                              | Possible Values                                                                                                                              |
 | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -263,26 +261,26 @@ Show more▼
 | action\_frequency                      | ONCE\_DAILY, ONCE\_LIFETIME (TIME condition with `value_time`)                                                                               |
 | entity\_enabled\_status.before/after   | ENTITY\_PAUSED, ENTITY\_UNPAUSED                                                                                                             |
 
-## Update an Automated Rule (PATCH)[​**](#update-an-automated-rule-patch "Copy to clipboard")
+## Update an Automated Rule (PATCH)
 
 This endpoint updates a specific Automated Rule. Only the attributes included in the request body are changed.
 
 To turn a rule on or off, use the `status` attribute with the value `ON` or `OFF`. The current value is returned as `rule_status`.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `PATCH https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/smart-rules/{rule_id}`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Description       |
 | --------------- | ----------------- |
 | ad\_account\_id | Ad Account ID     |
 | rule\_id        | Automated Rule ID |
 
-### Example - Turn off and rename an Automated Rule[​**](#example---turn-off-and-rename-an-automated-rule "Copy to clipboard")
+### Example - Turn off and rename an Automated Rule
 
-```
+```shell
 curl -X PATCH \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -292,7 +290,7 @@ curl -X PATCH \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "f9265192-d9b7-4ac0-a0fe-bdadd8529479",
@@ -302,15 +300,15 @@ curl -X PATCH \
 }
 ```
 
-## Get all Automated Rules under an Ad Account[​**](#get-all-automated-rules-under-an-ad-account "Copy to clipboard")
+## Get all Automated Rules under an Ad Account
 
 This endpoint retrieves all Automated Rules under a specified Ad Account. Results are paginated. To get the next page, pass the `next_page_token` value from the response as the `page_token` parameter.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/smart-rules`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter       | Description                                                                             |
 | --------------- | --------------------------------------------------------------------------------------- |
@@ -319,16 +317,16 @@ This endpoint retrieves all Automated Rules under a specified Ad Account. Result
 | page\_token     | Optional, the `next_page_token` from the previous response                              |
 | rule\_types     | Optional, comma-separated list of `rule_type` values to filter by, e.g. BID\_ADJUSTMENT |
 
-### Example - Get all Automated Rules under an Ad Account[​**](#example---get-all-automated-rules-under-an-ad-account "Copy to clipboard")
+### Example - Get all Automated Rules under an Ad Account
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/smart-rules" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "ee82921a-6038-495b-8bd0-92d85e8362dd",
@@ -389,17 +387,15 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-Show more▼
-
-## Get Automated Rule Execution History[​**](#get-automated-rule-execution-history "Copy to clipboard")
+## Get Automated Rule Execution History
 
 This endpoint retrieves the history of Automated Rule executions for a specified Ad Account. Each entry shows the entity the rule acted on and its state before and after the action. Results are paginated in the same way as [Get all Automated Rules under an Ad Account](#get-all-automated-rules-under-an-ad-account).
 
-### HTTP Request[​**](#http-request-4 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/smart-rules/executions`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter        | Description                                                |
 | ---------------- | ---------------------------------------------------------- |
@@ -410,16 +406,16 @@ This endpoint retrieves the history of Automated Rule executions for a specified
 | page\_size       | Optional, the number of executions to return per page      |
 | page\_token      | Optional, the `next_page_token` from the previous response |
 
-### Example - Get Automated Rule Execution History[​**](#example---get-automated-rule-execution-history "Copy to clipboard")
+### Example - Get Automated Rule Execution History
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/smart-rules/executions" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "9b72ad70-3985-4e37-a683-9d612cb8418b",
@@ -446,7 +442,7 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-## Delete an Automated Rule[​**](#delete-an-automated-rule "Copy to clipboard")
+## Delete an Automated Rule
 
 This endpoint deletes a specific Automated Rule. The API performs a hard delete, i.e. the delete is permanent and can't be undone.
 
@@ -454,27 +450,27 @@ This endpoint deletes a specific Automated Rule. The API performs a hard delete,
 * A managed rule, meaning any seasonal budget rule, can't be deleted. The service returns `status_code` 400 with "a managed rule cannot be deleted".
 * Deleting a rule does not cancel a plan that is already pending, so that plan still runs after the delete. Plans usually run within about 30 minutes of being created, so a delete only affects a plan when it happens inside that window.
 
-### HTTP Request[​**](#http-request-5 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/smart-rules/{rule_id}`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Description                            |
 | --------------- | -------------------------------------- |
 | ad\_account\_id | Ad Account ID                          |
 | rule\_id        | The ID of the Automated Rule to delete |
 
-### Example - Delete an Automated Rule[​**](#example---delete-an-automated-rule "Copy to clipboard")
+### Example - Delete an Automated Rule
 
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/smart-rules/1be199c0-28ce-43dc-ada1-f7f608f70d2f" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "ef7009ab-0d9e-4566-bf45-b35127ee80d2",

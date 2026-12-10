@@ -2,7 +2,7 @@
 
 The Mobile App audience requires that a Snap App ID is connected to the Ad Account and events are reported to Snap, the Mobile App audience is dynamically updated as events get reported over time.
 
-## Attributes[​**](#attributes "Copy to clipboard")
+## Attributes
 
 | Attribute           | Description                                                | Required | Possible Values                      |
 | ------------------- | ---------------------------------------------------------- | -------- | ------------------------------------ |
@@ -61,11 +61,11 @@ The Mobile App audience requires that a Snap App ID is connected to the Ad Accou
   * CUSTOM\_EVENT\_4
   * CUSTOM\_EVENT\_5
 
-## Example request[​**](#example-request "Copy to clipboard")
+## Example request
 
 In this example an audience is created out of Snapchatters that have triggered an AD\_CLICK or an ADD\_TO\_WISHLIST in the past 90 days.
 
-```
+```text
 curl -X POST 'https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/segments' \
 --header 'Authorization: Bearer meowmeowmeow' \
 --header 'Content-Type: application/json' \

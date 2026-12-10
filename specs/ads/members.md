@@ -2,7 +2,7 @@
 
 A Member represents a Snapchat account user who is a member of an Organization, a Member needs to be assigned a [Role](/#roles) within both the Organization and individual Ad Accounts in order to access entities.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute        | Description               | Required | Possible Values |
 | ---------------- | ------------------------- | -------- | --------------- |
@@ -11,16 +11,16 @@ A Member represents a Snapchat account user who is a member of an Organization, 
 | member\_status   | Name of the Advertiser    | R        | INVITED, MEMBER |
 | email            | email address of the user | R        |                 |
 
-## Get all Members of an Organization[​**](#get-all-members-of-an-organization "Copy to clipboard")
+## Get all Members of an Organization
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e0a51053/members" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea05c4800ff08ac5ff42a0f740001737e616473617069736300016275696c642d64313063316333662d312d3334352d3000010102",
@@ -65,30 +65,28 @@ curl "https://adsapi.snapchat.com/v1/organizations/8fdeefec-f502-4ca8-9a84-6411e
 }
 ```
 
-Show more▼
-
 The following API request returns the information of all Members of an Organization, this includes their display name, email address and member status. Members who have not yet accepted their invite will have the status INVITED, members that have accepted the invite will have the status MEMBER.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/organizations/{organization_id}/members`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Get a specific Member[​**](#get-a-specific-member "Copy to clipboard")
+## Get a specific Member
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/members/d051973d-32b2-496b-b44a-345986bce17d" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea05dcf00ff05a0584dcd2c0f0001737e616473617069736300016275696c642d64313063316333662d312d3334352d300001015b",
@@ -111,19 +109,19 @@ curl "https://adsapi.snapchat.com/v1/members/d051973d-32b2-496b-b44a-345986bce17
 
 The following API request returns the information of a specific Member.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/members/{member_id}`
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter  | Default | Description |
 | ---------- | ------- | ----------- |
 | member\_id |         | Member ID   |
 
-## Create Member[​**](#create-member "Copy to clipboard")
+## Create Member
 
-```
+```shell
 curl -X POST \
   -d '{"members": [{"email": "honeybear@example.com","organization_id": "8fdeefec-f502-4ca8-9a84-6411e0a51053","display_name": "Honey Bear"}]}' \
   -H "Content-Type: application/json" \
@@ -133,7 +131,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea0587000ff0360f26d1e8c1d0001737e616473617069736300016275696c642d64313063316333662d312d3334352d3000010157",
@@ -158,26 +156,26 @@ The following API request creates a member within the chosen Organization, this 
 
 An invited Member should immediately be assigned either the Organization Role MEMBER or ADMIN. It is important not to leave invited Members without an Organization role.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/organizations/{organization_id}/members`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter        | Default | Description     |
 | ---------------- | ------- | --------------- |
 | organization\_id |         | Organization ID |
 
-## Delete Member[​**](#delete-member "Copy to clipboard")
+## Delete Member
 
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/members/d051973d-32b2-496b-b44a-345986bce17d" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5ea6f3f900ff01fa13ebea326c0001737e616473617069736300016275696c642d39326335343566322d312d3334362d3000010107",
@@ -187,11 +185,11 @@ curl -X DELETE "https://adsapi.snapchat.com/v1/members/d051973d-32b2-496b-b44a-3
 
 The following API request deletes a member from the Organization.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/{{member_id}}`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter  | Default | Description |
 | ---------- | ------- | ----------- |

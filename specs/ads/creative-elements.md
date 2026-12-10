@@ -2,7 +2,7 @@
 
 A *Creative Element* is an individual unit that is combined with other Creative Elements to create a Collection Ad Creative.
 
-### Attributes[​**](#attributes "Copy to clipboard")
+### Attributes
 
 | Attribute                 | Description                                         | Required                              | Possible Values                     |
 | ------------------------- | --------------------------------------------------- | ------------------------------------- | ----------------------------------- |
@@ -17,7 +17,7 @@ A *Creative Element* is an individual unit that is combined with other Creative 
 | app\_installl\_properties | App Install properties                              | R (if interaction\_type=APP\_INSTALL) |                                     |
 | deep\_link\_properties    | Deep link properties                                | R (if interaction\_type=DEEP\_LINK)   |                                     |
 
-### Additional Attributes[​**](#additional-attributes "Copy to clipboard")
+### Additional Attributes
 
 **button\_properties** object must contain the following attributes
 
@@ -61,9 +61,9 @@ A *Creative Element* is an individual unit that is combined with other Creative 
 
 Collection Ads only work on iOS, Android support is coming soon
 
-## Create a Creative Element[​**](#create-a-creative-element "Copy to clipboard")
+## Create a Creative Element
 
-```
+```shell
 curl -X POST  \
   -d '{"creative_elements": [{"name":"Product 1 button", "type":"BUTTON", "description": "Product 1", "interaction_type":"WEB_VIEW", "title":"Best title", "button_properties":{"button_overlay_media_id":"008a5ae9-bcc1-4c2e-a3f1-7e924d582019"},"web_view_properties":{"url":"https://snapchat.com"}}]}' \
   -H "Content-Type: application/json"  \
@@ -73,7 +73,7 @@ curl -X POST  \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5bee332000ff06b565385cab550001737e616473617069736300016275696c642d33373039663463642d312d3232302d3000010145",
@@ -106,9 +106,9 @@ curl -X POST  \
 }
 ```
 
-## Create Multiple Creative Elements[​**](#create-multiple-creative-elements "Copy to clipboard")
+## Create Multiple Creative Elements
 
-```
+```shell
 curl -X POST  \
   -d '{"creative_elements": [{"name":"Product 1 button", "type":"BUTTON", "description": "Product 1", "interaction_type":"WEB_VIEW", "title":"Best title", "button_properties":{"button_overlay_media_id":"008a5ae9-bcc1-4c2e-a3f1-7e924d582019"},"web_view_properties":{"url":"https://snapchat.com"}}, {"name":"Product 2 button", "type":"BUTTON", "description": "Product 2", "interaction_type":"WEB_VIEW", "title":"Best title", "button_properties":{"button_overlay_media_id":"008a5ae9-bcc1-4c2e-a3f1-7e924d582012"},"web_view_properties":{"url":"https://snapchat2.com"}}, {"name":"Product 3 button", "type":"BUTTON", "description": "Product 3", "interaction_type":"WEB_VIEW", "title":"Best title", "button_properties":{"button_overlay_media_id":"008a5ae9-bcc1-4c2e-a3f1-7e924d582013"},"web_view_properties":{"url":"https://snapchat3.com"}}]}' \
   -H "Content-Type: application/json"  \
@@ -118,7 +118,7 @@ curl -X POST  \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "5bee33f200ff057a031dfee6af0001737e616473617069736300016275696c642d33373039663463642d312d3232302d300001011a",
@@ -198,5 +198,3 @@ curl -X POST  \
   ]
 }
 ```
-
-Show more▼

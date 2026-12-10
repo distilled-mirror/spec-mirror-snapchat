@@ -4,7 +4,7 @@ The Event Details entity specifies an event to be used the Reminder type Creativ
 
 The event start time is in UTC timing by default, you will need to add or subtract hours to fit timings in other time zones, also taking daylight savings into account.
 
-### Event Details Attributes[​**](#event-details-attributes "Copy to clipboard")
+### Event Details Attributes
 
 | Attribute          | Description                                                                                                                                                                                                                                                                        | Required | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,21 +13,21 @@ The event start time is in UTC timing by default, you will need to add or subtra
 | event\_start\_time | Start date in ISO code format, year, month, day, hour (optional), minutes(optional), seconds(optional). The date is in UTC you will need to offset the date to match the region the event is located in, the delimiter between day and hour in the date needs to be a T character. | R        | Example; 2025-11-16T09:00:00 - Event starts at 16 November 4am Eastern time                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ad\_account\_id    | The Ad Account where the event details lives                                                                                                                                                                                                                                       | R        |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 
-## Create an Event Details entity[​**](#create-an-event-details-entity "Copy to clipboard")
+## Create an Event Details entity
 
 This endpoint will create an Event Details entity within a specified ad account.
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/event_details`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-```
+```shell
 curl -X POST \
   -H "Authorization: Bearer meowmeowmeow" \
   -H "Content-Type: application/json" \
@@ -37,7 +37,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "082bcf55-c594-4de8-a944-aee8e2986cff",
@@ -58,28 +58,28 @@ curl -X POST \
 }
 ```
 
-## Get an Event Details entity[​**](#get-an-event-details-entity "Copy to clipboard")
+## Get an Event Details entity
 
 This endpoint retrieves a specific Event Details entity.
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/event_details/{event_details_id}`
 
-### URL Parameters[​**](#url-parameters "Copy to clipboard")
+### URL Parameters
 
 | Parameter          | Default | Description      |
 | ------------------ | ------- | ---------------- |
 | event\_details\_id |         | Event Details ID |
 
-```
+```shell
 curl "https://asapi.snapchat.com/v1/event_details/5ec9b3d8-8ad7-4375-a835-16f21742823e" \
   -H "Authorization: Bearer  meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "SUCCESS",
   "request_id": "7ce99e05-cd84-43f1-a138-11cb6200465f",
@@ -100,28 +100,28 @@ curl "https://asapi.snapchat.com/v1/event_details/5ec9b3d8-8ad7-4375-a835-16f217
 }
 ```
 
-## Get all Event Details entities under an Ad Account[​**](#get-all-event-details-entities-under-an-ad-account "Copy to clipboard")
+## Get all Event Details entities under an Ad Account
 
 This endpoint retrieves all Event Details entities under an Ad Account.
 
-### HTTP Request[​**](#http-request-2 "Copy to clipboard")
+### HTTP Request
 
 `GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/event_details`
 
-### URL Parameters[​**](#url-parameters-1 "Copy to clipboard")
+### URL Parameters
 
 | Parameter       | Default | Description   |
 | --------------- | ------- | ------------- |
 | ad\_account\_id |         | Ad Account ID |
 
-```
+```shell
 curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f8/event_details" \
   -H "Authorization: Bearer  meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
    "request_status": "SUCCESS",
    "request_id": "43499453-db00-4574-aef4-60dc39f0f6bb",
    "paging": {},
@@ -154,30 +154,28 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adf
 }
 ```
 
-Show more▼
-
-## Delete an Event Details entity[​**](#delete-an-event-details-entity "Copy to clipboard")
+## Delete an Event Details entity
 
 This endpoint deletes a specific Event Details entity, we recommend that you use this endpoint with caution as there is no way to reinstate a deleted entity. Before you delete an Event Details entity you should always make sure it's not being used by an active Reminder Creative.
 
-### HTTP Request[​**](#http-request-3 "Copy to clipboard")
+### HTTP Request
 
 `DELETE https://adsapi.snapchat.com/v1/event_details/{event_details_id}`
 
-### URL Parameters[​**](#url-parameters-2 "Copy to clipboard")
+### URL Parameters
 
 | Parameter          | Description                                      |
 | ------------------ | ------------------------------------------------ |
 | event\_details\_id | The ID of the Event Details entity to be deleted |
 
-```
+```shell
 curl -X DELETE "https://adsapi.snapchat.com/v1/event_details/7ded6d53-0805-4ff8-b984-54a7eb5c8918" \
   -H "Authorization: Bearer meowmeowmeow"
 ```
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "request_status": "success",
   "request_id": "57b01b6200ff05d100ff30ca9b1d0001737e616473617069736300016275696c642d35396264653638322d312d31312d3700010101",

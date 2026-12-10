@@ -2,7 +2,7 @@
 
 All **Monetary Values** are presented in *micro-currency*, wherein 1.00 in the **Ad Account's** currency (USD, CAD, GBP, EUR, AUD) is equal to 1,000,000 micro-currency.
 
-### Examples[​**](#examples "Copy to clipboard")
+### Examples
 
 | Currency Value | Micro-Currency Value |
 | -------------- | -------------------- |

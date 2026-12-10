@@ -8,7 +8,7 @@ Include the access token in the `Authorization` header of every request:
 
 <!-- -->
 
-## Obtain App Credentials[​**](#obtain-app-credentials "Copy to clipboard")
+## Obtain App Credentials
 
 OAuth apps are set up in the 'Business Details' section in [Snap Business Manager](https://business.snapchat.com/), you need to be an **Organization Admin** to see the app dashboard, when setting up an app you need to agree to the [Snap Developer Terms](https://www.snap.com/en-US/terms/developer) and the [Snap Business Tools Terms](https://www.snap.com/en-US/terms/snap-business-tools).
 
@@ -20,15 +20,15 @@ Depending on your objectives, you may want the **redirect\_uri** to display the 
 
 Upon creation of an app you will be presented with **client\_id** and **client\_secret**, the secret is only ever displayed at the point of creation so you will need to keep track of this.
 
-Protect your client secret. Do not store it in client code or share it with users.
+> **Warning:** Protect your client secret. Do not store it in client code or share it with users.
 
-## User Auth via Redirect[​**](#user-auth-via-redirect "Copy to clipboard")
+## User Auth via Redirect
 
 Direct the user's browser to the Authorization URL. The user will be presented with a login screen and confirmation prompt asking the user to authorize the OAuth App to act on behalf of the user.
 
 `GET https://accounts.snapchat.com/login/oauth2/authorize`
 
-### Parameters[​**](#parameters "Copy to clipboard")
+### Parameters
 
 | Parameter      | Default | Description                                                                                 |
 | -------------- | ------- | ------------------------------------------------------------------------------------------- |
@@ -38,7 +38,7 @@ Direct the user's browser to the Authorization URL. The user will be presented w
 | scope          |         | Refer to the scopes reference table below                                                   |
 | state          |         | Optional; Will be passed through in redirect; Used for verification of request authenticity |
 
-### Scopes[​**](#scopes "Copy to clipboard")
+### Scopes
 
 | Scope                            | Description                                                                  |
 | -------------------------------- | ---------------------------------------------------------------------------- |
@@ -48,7 +48,7 @@ Direct the user's browser to the Authorization URL. The user will be presented w
 
 **Note**: To use multiple scopes please pass in a space separated list of scopes example scope=snapchat-marketing-api snapchat-offline-conversions-api
 
-```
+```shell
 # Sample URL to redirect the OAuth users to - Single Scope
 https://accounts.snapchat.com/login/oauth2/authorize
   ?client_id=4cxxxx8-1c33-xxxx-8798-xxxxxxxx
@@ -64,24 +64,24 @@ https://accounts.snapchat.com/login/oauth2/authorize
   &scope=snapchat-marketing-api snapchat-offline-conversions-api
 ```
 
-## Receive the Redirected User[​**](#receive-the-redirected-user "Copy to clipboard")
+## Receive the Redirected User
 
 After the user approves or cancels the authorization, they will be redirected to your Redirect URI. If the user approved the request for the OAuth App to act on their behalf, there will be 2 query parameters passed along to your Redirect URI.
 
-### Parameters[​**](#parameters-1 "Copy to clipboard")
+### Parameters
 
 | Parameter | Default | Description                                                                     |
 | --------- | ------- | ------------------------------------------------------------------------------- |
 | code      |         | One-time use code that can be exchanged for an Access Token and a Refresh Token |
 | state     |         | Optional; Used for verification of request authenticity                         |
 
-## Generate an Access Token[​**](#generate-an-access-token "Copy to clipboard")
+## Generate an Access Token
 
 In order to access the API on behalf of the user that just authorised the app you must generate an Access Token that represents the user. To generate an **Access Token** you must first receive a **Code** from a successful user OAuth Web Redirect Flow described above. Once you have the **Code** you can exchange it for a short-lived **Access Token** and long-lived **Refresh Token**. The **Access Token** is valid for 3600 seconds = 60 minutes.
 
-`redirect_uri` is a required parameter in all /access\_token calls starting October 1, 2019.
+> **Note:** `redirect_uri` is a required parameter in all /access\_token calls starting October 1, 2019.
 
-```
+```shell
 # With shell, you can just pass the correct header with each request
 curl -X POST \
   -d "grant_type=authorization_code" \
@@ -94,7 +94,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "expires_in": 3600,
   "token_type": "Bearer",
@@ -103,11 +103,11 @@ curl -X POST \
 }
 ```
 
-### HTTP Request[​**](#http-request "Copy to clipboard")
+### HTTP Request
 
 `POST https://accounts.snapchat.com/login/oauth2/access_token`
 
-### Parameters[​**](#parameters-2 "Copy to clipboard")
+### Parameters
 
 | Parameter      | Default | Description                                                                                                                        |
 | -------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -117,11 +117,11 @@ curl -X POST \
 | grant\_type    |         | "authorization\_code"                                                                                                              |
 | redirect\_uri  |         | URLEncoded Redirect URI. Required when grant\_type=authorization\_code. Must match redirect\_uri from the previous /authorize call |
 
-## Refresh the Access Token[​**](#refresh-the-access-token "Copy to clipboard")
+## Refresh the Access Token
 
 **Access Tokens** are short-lived. When you receive a *401 token expired error*, you should use your **Refresh Token** to generate a new **Access Token** and retry the request. Many standard OAuth 2.0 libraries can handle this expiration-retry pattern for you.
 
-```
+```shell
 # With shell, you can just pass the correct header with each request
 curl -X POST \
   -d "refresh_token={refresh_token}" \
@@ -133,7 +133,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "access_token": "0.MGQCxyz123",
   "token_type": "Bearer",
@@ -143,11 +143,11 @@ curl -X POST \
 }
 ```
 
-### HTTP Request[​**](#http-request-1 "Copy to clipboard")
+### HTTP Request
 
 `POST https://accounts.snapchat.com/login/oauth2/access_token`
 
-### Parameters[​**](#parameters-3 "Copy to clipboard")
+### Parameters
 
 | Parameter      | Default | Description                                                            |
 | -------------- | ------- | ---------------------------------------------------------------------- |
@@ -156,11 +156,11 @@ curl -X POST \
 | grant\_type    |         | "refresh\_token"                                                       |
 | refresh\_token |         | The refresh token you received when generating your first access token |
 
-## Full Web Flow Example[​**](#full-web-flow-example "Copy to clipboard")
+## Full Web Flow Example
 
-`redirect_uri` is a required parameter in all /access\_token calls since the October 1, 2019.
+> **Note:** `redirect_uri` is a required parameter in all /access\_token calls since the October 1, 2019.
 
-```
+```shell
 1. Open the authorize link in a browser:
 https://accounts.snapchat.com/login/oauth2/authorize?response_type=code&client_id={client_id}&redirect_uri={redirect_uri}&scope=snapchat-marketing-api&state=wmKkg0TWgppW8PTBZ20sldUmF7hwvU
 
@@ -188,7 +188,7 @@ curl -X POST \
 
 > The above command returns JSON structured like this:
 
-```
+```json
 {
   "expires_in": 3600,
   "token_type": "Bearer",
@@ -197,13 +197,13 @@ curl -X POST \
 }
 ```
 
-## Access Token Expiration[​**](#access-token-expiration "Copy to clipboard")
+## Access Token Expiration
 
 Access Tokens are short-lived and expire after a number of seconds indicated by the *expires\_in* property in the response, currently the expiry is 3600 seconds = 60 minutes.
 
 When a request is attempted with an expired token, the response will be a 401 Not Authorized with additional headers.
 
-```
+```shell
 < HTTP/1.1 401 Unauthorized
 < Access-Control-Allow-Origin: *
 < Access-Control-Allow-Headers: Content-Type, Authorization
