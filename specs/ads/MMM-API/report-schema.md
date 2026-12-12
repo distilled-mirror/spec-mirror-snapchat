@@ -24,7 +24,9 @@ Every MMM report (CSV or JSON) has the same fixed set of columns, regardless of 
 | `currency`           | ISO currency code.                                                  |
 | `country`            | Populated when `geo_dimension` is `COUNTRY`; blank otherwise.       |
 | `region`             | Populated when `geo_dimension` is `REGION`; blank otherwise.        |
-| `dma`                | Populated when `geo_dimension` is `DMA`; blank otherwise.           |
+| \*`dma`              | Populated when `geo_dimension` is `DMA`; blank otherwise.           |
+
+\*DMA® is a registered service mark of The Nielsen Company. Used under License.
 
 Only one of `country`, `region`, or `dma` is active per request: it's determined by the `geo_dimension` parameter you sent in [the report request](/marketing-api/Ads-API/MMM-API/request-and-download-reports.md#step-3-submit-a-report-request).
 

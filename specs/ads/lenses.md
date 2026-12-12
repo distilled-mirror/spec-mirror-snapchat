@@ -528,7 +528,16 @@ This creates a new Creative of the type LENS\_APP\_INSTALL where the attribute `
 
 The following attributes should be added to the basic creative under the property **deep\_link\_properties**.
 
-\| Attribute | Description | Required | | --------------------- | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- | ------------------------------- | | deep\_link\_uri | Deep Link URL | R | | app\_name | App name | R | | ios\_app\_id | iOS App ID | Optional but one of ios\_app\_id or android\_app\_url is required | | android\_app\_url | Google Play Store ID | Optional but one of ios\_app\_id or android\_app\_url is required | | icon\_media\_id | Icon Media ID | R | | fallback\_type | Type of fallback to be used when user doesn't have the app | O | APP\_INSTALL (default), WEB\_SITE | | web\_view\_fallback\_url | Fallback web url to be used | O | | product\_page\_id | [Custom Product Page ID](https://developer.apple.com/app-store/custom-product-pages/) on iOS App Store | O |
+| Attribute                | Description                                                                                            | Required                                                          | Possible Values                   |
+| ------------------------ | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------- | --------------------------------- |
+| deep\_link\_uri          | Deep Link URL                                                                                          | R                                                                 |                                   |
+| app\_name                | App name                                                                                               | R                                                                 | 30 characters max                 |
+| ios\_app\_id             | iOS App ID                                                                                             | Optional but one of ios\_app\_id or android\_app\_url is required |                                   |
+| android\_app\_url        | Google Play Store ID                                                                                   | Optional but one of ios\_app\_id or android\_app\_url is required |                                   |
+| icon\_media\_id          | Icon Media ID                                                                                          | R                                                                 |                                   |
+| fallback\_type           | Type of fallback to be used when user doesn't have the app                                             | O                                                                 | APP\_INSTALL (default), WEB\_SITE |
+| web\_view\_fallback\_url | Fallback web url to be used                                                                            | O                                                                 |                                   |
+| product\_page\_id        | [Custom Product Page ID](https://developer.apple.com/app-store/custom-product-pages/) on iOS App Store | O                                                                 |                                   |
 
 ```shell
 curl -X POST  \

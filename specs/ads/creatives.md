@@ -57,20 +57,22 @@ A basic Snap Ad is comprised of a *top snap* only. Snap Ads can be enhanced by u
 
 ### Creative Type to Call To Actions Mapping
 
-| Creative type      | Call To Actions                                                                                                                                                                                                                                                                  |
-| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| APP\_INSTALL       | BOOK\_NOW, DONATE, DOWNLOAD, GET\_NOW, INSTALL\_NOW, ORDER\_NOW, PLAY, SHOP\_NOW, SIGN\_UP, TRY, USE\_APP, VIEW, WATCH, VOTE, DIRECTIONS, PLAY\_GAME                                                                                                                             |
-| LENS\_APP\_INSTALL | BOOK\_NOW, DONATE, DOWNLOAD, GET\_NOW, INSTALL\_NOW, ORDER\_NOW, PLAY, SHOP\_NOW, SIGN\_UP, TRY, USE\_APP, WATCH, PLAY\_GAME, DIRECTIONS, VIEW\_MENU, VOTE                                                                                                                       |
-| DEEP\_LINK         | DONATE, PLAY, SHOP\_NOW, SIGN\_UP, USE\_APP, MORE, OPEN\_APP, TRY, WATCH, VIEW\_PROFILE, VOTE, DIRECTIONS, PRE\_REGISTER, PLAY\_GAME, DOWNLOAD, INSTALL\_NOW, GET\_NOW, BOOK\_NOW, ORDER\_NOW, FOLLOW, VIEW, CHAT                                                                |
-| LEAD\_GENERATION   | APPLY\_NOW, MORE, BOOK\_NOW, GET\_NOW, SIGN\_UP, TEST\_DRIVE, REQUEST\_APPOINTMENT, REQUEST\_QUOTE, FREE\_TRIAL, CLAIM\_SAMPLE, GET\_COUPON                                                                                                                                      |
-| LENS\_DEEP\_LINK   | DONATE, PLAY, SHOP\_NOW, SIGN\_UP, USE\_APP, MORE, OPEN\_APP, TRY, WATCH, VIEW\_PROFILE, VOTE, DIRECTIONS, VIEW\_MENU, PRE\_REGISTER, PLAY\_GAME, DOWNLOAD, INSTALL\_NOW, GET\_NOW, BOOK\_NOW, ORDER\_NOW, FOLLOW, CHAT                                                          |
-| WEB\_VIEW          | APPLY\_NOW, MORE, ORDER\_NOW, PLAY, READ, SHOP\_NOW, SHOW, SIGN\_UP, VIEW, SHOW, WATCH, DONATE, DOWNLOAD, APPLY\_NOW, ORDER\_NOW, RESPOND, BUY\_TICKETS, SHOWTIMES, BOOK\_NOW, GET\_NOW, LISTEN, TRY, VOTE, VIEW\_MENU, PRE\_REGISTER, PLAY\_GAME, EXPLORE\_MORE, REQUEST\_QUOTE |
-| LENS\_WEB\_VIEW    | APPLY\_NOW, MORE, ORDER\_NOW, PLAY, READ, SHOP\_NOW, SHOW, SIGN\_UP, VIEW, SHOW, WATCH, DONATE, DOWNLOAD, APPLY\_NOW, ORDER\_NOW, RESPOND, BUY\_TICKETS, SHOWTIMES, BOOK\_NOW, GET\_NOW, LISTEN, TRY, VOTE, DIRECTIONS, VIEW\_MENU, PRE\_REGISTER, PLAY\_GAME, EXPLORE\_MORE     |
-| AD\_TO\_LENS       | PLAY, TRY, SHOP\_NOW, VOTE                                                                                                                                                                                                                                                       |
-| AD\_TO\_MESSAGE    | MESSAGE\_NOW, OPEN\_APP                                                                                                                                                                                                                                                          |
-| AD\_TO\_CALL       | CALL\_NOW, OPEN\_APP                                                                                                                                                                                                                                                             |
-| AD\_TO\_PLACE      | SEE\_PLACE, DIRECTIONS, VIEW\_MENU, BOOK\_NOW, CALL\_NOW, GET\_NOW, ORDER\_NOW                                                                                                                                                                                                   |
-| REMINDER           | REMIND\_ME                                                                                                                                                                                                                                                                       |
+| Creative type      | Call To Actions                                                                                                                                                                                                                                |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| APP\_INSTALL       | BOOK\_NOW, DONATE, DOWNLOAD, GET\_NOW, INSTALL\_NOW, ORDER\_NOW, PLAY, SHOP\_NOW, SIGN\_UP, TRY, USE\_APP, VIEW, WATCH, VOTE, DIRECTIONS, PLAY\_GAME                                                                                           |
+| LENS\_APP\_INSTALL | BOOK\_NOW, DONATE, DOWNLOAD, GET\_NOW, INSTALL\_NOW, ORDER\_NOW, PLAY, SHOP\_NOW, SIGN\_UP, TRY, USE\_APP, WATCH, PLAY\_GAME, DIRECTIONS, VIEW\_MENU, VOTE                                                                                     |
+| DEEP\_LINK         | DONATE, PLAY, SHOP\_NOW, SIGN\_UP, USE\_APP, MORE, OPEN\_APP, TRY, WATCH, VIEW\_PROFILE, VOTE, DIRECTIONS, PRE\_REGISTER, PLAY\_GAME, DOWNLOAD, INSTALL\_NOW, GET\_NOW, BOOK\_NOW, ORDER\_NOW, \*FOLLOW, VIEW, \*\*CHAT                        |
+| LEAD\_GENERATION   | APPLY\_NOW, MORE, BOOK\_NOW, GET\_NOW, SIGN\_UP, TEST\_DRIVE, REQUEST\_APPOINTMENT, REQUEST\_QUOTE, FREE\_TRIAL, CLAIM\_SAMPLE, GET\_COUPON                                                                                                    |
+| LENS\_DEEP\_LINK   | DONATE, PLAY, SHOP\_NOW, SIGN\_UP, USE\_APP, MORE, OPEN\_APP, TRY, WATCH, VIEW\_PROFILE, VOTE, DIRECTIONS, VIEW\_MENU, PRE\_REGISTER, PLAY\_GAME, DOWNLOAD, INSTALL\_NOW, GET\_NOW, BOOK\_NOW, ORDER\_NOW, \*FOLLOW, \*\*CHAT                  |
+| WEB\_VIEW          | APPLY\_NOW, MORE, ORDER\_NOW, PLAY, READ, SHOP\_NOW, SHOW, SIGN\_UP, VIEW, SHOW, WATCH, DONATE, APPLY\_NOW, ORDER\_NOW, BUY\_TICKETS, SHOWTIMES, BOOK\_NOW, GET\_NOW, LISTEN, TRY, VOTE, VIEW\_MENU, PRE\_REGISTER, PLAY\_GAME, REQUEST\_QUOTE |
+| LENS\_WEB\_VIEW    | APPLY\_NOW, MORE, ORDER\_NOW, PLAY, READ, SHOP\_NOW, SHOW, SIGN\_UP, VIEW, SHOW, WATCH, DONATE, APPLY\_NOW, ORDER\_NOW, BUY\_TICKETS, SHOWTIMES, BOOK\_NOW, GET\_NOW, LISTEN, TRY, VOTE, DIRECTIONS, VIEW\_MENU, PRE\_REGISTER, PLAY\_GAME     |
+| AD\_TO\_LENS       | PLAY, TRY, SHOP\_NOW, VOTE                                                                                                                                                                                                                     |
+| AD\_TO\_MESSAGE    | MESSAGE\_NOW, OPEN\_APP                                                                                                                                                                                                                        |
+| AD\_TO\_CALL       | CALL\_NOW, OPEN\_APP                                                                                                                                                                                                                           |
+| AD\_TO\_PLACE      | SEE\_PLACE, DIRECTIONS, VIEW\_MENU, BOOK\_NOW, CALL\_NOW, GET\_NOW, ORDER\_NOW                                                                                                                                                                 |
+| REMINDER           | REMIND\_ME                                                                                                                                                                                                                                     |
+
+\*FOLLOW can only be used with a Creative which use `"deep_link_properties": { "deep_link_uri": "snapchat://add/{{SNAPCHAT_USERNAME}}" }` see [example](/marketing-api/Ads-API/creatives.md#example-2---deep-linking-to-a-snapchat-public-profile-page)<br />\*\*CHAT can only be used with a Creative with a public profile id where the Public Profile entity has the settings `"profile_tier":"TIER_PUBLIC_OFFICIAL"` and `"internal_profile_category":"BUSINESS"`
 
 ### CTA Color Display Mode behaviour
 
@@ -834,9 +836,21 @@ The following attributes can be added to the basic creative under the property *
 * The image should be square
 * The image should not have any borders or padding
 
+### HTTP Request
+
+`POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creatives`
+
+### Parameters
+
+| Parameter       | Default | Description   |
+| --------------- | ------- | ------------- |
+| ad\_account\_id |         | Ad Account ID |
+
+### Example 1 - Deep linking
+
 ```shell
 curl -X POST \
-  -d '{"creatives": [{"name": "Deep Link test","ad_account_id": "{{ad_account_id}}","type": "DEEP_LINK","shareable": true,"headline": "some headline","brand_name": "some brand name","top_snap_media_id": "{{media_id}}","top_snap_crop_position": "MIDDLE","call_to_action": "{{cta}}","deep_link_properties": {"deep_link_uri":"spotify://somelink","ios_app_id": "1234","android_app_url": "com.snapchat.android","app_name": "not hotdog app","icon_media_id": "{{app_icon_media_id}}"}}]}' \
+  -d '{"creatives": [{"name": "Deep Link Ad","ad_account_id": "8adc3db7-8148-4fbf-999c-8d2266369d74","type": "DEEP_LINK","shareable": true,"headline": "The Honeybear Game","top_snap_media_id": "4ad34dbf-c461-4d87-9693-1c8631d01f0a","top_snap_crop_position": "MIDDLE","call_to_action": "DOWNLOAD","profile_properties": {"profile_id": "3ed34dbf-c461-4d87-9693-1c8631d01f0e"},"deep_link_properties": {"deep_link_uri": "honeybear://createbear","ios_app_id": "447188370","android_app_url": "com.honeybear.android","app_name": "Honeybear app","icon_media_id": "9df4bc92-00c8-4a6d-af89-533def1e5797"}}]}' \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
   https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/creatives
@@ -847,29 +861,32 @@ curl -X POST \
 ```json
 {
   "request_status": "success",
-  "request_id": "57b0168400ff06efecfdcdc8da0001737e616473617069736300016275696c642d35396264653638322d312d31312d370001010c",
+  "request_id": "82130490-806c-4b0b-9395-00bf34daef53",
   "creatives": [
     {
       "sub_request_status": "success",
       "creative": {
         "id": "67e4296c-486b-4bf3-877b-f34e8eeb173c",
-        "updated_at": "2016-08-14T06:58:12.768Z",
-        "created_at": "2016-08-14T06:58:12.768Z",
-        "name": "Deep Link test",
+        "updated_at": "2026-08-14T06:58:12.768Z",
+        "created_at": "2026-08-14T06:58:12.768Z",
+        "name": "The Honeybear Game",
         "ad_account_id": "8adc3db7-8148-4fbf-999c-8d2266369d74",
         "type": "DEEP_LINK",
         "packaging_status": "PENDING",
         "review_status": "PENDING_REVIEW",
         "shareable": true,
-        "call_to_action": "VIEW",
+        "call_to_action": "DOWNLOAD",
         "top_snap_media_id": "a7bee653-1865-41cf-8cee-8ab85a205837",
         "top_snap_crop_position": "MIDDLE",
+        "profile_properties": {
+          "profile_id": "3ed34dbf-c461-4d87-9693-1c8631d01f0e"
+        },
         "deep_link_properties": {
-          "deep_link_uri": "spotify://somelink",
-          "ios_app_id": "1234",
-          "android_app_url": "com.snapchat.android",
-          "app_name": "not hotdog app",
-          "icon_media_id": "{{app_icon_media_id}}"
+          "deep_link_uri": "honeybear://createbear",
+          "ios_app_id": "447188370",
+          "android_app_url": "com.honeybear.android",
+          "app_name": "Honeybear app",
+          "icon_media_id": "9df4bc92-00c8-4a6d-af89-533def1e5797"
         }
       }
     }
@@ -877,15 +894,57 @@ curl -X POST \
 }
 ```
 
-### HTTP Request
+### Example 2 - Deep linking to a Snapchat public profile page
 
-`POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creatives`
+An optional use of the `deep_link_properties` is to deep link to the advertisers Snapchat profile page, users who tap the call to action will then be taken to the advertiser public profile within the Snapchat app.
 
-### Parameters
+This example creates a deeplink creative which swipes up to the Snapchat public profile page for *specsdevs*.
 
-| Parameter       | Default | Description   |
-| --------------- | ------- | ------------- |
-| ad\_account\_id |         | Ad Account ID |
+```shell
+curl -X POST \
+  -d '{"creatives": [{"name": "Spectacles Dev Ad","ad_account_id": "8adc3db7-8148-4fbf-999c-8d2266369d74","type": "DEEP_LINK","shareable": true,"call_to_action": "FOLLOW","top_snap_media_id": "a7bee653-1865-41cf-8cee-8ab85a205837","top_snap_crop_position": "MIDDLE","profile_properties": {"profile_id": "3ed34dbf-c461-4d87-9693-1c8631d01f0e"},"deep_link_properties": {"deep_link_uri": "snapchat://add/specsdevs","ios_app_id": "6502670261","android_app_url": "com.snap.spectacles.app","app_name": "Spectacles app","icon_media_id": "9df4bc92-00c8-4a6d-af89-533def1e5797"}}]}' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer meowmeowmeow" \
+  https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/creatives
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "request_status": "success",
+  "request_id": "82130490-806c-4b0b-9395-00bf34daef53",
+  "creatives": [
+    {
+      "sub_request_status": "success",
+      "creative": {
+        "id": "67e4296c-486b-4bf3-877b-f34e8eeb173c",
+        "updated_at": "2026-08-14T06:58:12.768Z",
+        "created_at": "2026-08-14T06:58:12.768Z",
+        "name": "Spectacles Dev Ad",
+        "ad_account_id": "8adc3db7-8148-4fbf-999c-8d2266369d74",
+        "type": "DEEP_LINK",
+        "packaging_status": "PENDING",
+        "review_status": "PENDING_REVIEW",
+        "shareable": true,
+        "call_to_action": "FOLLOW",
+        "top_snap_media_id": "a7bee653-1865-41cf-8cee-8ab85a205837",
+        "top_snap_crop_position": "MIDDLE",
+        "profile_properties": {
+          "profile_id": "3ed34dbf-c461-4d87-9693-1c8631d01f0e"
+        },
+        "deep_link_properties": {
+          "deep_link_uri": "snapchat://add/specsdevs",
+          "ios_app_id": "6502670261",
+          "android_app_url": "com.snap.spectacles.app",
+          "app_name": "Spectacles app",
+          "icon_media_id": "9df4bc92-00c8-4a6d-af89-533def1e5797"
+        }
+      }
+    }
+  ]
+}
+```
 
 ## Create a Snap Ad with Lens attachment
 
@@ -2380,6 +2439,445 @@ curl -X POST \
       }
     }
   ]
+}
+```
+
+## Deleting Creatives
+
+There are four different methods to delete creatives.
+
+* Direct API request - Delete a single Creative
+* Direct API request - Delete up to 50 Creatives
+* Asynchronous API request - Delete up to 1,000 Creatives
+* Asynchronous API request - Delete all Creatives that aren’t part of an Ad, also referred to as Orphan deletion
+
+The two asynchronous deletion methods use the same endpoint and return a job ID, they also require an Idempotency-Key in the header.
+
+### Delete Eligibility and Data Retention
+
+A Creative can be deleted only when all of the following are true:
+
+* No active, paused, or draft Ad uses it.
+* No COMPOSITE type creative refers to the Creative in its `creative_ids` attribute
+
+Deleting an Ad, Ad Squad, Campaign, or Ad Account releases a Creative from the associated Ad use. Deleting a Creative that is part of a composite also deletes the composite.
+
+Deleting a composite does not delete the creatives it refers to in the attribute `creative_ids`; an ORPHANS job can delete those later if they are otherwise unused.
+
+Deleted Creatives can be retrieved with `read_deleted_entities=true` , reporting data remains available for deleted creatives, stats endpoints continue to return reporting data for deleted Creatives.
+
+### Error messages - Deleting Creatives
+
+| Result                                                        | Error message | Description                                                                              |
+| ------------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------------- |
+| Single Creative is in use                                     | E36149        | Creative can't be deleted if there are active entities attached to it.                   |
+| Synchronous batch contains more than 50 IDs                   | E36151        | The number of creatives to delete exceeds the limit.                                     |
+| Async EXPLICIT request contains more than 1,000 IDs           | HTTP 400      | bulk-operations request exceeds the interim batch cap of 1000 hierarchies/copies (got N) |
+| Async ORPHANS request includes ids                            | HTTP 400      | E\_INVALID\_REQUEST: mode=ORPHANS takes no ids                                           |
+| Another ORPHANS job is already in progress for the Ad Account | E36150        | A creative delete job is already in progress for this ad account.                        |
+| Async request omits Idempotency-Key                           | E1004         | Idempotency-Key header is required for bulk-operations mutating verbs                    |
+
+## Deleting a single Creative
+
+This request deletes a single Creative, if the Creative cannot be deleted because its in use, the request fails with the error code E36149.
+
+### HTTP Request
+
+`DELETE https://adsapi.snapchat.com/v1/creatives/{creative_id}`
+
+### Parameters
+
+| Parameter    | Description                      |
+| ------------ | -------------------------------- |
+| creative\_id | ID of the Creative to be deleted |
+
+### Example - Deleting a single Creative
+
+```shell
+curl -X DELETE "https://adsapi.snapchat.com/v1/creatives/21f620c0-66ef-4d84-9a7f-03d22df59974" \
+  -H "Authorization: Bearer meowmeowmeow"
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "request_status": "SUCCESS",
+  "request_id": "11abe009-5887-4d8f-add7-67ab401e06c7",
+  "creatives": [
+    {
+      "sub_request_status": "SUCCESS",
+      "creative": {
+        "id": "21f620c0-66ef-4d84-9a7f-03d22df59974"
+      }
+    }
+  ]
+}
+```
+
+## Deleting multiple Creatives
+
+This request deletes up to 50 specified creatives in one Ad Account, the creatives to be deleted are passed in a comma separated array. The response includes a result for each individual creative, if a creative couldn't be deleted the `request_status` returned will be PARTIAL, and each non-deleted creative will have its own error.
+
+If more than 50 Creative IDs are submitted via this request they will result in an error with the code E36151.
+
+### HTTP Request
+
+`DELETE https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creatives?ids={creative_id_1},{creative_id_2}`
+
+### Parameters
+
+| Parameter       | Description                                            |
+| --------------- | ------------------------------------------------------ |
+| ad\_account\_id | ID of the Ad Account that owns the Creatives           |
+| ids             | Comma-separated Creative IDs; up to 50 IDs per request |
+
+### Example 1 - Deleting multiple Creatives
+
+In this example every Creative can be deleted and the `request_status` returned is SUCCESS.
+
+```shell
+curl -X DELETE "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/creatives?ids=fcbb14eb-02c2-4262-94b0-b8bab23850c0,c7cb70e7-e40b-4c76-a8ca-465e4d1cead6,a5bde96c-60dc-4759-9d72-d526cc1ae39f" \
+  -H "Authorization: Bearer meowmeowmeow"
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "request_status": "SUCCESS",
+  "request_id": "71ebe009-5887-4d8f-add7-67ab401e06a8",
+  "creatives": [
+    {
+      "sub_request_status": "SUCCESS",
+      "creative": { "id": "fcbb14eb-02c2-4262-94b0-b8bab23850c0" }
+    },
+    {
+      "sub_request_status": "SUCCESS",
+      "creative": { "id": "c7cb70e7-e40b-4c76-a8ca-465e4d1cead6" }
+    },
+    {
+      "sub_request_status": "SUCCESS",
+      "creative": { "id": "a5bde96c-60dc-4759-9d72-d526cc1ae39f" }
+    }
+  ]
+}
+```
+
+### Example 2 - Deleting multiple Creatives
+
+In this example only one out of two of the specified creatives could be deleted, the returned `request_status` is PARTIAL and the individual reason is shown for the creative that couldn't be deleted.
+
+```shell
+curl -X DELETE "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/creatives?ids=df7d84ea-40ff-4db9-b64c-ba4ce8dd7e2a,421a9011-4d78-4abf-915a-0c46633b2ace" \
+  -H "Authorization: Bearer meowmeowmeow"
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "request_status": "PARTIAL",
+  "request_id": "9e1944f9-9c88-43ab-9d43-0c4c64c5bf7c",
+  "creatives": [
+    {
+      "sub_request_status": "SUCCESS",
+      "creative": {
+        "id": "df7d84ea-40ff-4db9-b64c-ba4ce8dd7e2a"
+      }
+    },
+    {
+      "sub_request_error_reason": "Error code: E36149, message: Creative can't be deleted if there are active entities attached to it. : [Creative is attached to 1 active ad(s): 83e0cca0-2d67-495b-a81a-2e1f45d9ac6c]",
+      "sub_request_status": "ERROR",
+      "creative": {
+        "id": "421a9011-4d78-4abf-915a-0c46633b2ace"
+      }
+    }
+  ]
+}
+```
+
+## Deleting multiple Creatives - Asynchronous
+
+The asynchronous delete request can be used to delete batches of up to 1,000 creatives in the same Ad Account, or all creatives that aren't part of of an ad.
+
+This request requires an `Idempotency-Key` in the header, the idempotency key is a random UUID. The key lets the API recognize retries of the same logical submission: if a client times out and resends the request with the same key, the API returns the existing job instead of starting another one. This helps prevent duplicate or unintended deletion work.
+
+The key is scoped to the Ad Account and operation, so using the same key for a different account or operation does not collide. Use a new key for each new job, do not reuse a key with a different request body; the API rejects that request because the key already identifies the original submission.
+
+### HTTP Request
+
+`POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/bulk-operations:delete`
+
+### Headers
+
+| Parameter       | Description                                       |
+| --------------- | ------------------------------------------------- |
+| Idempotency-Key | Unique key (UUID) for this logical job submission |
+| Content-Type    | application/json                                  |
+| Authorization   | Bearer token                                      |
+
+### Request URL Parameters
+
+| Parameter       | Description                                   |
+| --------------- | --------------------------------------------- |
+| ad\_account\_id | ID of the Ad Account containing the Creatives |
+
+### Body Parameters
+
+| Parameter    | Required     | Description                        | Possible values              |
+| ------------ | ------------ | ---------------------------------- | ---------------------------- |
+| target\_type | Yes          | Entity type for this operation     | CREATIVE                     |
+| mode         | Yes          | Selects which Creatives to delete  | EXPLICIT, ORPHANS            |
+| ids          | For EXPLICIT | Creative IDs to delete; 1–1000 IDs | Array of Creative ID strings |
+
+### Deleting multiple Creatives - Asynchronous - EXPLICIT
+
+This asynchronous request uses the EXPLICIT mode and can be used to delete between 1 and 1,000 Creatives.
+
+### Example - EXPLICIT mode
+
+This request will delete the list of three Creative IDs provided in the body of the request.
+
+```shell
+curl -X POST \
+  -d '{"target_type": "CREATIVE","mode": "EXPLICIT","ids":["ce2caee1-7cb2-4c3a-90fb-9e395a32eb06","ff210a4f-3d01-4ab4-bbd0-06b32927fe6b","46b7f4ac-f794-42a1-b0d8-66195a253793"]}' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer meowmeowmeow" \
+  -H "Idempotency-Key: {unique_key}" \
+  https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/bulk-operations:delete
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "job_id": "a7135066-3c43-5e8f-a714-1258e4f48ba1"
+}
+```
+
+### Deleting multiple Creatives - Asynchronous - ORPHANS
+
+This asynchronous request uses the ORPHANS mode and is used to delete all unused Creatives in the Ad Account as per the [Delete eligibility](/marketing-api/Ads-API/creatives.md#delete-eligibility-and-data-retention).
+
+Only one ORPHANS job can run per Ad Account at a time, if you attempt to launch another ORPHANS whilst one is already in progress it will fail with the error code E36150.
+
+### Example - ORPHANS mode
+
+This request will delete all unused creatives in the ad account.
+
+```shell
+curl -X POST \
+  -d '{"target_type": "CREATIVE","mode": "ORPHANS"}' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer meowmeowmeow" \
+  -H "Idempotency-Key: {unique_key}" \
+  https://adsapi.snapchat.com/v1/adaccounts/82225ba6-7559-4000-9663-bace8adff5f2/bulk-operations:delete
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "job_id": "b4235066-3c43-3e8f-a714-1258e4f48bc6"
+}
+```
+
+## Get the status of an asynchronous Delete job
+
+This request retrieves the status of an asynchronous job, if the job has finished running the result will be returned.
+
+| Job status | Description               |
+| ---------- | ------------------------- |
+| SCHEDULED  | The job is scheduled      |
+| PENDING    | The job is pending launch |
+| RUNNING    | The job is running        |
+| COMPLETED  | The job is completed      |
+| FAILED     | The job failed            |
+| CANCELLED  | The job was cancelled     |
+
+### HTTP Request
+
+`GET https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/bulk-operations/{job_id}`
+
+### Parameters
+
+| Parameter       | Description                                      |
+| --------------- | ------------------------------------------------ |
+| ad\_account\_id | ID of the Ad Account where the job was submitted |
+| job\_id         | ID returned when the job was created             |
+
+### Example Get Job Status - RUNNING
+
+```shell
+curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/bulk-operations/b4235066-3c43-3e8f-a714-1258e4f48bc6" \
+  -H "Authorization: Bearer meowmeowmeow"
+```
+
+> While a job is running, the response contains status and timestamps::
+
+```json
+{
+  "job_id": "b4235066-3c43-3e8f-a714-1258e4f48bc6",
+  "operation_type": "DELETE",
+  "status": "RUNNING",
+  "created_at": "2026-11-04T18:49:40.314Z",
+  "updated_at": "2026-11-04T18:49:41.885Z"
+}
+```
+
+### Example Get Job Status - EXPLICIT - COMPLETED
+
+An explicit job returns one result per input ID.
+
+* SUCCEEDED means the Creative was deleted
+* SKIPPED means it was not deleted
+* FAILED means an error stopped that item's deletion
+
+The error object explains a skipped or failed result.
+
+```shell
+curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/bulk-operations/b4235066-3c43-3e8f-a714-1258e4f48bc6" \
+  -H "Authorization: Bearer meowmeowmeow"
+```
+
+> When a job has completed the response contains the results:
+
+```json
+{
+  "job_id": "b4235066-3c43-3e8f-a714-1258e4f48bc6",
+  "operation_type": "DELETE",
+  "status": "COMPLETED",
+  "results": [
+    {
+      "input_id": "ce2caee1-7cb2-4c3a-90fb-9e395a32eb06",
+      "status": "SUCCEEDED",
+      "deleted_ids": ["ce2caee1-7cb2-4c3a-90fb-9e395a32eb06"],
+      "entity_type": "CREATIVE"
+    },
+    {
+      "input_id": "ff210a4f-3d01-4ab4-bbd0-06b32927fe6b",
+      "status": "SKIPPED",
+      "deleted_ids": [],
+      "error": {
+        "code": "E36149",
+        "message": "Error code: E36149, message: Creative can't be deleted if there are active entities attached to it."
+      },
+      "entity_type": "CREATIVE"
+    },
+    {
+      "input_id": "46b7f4ac-f794-42a1-b0d8-66195a253793",
+      "status": "SUCCEEDED",
+      "deleted_ids": ["46b7f4ac-f794-42a1-b0d8-66195a253793"],
+      "entity_type": "CREATIVE"
+    }
+  ],
+  "created_at": "2026-11-04T18:49:40.314Z",
+  "updated_at": "2026-11-04T18:49:41.885Z"
+}
+```
+
+### Example Get Job Status - ORPHANS - COMPLETED
+
+An ORPHANS job reports progress counts, not a result for each Creative.
+
+* `total` is the number checked
+* `completed` is the number deleted
+* `failed` is the number that couldn’t be deleted due to an error
+
+Creatives that were in use or already deleted are counted in `total` but not in `completed` or `failed`.
+
+```shell
+curl "https://adsapi.snapchat.com/v1/adaccounts/22225ba6-7559-4000-9663-bace8adff5f2/bulk-operations/9a700357-d9bc-453f-b271-1f16fb12500c" \
+  -H "Authorization: Bearer meowmeowmeow"
+```
+
+> When a job has completed the response contains the results split across `total`, `completed` and `failed`: The `progress` numbers is an actual count, not a percentage of the job or the ad account.
+
+```json
+{
+  "job_id": "9a700357-d9bc-453f-b271-1f16fb12500c",
+  "operation_type": "DELETE",
+  "status": "COMPLETED",
+  "progress": {
+    "total": 58,
+    "completed": 13,
+    "failed": 0
+  },
+  "results": [],
+  "created_at": "2026-11-04T19:13:27.837Z",
+  "updated_at": "2026-11-04T19:13:44.239Z"
+}
+```
+
+## Cancel an Orphans Delete Job
+
+Only a job using `"mode":"ORPHANS"` can be cancelled, a job using `"mode":"EXPLICIT"` cannot be cancelled.
+
+## HTTP Request
+
+`POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/bulk-operations/{job_id}:cancel`
+
+### Parameters
+
+| Parameter       | Description                                      |
+| --------------- | ------------------------------------------------ |
+| ad\_account\_id | ID of the Ad Account where the job was submitted |
+| job\_id         | ID of the job to be cancelled                    |
+
+### Example - Part 1. Cancel an ORPHANS Job
+
+The response from a requested cancellation shows the job's status before cancellation, so it may still read `SCHEDULED`, `PENDING` or `RUNNING`.
+
+```shell
+curl -X POST \
+"https://adsapi.snapchat.com/v1/adaccounts/f249cfe1-973f-4a04-899a-c1f65b9070a0/bulk-operations/9a700357-d9bc-453f-b271-1f16fb12500c:cancel" \
+-H "Authorization: Bearer {access_token}"
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "job_id": "9a700357-d9bc-453f-b271-1f16fb12500c",
+  "operation_type": "DELETE",
+  "status": "RUNNING",
+  "progress": {
+    "total": 58,
+    "completed": 13,
+    "failed": 0
+  },
+  "results": [],
+  "created_at": "2026-11-04T19:13:27.837Z",
+  "updated_at": "2026-11-04T19:13:35.102Z"
+}
+```
+
+### Example - Part 2. Confirm the cancellation
+
+To verify that the job was cancelled use a request to check the Job status. The `completed` number can keep rising between the two responses, this is because deletions already in flight will finish before the job stops.
+
+```shell
+curl \
+"https://adsapi.snapchat.com/v1/adaccounts/f249cfe1-973f-4a04-899a-c1f65b9070a0/bulk-operations/9a700357-d9bc-453f-b271-1f16fb12500c" \
+-H "Authorization: Bearer {access_token}"
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "job_id": "9a700357-d9bc-453f-b271-1f16fb12500c",
+  "operation_type": "DELETE",
+  "status": "CANCELLED",
+  "progress": {
+    "total": 58,
+    "completed": 21,
+    "failed": 0
+  },
+  "results": [],
+  "created_at": "2026-11-04T19:13:27.837Z",
+  "updated_at": "2026-11-04T19:13:38.560Z"
 }
 ```
 

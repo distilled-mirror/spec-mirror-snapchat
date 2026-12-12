@@ -47,8 +47,10 @@ curl -X POST \
 | `ad_account_id`           | Yes      | One account per request                          |
 | `time_dimension`          | Yes      | `Day`, `weekEndingSat`, `weekEndingSun`, `month` |
 | `start_date` / `end_date` | Yes      | `YYYY-MM-DD`; `end_date` is inclusive            |
-| `geo_dimension`           | No       | `COUNTRY` (default), `REGION`, `DMA`             |
+| `geo_dimension`           | No       | `COUNTRY` (default), `REGION`, \*`DMA`           |
 | `format`                  | No       | `CSV` (default) or `JSON`                        |
+
+\*DMA® is a registered service mark of The Nielsen Company. Used under License.”
 
 Response:
 

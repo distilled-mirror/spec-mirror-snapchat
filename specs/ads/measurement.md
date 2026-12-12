@@ -186,27 +186,27 @@ GET /v1/campaigns/ff869d1f-0923-4d28-8577-4c36291f0fca/stats
 
 ### Request Parameters
 
-| Attribute                      | Description                                                                                                                                                                  | Required | Possible Values                                                                                                             |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------- |
-| breakdown                      | Object-level breakdown                                                                                                                                                       | O        | ad, adsquad \[Only available on Campaign Stats endpoint], campaign \[Only available on Ad Account Stats endpoint]           |
-| async                          | Designates processing of report to be asynchronous                                                                                                                           | O        | true                                                                                                                        |
-| async\_format                  | Designates the response format of asynchronous reporting, can be either a csv or excel file                                                                                  | O        | csv, excel                                                                                                                  |
-| fields                         | Metrics requested (comma-separated)                                                                                                                                          | O        | (see table below; default: impressions,spend)                                                                               |
-| end\_time                      | End Time (ISO 8601)                                                                                                                                                          | R\*      |                                                                                                                             |
-| start\_time                    | Start Time (ISO 8601)                                                                                                                                                        | R\*      |                                                                                                                             |
-| granularity                    | Metrics granularity                                                                                                                                                          | R        | TOTAL, DAY, HOUR, LIFETIME                                                                                                  |
-| test                           | Return Sample (fake) Stats                                                                                                                                                   | O        | false (default), true                                                                                                       |
-| dimension                      | Insight-level breakdown                                                                                                                                                      | O        | GEO, DEMO, INTEREST, DEVICE                                                                                                 |
-| pivot                          | The pivot to be used for insights breakdown                                                                                                                                  | O        | country, region, dma, gender, age\_bucket, interest\_category\_id, interest\_category\_name, operating\_system, make, model |
-| action\_report\_time           | Specifies the principle for conversion reporting                                                                                                                             | O        | conversion (default), impression\*\*                                                                                        |
-| swipe\_up\_attribution\_window | Attribution window for swipe ups                                                                                                                                             | O        | 1\_DAY, 7\_DAY, 28\_DAY (default)                                                                                           |
-| view\_attribution\_window      | Attribution window for views                                                                                                                                                 | O        | none, 1\_HOUR, 3\_HOUR, 6\_HOUR, 1\_DAY (default), 7\_DAY, 28\_DAY\*\*\*                                                    |
-| position\_stats                | Position metric breakdown for Snap Ads within a Story Ad                                                                                                                     | O        | true                                                                                                                        |
-| omit\_empty                    | Omits records with zero data for all metrics for a given date/entity. If there is data for any metric for a given date/entity, all metrics for that date/entity are returned | O        | false (default), true                                                                                                       |
-| conversion\_source\_types      | Conversion source breakout by platform                                                                                                                                       | O        | web, app, offline\*\*, total, total\_off\_platform, total\_on\_platform                                                     |
-| limit                          | The limit parameter specifies how many entities should be returned per page                                                                                                  | O        | integer, max 200                                                                                                            |
+| Attribute                      | Description                                                                                                                                                                  | Required | Possible Values                                                                                                                   |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| breakdown                      | Object-level breakdown                                                                                                                                                       | O        | ad, adsquad \[Only available on Campaign Stats endpoint], campaign \[Only available on Ad Account Stats endpoint]                 |
+| async                          | Designates processing of report to be asynchronous                                                                                                                           | O        | true                                                                                                                              |
+| async\_format                  | Designates the response format of asynchronous reporting, can be either a csv or excel file                                                                                  | O        | csv, excel                                                                                                                        |
+| fields                         | Metrics requested (comma-separated)                                                                                                                                          | O        | (see table below; default: impressions,spend)                                                                                     |
+| \*end\_time                    | End Time (ISO 8601)                                                                                                                                                          | R        |                                                                                                                                   |
+| \*start\_time                  | Start Time (ISO 8601)                                                                                                                                                        | R        |                                                                                                                                   |
+| granularity                    | Metrics granularity                                                                                                                                                          | R        | TOTAL, DAY, HOUR, LIFETIME                                                                                                        |
+| test                           | Return Sample (fake) Stats                                                                                                                                                   | O        | false (default), true                                                                                                             |
+| dimension                      | Insight-level breakdown                                                                                                                                                      | O        | GEO, DEMO, INTEREST, DEVICE                                                                                                       |
+| pivot                          | The pivot to be used for insights breakdown                                                                                                                                  | O        | country, region, \*\*\*dma, gender, age\_bucket, interest\_category\_id, interest\_category\_name, operating\_system, make, model |
+| action\_report\_time           | Specifies the principle for conversion reporting                                                                                                                             | O        | conversion (default), impression\*\*                                                                                              |
+| swipe\_up\_attribution\_window | Attribution window for swipe ups                                                                                                                                             | O        | 1\_DAY, 7\_DAY, 28\_DAY (default)                                                                                                 |
+| view\_attribution\_window      | Attribution window for views                                                                                                                                                 | O        | none, 1\_HOUR, 3\_HOUR, 6\_HOUR, 1\_DAY (default), 7\_DAY, \*\*\*\*28\_DAY                                                        |
+| position\_stats                | Position metric breakdown for Snap Ads within a Story Ad                                                                                                                     | O        | true                                                                                                                              |
+| omit\_empty                    | Omits records with zero data for all metrics for a given date/entity. If there is data for any metric for a given date/entity, all metrics for that date/entity are returned | O        | false (default), true                                                                                                             |
+| conversion\_source\_types      | Conversion source breakout by platform                                                                                                                                       | O        | web, app, offline\*\*, total, total\_off\_platform, total\_on\_platform                                                           |
+| limit                          | The limit parameter specifies how many entities should be returned per page                                                                                                  | O        | integer, max 200                                                                                                                  |
 
-\* start\_time and end\_time are required for DAY and HOUR granularity and they must be set to the start of an hour (e.g. 22:00 not 22:45)<br />\*\* offline conversion data source ( **conversion\_source\_types=offline** ) and impression based conversions<br />\*\* action\_report\_time=impression\*\* ) are available from 1 May 2020 onwards<br />\*\*\* 28\_DAY view\_attribution\_window is deprecated, legacy data is available up until 1 March 2021<br />
+\* start\_time and end\_time are required for DAY and HOUR granularity and they must be set to the start of an hour (e.g. 22:00 not 22:45)<br />\*\* offline conversion data source ( **conversion\_source\_types=offline** ) and impression based conversions<br />\*\* action\_report\_time=impression\*\* ) are available from 1 May 2020 onwards<br />\*\*\* DMA® is a registered service mark of The Nielsen Company. Used under License.<br />\*\*\*\* 28\_DAY view\_attribution\_window is deprecated, legacy data is available up until 1 March 2021<br />
 
 ## Response Parameters & Finalization
 
@@ -581,7 +581,7 @@ Below is the list of all the reporting fields and API fields that are affected f
 | OS                                                                                       | Supported                                                     | Supported                                                                    |
 | Platform (on/off snapchat)                                                               | Supported                                                     | Supported                                                                    |
 | Region (US Only)                                                                         | Supported                                                     | **NOT Supported**                                                            |
-| DMA (US Only)                                                                            | Supported                                                     | **NOT Supported**                                                            |
+| \*DMA® (US Only)                                                                         | Supported                                                     | **NOT Supported**                                                            |
 | Device Make                                                                              | Supported                                                     | **NOT Supported**                                                            |
 | SLC (lifestyle category)                                                                 | Supported                                                     | **NOT Supported**                                                            |
 | Product                                                                                  | Supported                                                     | **NOT Supported**                                                            |
@@ -589,15 +589,11 @@ Below is the list of all the reporting fields and API fields that are affected f
 | Daily, Total, Lifetime Conversion                                                        | Supported                                                     | Supported                                                                    |
 | Swipe Up Window:<br />1\_DAY, 7\_DAY, 28\_DAY<br />View Thru Window:<br />1\_DAY, 7\_DAY | Supported                                                     | Supported                                                                    |
 | View Through Window:<br />1\_HOUR, 3\_HOUR, 6\_HOUR                                      | Supported                                                     | Supported                                                                    |
-| View Through Window: 28\_DAY\*                                                           | **NOT Supported**                                             | **NOT Supported**                                                            |
+| View Through Window: \*\*28\_DAY                                                         | **NOT Supported**                                             | **NOT Supported**                                                            |
 
-Please Note:
+\*DMA® is a registered service mark of The Nielsen Company. Used under License.
 
-* The View Through Window value of 28\_DAY is now effectively deprecated.
-
-* Any legacy data for these users will continue to be returned.
-
-\*This field is now effectively deprecated.
+\*\*The View Through Window value of 28\_DAY is now effectively deprecated. Any legacy data for these users will continue to be returned.
 
 ## SKAd Network Reporting
 
@@ -2245,7 +2241,7 @@ Delivery Insights can help you understand who viewed, engaged, and took action o
 
 ### Dimensions
 
-You can get reporting insights based on different geographic, demographic, interest-based, and device-based dimensions. You can only query one dimension at a time unless you are querying age & gender which may be combined. Some of the dimensions (region/dma/make) only support Delivery metrics, for these dimensions it's not possible to fetch conversion metrics.
+You can get reporting insights based on different geographic, demographic, interest-based, and device-based dimensions. You can only query one dimension at a time unless you are querying age & gender which may be combined. Some of the dimensions (region/\*\*dma/make) only support Delivery metrics, for these dimensions it's not possible to fetch conversion metrics.
 
 Using the report\_dimension query string parameter you can see Snapchat metrics based on a number of new dimensions
 
@@ -2254,55 +2250,51 @@ Using the report\_dimension query string parameter you can see Snapchat metrics 
 | Geo         | country                           | Metrics broken down by ISO country code                                | Delivery/Conversion  |
 |             | country,os\*                      | Metrics broken down by ISO country code and Device Operating System\*  | Delivery             |
 |             | region                            | Metrics broken down by region                                          | Delivery             |
-|             | dma                               | Metrics broken down by dma                                             | Delivery             |
+|             | \*\*dma                           | Metrics broken down by \*\*dma                                         | Delivery             |
 | Demographic | gender                            | Metrics broken down by gender                                          | Delivery/Conversion  |
-|             | age\*\*                           | Metrics broken down by age buckets\*\*                                 | Delivery/Conversion  |
+|             | \*\*\*age                         | \*\*Metrics broken down by age buckets                                 | Delivery/Conversion  |
 |             | age,gender                        | Metrics broken down by age and gender                                  | Delivery/Conversion  |
 | Device      | os                                | Device Operating System                                                | Delivery/Conversion  |
 |             | os,country                        | Metrics broken down by Device Operating System and ISO country code\*  | Delivery             |
 |             | make                              | Device Make                                                            | Delivery             |
 | Interest    | lifestyle\_category               | Metrics broken down by interest category (Snapchat Lifestyle Category) | Delivery             |
 
-\*Country/OS metrics breakdown is available from 24 October 2022
-
-\*\*Age bucket breakdown have been expanded since 28 February 2025
+\* Country/OS metrics breakdown is available from 24 October 2022<br />\*\* DMA® is a registered service mark of The Nielsen Company. Used under License.<br />\*\*\* Age bucket breakdown have been expanded since 28 February 2025<br />
 
 ### Metrics
 
-You may pass these metrics as a comma separated list for the `fields` query parameter. Conversion metrics support attribution windows, swipe/view variants, and value metrics in local microcents. Note that conversion metrics are not available for the dimensions `lifestyle_category`, `region`,`dma` or `make`.
+You may pass these metrics as a comma separated list for the `fields` query parameter. Conversion metrics support attribution windows, swipe/view variants, and value metrics in local microcents. Note that conversion metrics are not available for the dimensions `lifestyle_category`, `region`,\*`dma` or `make`.
 
 ### Delivery Metrics
 
-| Metric                  | API field                             | Description                                                                                                                                                       |
-| ----------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Paid Impressions        | impressions                           | Impression Count                                                                                                                                                  |
-| Unique Impressions      | uniques                               | Unique Impressions Count                                                                                                                                          |
-| Swipe Ups               | swipes                                | Swipe-Up Count                                                                                                                                                    |
-| 25% Quartile            | quartile\_1                           | Video Views to 25%                                                                                                                                                |
-| 50% Quartile            | quartile\_2                           | Video Views to 50%                                                                                                                                                |
-| 75% Quartile            | quartile\_3                           | Video Views to 75%                                                                                                                                                |
-| Completions             | view\_completion                      | Video Views to completion                                                                                                                                         |
-| Spend                   | spend                                 | Amount Spent (micro-currency)                                                                                                                                     |
-| Video Views             | video\_views                          | The total number of impressions that meet the qualifying video view criteria of at least 2 seconds of consecutive watch time or a swipe up action on the Top Snap |
-| Engaged views\*         | engaged\_views                        | The total number of times Snapchatters viewed your video ad for five seconds or longer                                                                            |
-| Landing Page Views\*\*  | landing\_page\_views\*                | The total number of times a user loaded the ad’s landing page after a click                                                                                       |
-| Attachment Uniques      | attachment\_uniques                   | Attachment Uniques                                                                                                                                                |
-| 25% Attachment Quartile | attachment\_quartile\_1               | Long Form Video Views to 25%                                                                                                                                      |
-| 50% Attachment Quartile | attachment\_quartile\_2               | Long Form Video Views to 50%                                                                                                                                      |
-| 75% Attachment Quartile | attachment\_quartile\_3               | Long Form Video Views to 75%                                                                                                                                      |
-| Attachment Completions  | attachment\_view\_completion          | Long Form Video Views to completion                                                                                                                               |
-| Attachment View Time    | attachment\_total\_view\_time\_millis | Total Attachment View Time (milli-seconds)                                                                                                                        |
-| Attachment Video Views  | attachment\_video\_views              | Long Form Video Attachment Views                                                                                                                                  |
-| Story Opens             | story\_opens                          | # of times users tapped on the ad tile in the feed to view the Story Ad                                                                                           |
-| Story Completes         | story\_completes                      | # of times users viewed through to the last Snap of your Story Ad                                                                                                 |
-| Shares                  | shares                                | # of times lens/filter was shared in a Chat or Story                                                                                                              |
-| Saves                   | saves                                 | # of times lens/filter was saved to Memories                                                                                                                      |
-| Place Opens             | place\_opens                          | # of times users tapped the Promoted Place Profile                                                                                                                |
-| Place Actions           | place\_actions                        | # of actions taken in Promoted Place Profile                                                                                                                      |
+| Metric                   | API field                             | Description                                                                                                                                                       |
+| ------------------------ | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Paid Impressions         | impressions                           | Impression Count                                                                                                                                                  |
+| Unique Impressions       | uniques                               | Unique Impressions Count                                                                                                                                          |
+| Swipe Ups                | swipes                                | Swipe-Up Count                                                                                                                                                    |
+| 25% Quartile             | quartile\_1                           | Video Views to 25%                                                                                                                                                |
+| 50% Quartile             | quartile\_2                           | Video Views to 50%                                                                                                                                                |
+| 75% Quartile             | quartile\_3                           | Video Views to 75%                                                                                                                                                |
+| Completions              | view\_completion                      | Video Views to completion                                                                                                                                         |
+| Spend                    | spend                                 | Amount Spent (micro-currency)                                                                                                                                     |
+| Video Views              | video\_views                          | The total number of impressions that meet the qualifying video view criteria of at least 2 seconds of consecutive watch time or a swipe up action on the Top Snap |
+| \*\*Engaged views        | engaged\_views                        | The total number of times Snapchatters viewed your video ad for five seconds or longer                                                                            |
+| \*\*\*Landing Page Views | landing\_page\_views                  | The total number of times a user loaded the ad’s landing page after a click                                                                                       |
+| Attachment Uniques       | attachment\_uniques                   | Attachment Uniques                                                                                                                                                |
+| 25% Attachment Quartile  | attachment\_quartile\_1               | Long Form Video Views to 25%                                                                                                                                      |
+| 50% Attachment Quartile  | attachment\_quartile\_2               | Long Form Video Views to 50%                                                                                                                                      |
+| 75% Attachment Quartile  | attachment\_quartile\_3               | Long Form Video Views to 75%                                                                                                                                      |
+| Attachment Completions   | attachment\_view\_completion          | Long Form Video Views to completion                                                                                                                               |
+| Attachment View Time     | attachment\_total\_view\_time\_millis | Total Attachment View Time (milli-seconds)                                                                                                                        |
+| Attachment Video Views   | attachment\_video\_views              | Long Form Video Attachment Views                                                                                                                                  |
+| Story Opens              | story\_opens                          | # of times users tapped on the ad tile in the feed to view the Story Ad                                                                                           |
+| Story Completes          | story\_completes                      | # of times users viewed through to the last Snap of your Story Ad                                                                                                 |
+| Shares                   | shares                                | # of times lens/filter was shared in a Chat or Story                                                                                                              |
+| Saves                    | saves                                 | # of times lens/filter was saved to Memories                                                                                                                      |
+| Place Opens              | place\_opens                          | # of times users tapped the Promoted Place Profile                                                                                                                |
+| Place Actions            | place\_actions                        | # of actions taken in Promoted Place Profile                                                                                                                      |
 
-\*engaged\_views are available from 10 February 2025
-
-\*\*landing\_page\_views are available from 10 December 2024
+\*DMA® is a registered service mark of The Nielsen Company. Used under License.<br />\*\*engaged\_views are available from 10 February 2025<br />\*\*\*landing\_page\_views are available from 10 December 2024<br />
 
 ### Conversion Metrics
 
@@ -2354,10 +2346,12 @@ You may pass these metrics as a comma separated list for the `fields` query para
 
 ### Parameters
 
-| Parameter         | Possible values    | Description                  |
-| ----------------- | ------------------ | ---------------------------- |
-| ad\_account\_id   |                    | Ad Account ID                |
-| report\_dimension | country,region,dma | The desired Report Dimension |
+| Parameter         | Possible values      | Description                  |
+| ----------------- | -------------------- | ---------------------------- |
+| ad\_account\_id   |                      | Ad Account ID                |
+| report\_dimension | country,region,\*dma | The desired Report Dimension |
+
+\*DMA® is a registered service mark of The Nielsen Company. Used under License.
 
 ### Example of Geographic Insights
 
@@ -2688,8 +2682,8 @@ You can get reporting insights based on different dimensions like GEO, DEMO, INT
 | Dimension | Pivot                    | Required/Optional | Conditions                                                                     |
 | --------- | ------------------------ | ----------------- | ------------------------------------------------------------------------------ |
 | GEO       | country                  | Yes               | None                                                                           |
-|           | region                   | No                | dma has to be queried with region                                              |
-|           | dma                      | No                | dma has to be queried with region                                              |
+|           | region                   | No                | \*dma has to be queried with region                                            |
+|           | \*dma                    | No                | \*dma has to be queried with region                                            |
 | DEMO      | gender                   | No                | At least one of gender or age\_bucket has to be specified if dimension is DEMO |
 |           | age\_bucket              | No                | At least one of gender or age\_bucket has to be specified if dimension is DEMO |
 | INTEREST  | interest\_category\_id   | Yes               | None                                                                           |
@@ -2698,7 +2692,9 @@ You can get reporting insights based on different dimensions like GEO, DEMO, INT
 |           | make                     | No                | model has to be queried with make                                              |
 |           | model                    | No                | model has to be queried with make                                              |
 
-The fields that can be broken down by dimenssion and pivots are:
+\*DMA® is a registered service mark of The Nielsen Company. Used under License.
+
+The fields that can be broken down by dimension and pivots are:
 
 | Field                   | Description                                                |
 | ----------------------- | ---------------------------------------------------------- |

@@ -35,12 +35,14 @@ In general, dimensions that are grouped within the same JSON object is in AND re
 | devices              | connection\_type, os\_type, os\_version, carrier, marketing\_name | INCLUDE                                       | Connection type, OS Type, OS Version, Carrier, Make                                                                                                                                                                                                     |
 | geos                 | country                                                           | INCLUDE/EXCLUDE                               | Multi-country targeting is allowed from 1st April 2020, each country needs to be placed in a `geos` entry, a targeting spec that uses multi-country targeting needs to also include a `demographics` entry that incorporates a single `languages` entry |
 | geos                 | region                                                            | INCLUDE/EXCLUDE                               | Region/State                                                                                                                                                                                                                                            |
-| geos                 | metro                                                             | INCLUDE/EXCLUDE                               | Metro/DMA                                                                                                                                                                                                                                               |
+| geos                 | metro                                                             | INCLUDE/EXCLUDE                               | Metro/\*DMA®                                                                                                                                                                                                                                            |
 | geos                 | postal\_code                                                      | INCLUDE/EXCLUDE                               | Zipcode/Post code                                                                                                                                                                                                                                       |
 | interests            | SLC                                                               | INCLUDE/EXCLUDE                               | Snap Lifestyle Categories                                                                                                                                                                                                                               |
 | interests            | DLX, DLXS, DLXC, NLN, PLC, VAC                                    | INCLUDE                                       | Oracle Datalogix DLX/DLXS/DLXC Interest Targeting, Nielsen Interest Targeting NLN, Placed Visitation PLC, Snap Visitation VAC                                                                                                                           |
 | locations            | categories\_loi, circles                                          | INCLUDE                                       | Location Categories, Location Point Radius                                                                                                                                                                                                              |
 | segments             | segment\_id                                                       | INCLUDE/EXCLUDE                               | Customer List, Pixel Custom Audiences, Mobile Audiences, Engagement Audiences                                                                                                                                                                           |
+
+\*DMA® is a registered service mark of The Nielsen Company. Used under License.
 
 ## Targeting changes in Snap Ads Manager
 
@@ -1874,9 +1876,15 @@ This endpoint retrieves the list of region/state targeting options.
 | ------------- | ------- | ------------------------------------ |
 | country\_code |         | ISO ALPHA-2 Country Code (lowercase) |
 
-## Geolocation - Metro / DMA
+## Geolocation - Metro / DMA®
 
-### Get Metro / DMA Options
+### Get Metro / DMA® Options
+
+This endpoint retrieves the list of metro/dma targeting options for the country in question.
+
+The DMA information is used pursuant to a license from The Nielsen Company. Any use and/or reproduction of these materials without the express written consent of The Nielsen Company, is strictly prohibited. The DMA information is valid for the period 2026 - 2027.
+
+### Example request
 
 ```shell
 curl "https://adsapi.snapchat.com/v1/targeting/geo/us/metro"
@@ -1986,8 +1994,6 @@ curl "https://adsapi.snapchat.com/v1/targeting/geo/us/metro"
   ]
 }
 ```
-
-This endpoint retrieves the list of metro/dma targeting options.
 
 ### HTTP Request
 

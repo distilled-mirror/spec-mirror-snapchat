@@ -1,31 +1,12 @@
 # Stickers
 
-Stickers add voting, an event countdown, or a promotional code to a [Creative](/marketing-api/Ads-API/creatives.md). A creative holds the media and settings used by an ad. Configure a sticker in the creative's `stickers` array when creating or [updating the creative](#update-a-sticker).
+Stickers add voting, an event countdown, or a promotional code to a [Creative](/marketing-api/Ads-API/creatives.md). Configure a sticker in the creative's `stickers` array when creating or [updating the creative](#update-a-sticker).
 
 | Sticker                                | What Snapchatters see                                                                                   | Configuration                                  |
 | -------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------- |
 | [Poll](#poll-sticker)                  | A question with two to four answer choices at the end of the ad. Snapchatters can vote and see results. | `type: POLL` and `poll_properties`             |
 | [Countdown](#countdown-sticker)        | A live countdown to an event, overlaid on the ad.                                                       | `type: COUNTDOWN` and `countdown_properties`   |
 | [Promo code](#sticker-with-promo-code) | Promotional information. Tapping the ad copies the promotional code for use at checkout.                | `type: PROMO_INFO` and `promo_info_properties` |
-
-## Before you start
-
-1. Obtain an OAuth access token with the `snapchat-marketing-api` scope by following [Authentication](/marketing-api/Ads-API/authentication.md). The authenticated user needs permission to create creatives in your ad account.
-2. [Create and upload media](/marketing-api/Ads-API/media.md) in that ad account. Wait until its `media_status` is `READY`, then use its ID as `top_snap_media_id`.
-3. Select a [Public Profile associated with the ad account](/marketing-api/Ads-API/creatives.md#attaching-a-public-profile-to-a-creative) and use its ID as `profile_properties.profile_id`.
-4. Set the following shell variables. Replace the placeholder values with your own IDs, and make your access token available as `ACCESS_TOKEN` in your local shell.
-
-```shell
-export AD_ACCOUNT_ID="YOUR_AD_ACCOUNT_ID"
-export TOP_SNAP_MEDIA_ID="YOUR_UPLOADED_MEDIA_ID"
-export PROFILE_ID="YOUR_PUBLIC_PROFILE_ID"
-```
-
-The examples below create creatives using:
-
-`POST https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/creatives`
-
-Each example creates one creative. The ad account ID in the request body must match the ID in the URL. Creating a creative does not launch an ad: to use it, create an [Ad](/marketing-api/Ads-API/ads.md) referencing the returned creative ID in a compatible [Ad Squad](/marketing-api/Ads-API/ad-squads.md).
 
 ## Sticker attributes
 
