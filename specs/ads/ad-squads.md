@@ -205,24 +205,25 @@ The minimum/maximum value of `bid_micro` is determined by the `currency` attribu
 
 | ISO code | Currency           | Minimum (micro-currency) | Maximum (micro-currency) |
 | -------- | ------------------ | ------------------------ | ------------------------ |
-| AED      | UAE Dirham         | 10,000                   | 500,000,000              |
-| AUD      | Australian Dollar  | 10,000                   | 100,000,000              |
-| BAM      | Bosnian Mark       | 10,000                   | 100,000,000              |
-| CAD      | Canadian Dollar    | 10,000                   | 100,000,000              |
-| CHF      | Swiss Franc        | 10,000                   | 100,000,000              |
-| CNY      | Chinese Yuan       | 10,000                   | 500,000,000              |
-| DKK      | Danish Krone       | 10,000                   | 500,000,000              |
-| EUR      | Euro               | 10,000                   | 100,000,000              |
-| GBP      | Pound Sterling     | 10,000                   | 100,000,000              |
-| HKD      | Hong Kong Dollar   | 10,000                   | 500,000,000              |
-| ILS      | Israeli New Shekel | 10,000                   | 500,000,000              |
-| INR      | Indian Rupee       | 10,000                   | 500,000,000              |
-| KWD      | Kuwaiti Dinar      | 10,000                   | 100,000,000              |
-| NOK      | Norwegian Krone    | 10,000                   | 500,000,000              |
-| QAR      | Qatari Rial        | 10,000                   | 500,000,000              |
-| SAR      | Saudi Riyal        | 10,000                   | 500,000,000              |
-| SEK      | Swedish Krona      | 10,000                   | 500,000,000              |
-| USD      | US Dollar          | 10,000                   | 500,000,000              |
+| AED      | UAE Dirham         | 10,000                   | 18,000,000,000           |
+| AUD      | Australian Dollar  | 10,000                   | 7,000,000,000            |
+| CAD      | Canadian Dollar    | 10,000                   | 7,000,000,000            |
+| CHF      | Swiss Franc        | 10,000                   | 5,000,000,000            |
+| CNY      | Chinese Yuan       | 10,000                   | 32,000,000,000           |
+| DKK      | Danish Krone       | 10,000                   | 34,000,000,000           |
+| EUR      | Euro               | 10,000                   | 5,000,000,000            |
+| GBP      | Pound Sterling     | 10,000                   | 4,000,000,000            |
+| HKD      | Hong Kong Dollar   | 10,000                   | 39,000,000,000           |
+| ILS      | Israeli New Shekel | 10,000                   | 16,000,000,000           |
+| INR      | Indian Rupee       | 10,000                   | 380,000,000,000          |
+| KWD      | Kuwaiti Dinar      | 10,000                   | 1,500,000,000            |
+| NOK      | Norwegian Krone    | 10,000                   | 44,000,000,000           |
+| NZD      | New Zealand Dollar | 10,000                   | 8,000,000,000            |
+| PLN      | Polish Zloty       | 10,000                   | 5,000,000,000            |
+| QAR      | Qatari Rial        | 10,000                   | 18,000,000,000           |
+| SAR      | Saudi Riyal        | 10,000                   | 19,000,000,000           |
+| SEK      | Swedish Krona      | 10,000                   | 47,000,000,000           |
+| USD      | US Dollar          | 10,000                   | 5,000,000,000            |
 
 ## Multi-Format Delivery
 
