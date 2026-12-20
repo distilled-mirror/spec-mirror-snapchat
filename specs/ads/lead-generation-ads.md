@@ -57,28 +57,58 @@ A `lead_generation_form` entity contains the properties of each form, and a [`cr
             }
         ]
     },
-    "banner_media_id": "a0bc123d-d4ab-4ecc-b4eb-1a23bc4567d2"
+    "banner_media_id": "a0bc123d-d4ab-4ecc-b4eb-1a23bc4567d2",
+    "default_end_page": {
+        "headline": "Thanks for signing up!",
+        "description": "We will be in touch soon.",
+        "end_page_properties": [
+            {
+                "call_to_action": "VIEW_WEBSITE",
+                "url": "https://www.example.com/"
+            }
+        ]
+    }
 }
 ```
 
-| Attribute             | Description                                                                                                                                       | Required                                                 | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| name                  | Lead generation form name.                                                                                                                        | Yes                                                      | A text string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| description           | A description of the lead generation form. This appears on the form before its question fields.                                                   | Yes                                                      | A text string. Max length is 180 characters.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| title                 | The title of the lead generation form. This appears on the form before its question fields.                                                       | Yes                                                      | A text string. Max length is 25 characters.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| form\_fields          | A list of the questions in the form.                                                                                                              | Yes (See [Form Requirements](#form-requirements) below.) | A list of JSON objects that represent the questions in the form. Each element of the list must be a JSON object that contains a `type` attributed. For example:<br /><br />`{"type": "COMPANY_NAME"}`<br /><br />**Possible values for `type`**:<br />`FIRST_NAME`, `LAST_NAME`, `EMAIL`, `PHONE_NUMBER`, `ADDRESS`, `POSTAL_CODE`, `BIRTHDAY_DATE`, `JOB_TITLE`, `COMPANY_NAME`, `CUSTOM`.<br /><br />If `type` is `CUSTOM`, the object must also include the [`custom_form_field_properties`](#custom-form-field-properties) property. |
-| privacy\_policy\_url  | URL that points to your brand's Privacy Policy. A link to this page will appear on the confirmation screen before the user submits their entries. | No                                                       | A URL string. For example: `"https://www.example.com"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| legal\_disclosures    | An object that describes that legal disclosures in the form.                                                                                      | No                                                       | A [Legal Disclosure Properties](#legal-disclosure-properties) object that contains information about the legal disclosures in the form.                                                                                                                                                                                                                                                                                                                                                                                                  |
-| banner\_media\_id     | Media ID of the form's banner image.                                                                                                              | No                                                       | A text string that contains a media ID.<br /><br />**Minimum Image Size:** 750x230<br />**Maximum Image Size:** 1875x575<br />**Aspect Ratio:** 75:23<br />**Max File Size:** 5 MB                                                                                                                                                                                                                                                                                                                                                       |
-| end\_page\_properties | End page properties which show after form submission.                                                                                             | No                                                       | An [End Page Properties](#end-page-properties) object that contains information about the end page properties of the form.                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Attribute                       | Description                                                                                                                                       | Required                                                                                                                                                   | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| name                            | Lead generation form name.                                                                                                                        | Yes                                                                                                                                                        | A text string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| description                     | A description of the lead generation form. This appears on the form before its question fields.                                                   | Yes                                                                                                                                                        | A text string. Max length is 180 characters.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| title                           | The title of the lead generation form. This appears on the form before its question fields.                                                       | Yes                                                                                                                                                        | A text string. Max length is 25 characters.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| form\_fields                    | A list of the questions in the form.                                                                                                              | Yes (See [Form Requirements](#form-requirements) below.)                                                                                                   | A list of JSON objects that represent the questions in the form. Each element of the list must be a JSON object that contains a `type` attributed. For example:<br /><br />`{"type": "COMPANY_NAME"}`<br /><br />**Possible values for `type`**:<br />`FULL_NAME`, `FIRST_NAME`, `LAST_NAME`, `EMAIL`, `PHONE_NUMBER`, `ADDRESS`, `POSTAL_CODE`, `BIRTHDAY_DATE`, `JOB_TITLE`, `COMPANY_NAME`, `CUSTOM`.<br /><br />If `type` is `CUSTOM`, the object must also include the [`custom_form_field_properties`](#custom-form-field-properties) property.<br /><br />Each element can also contain the optional properties described in [Form Field Properties](#form-field-properties). |
+| privacy\_policy\_url            | URL that points to your brand's Privacy Policy. A link to this page will appear on the confirmation screen before the user submits their entries. | No                                                                                                                                                         | A URL string. For example: `"https://www.example.com"`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| legal\_disclosures              | An object that describes that legal disclosures in the form.                                                                                      | No                                                                                                                                                         | A [Legal Disclosure Properties](#legal-disclosure-properties) object that contains information about the legal disclosures in the form.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| banner\_media\_id               | Media ID of the form's banner image.                                                                                                              | No                                                                                                                                                         | A text string that contains a media ID.<br /><br />**Minimum Image Size:** 750x230<br />**Maximum Image Size:** 1875x575<br />**Aspect Ratio:** 75:23<br />**Max File Size:** 5 MB                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| end\_page\_properties           | End page properties which show after form submission.                                                                                             | No                                                                                                                                                         | An [End Page Properties](#end-page-properties) object that contains information about the end page properties of the form.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| default\_end\_page              | The end page that shows after form submission when the form does not use [Preferred Choice Options](#preferred-choice-options).                   | Yes if the form does not use Preferred Choice Options and `logic_type` is not `CONDITIONAL`. Must not be set otherwise.                                    | An [End Page](#end-page) object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| preferred\_lead\_end\_page      | The end page that shows after the user selects a `PREFERRED` option.                                                                              | Yes if any option is marked `PREFERRED`, or if a [conditional question](#conditional-questions) routes to `PREFERRED_END_PAGE`. Must not be set otherwise. | An [End Page](#end-page) object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| non\_preferred\_lead\_end\_page | The end page that shows after the user selects a `NOT_PREFERRED` option.                                                                          | Yes if any option is marked `NOT_PREFERRED`, or if a conditional question routes to `NON_PREFERRED_END_PAGE`. Must not be set otherwise.                   | An [End Page](#end-page) object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| disqualified\_lead\_end\_page   | The end page that shows after the user selects a `DISQUALIFIED` option. No lead is created for these users.                                       | Yes if any option is marked `DISQUALIFIED`, or if a conditional question routes to `DISQUALIFIED_END_PAGE`. Must not be set otherwise.                     | An [End Page](#end-page) object.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| strategy\_type                  | The type of form to show to the user.                                                                                                             | No                                                                                                                                                         | `MORE_VOLUME` (default): a short form that is quick to complete.<br /><br />`HIGHER_INTENT`: adds a review step where the user checks their answers before they submit. All form fields must be required (`is_required` cannot be `false`).                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| logic\_type                     | How the form decides which question to show next.                                                                                                 | No                                                                                                                                                         | `LINEAR`: questions show in the order of `form_fields`.<br /><br />`QUALIFYING`: the form uses [Preferred Choice Options](#preferred-choice-options). Conditional routing is not allowed.<br /><br />`CONDITIONAL`: the next question depends on the user's answers. See [Conditional Questions](#conditional-questions). Preferred Choice Options are not allowed.                                                                                                                                                                                                                                                                                                                  |
+| status                          | The status of the form. Archived forms are hidden in Ads Manager, but they are not deleted.                                                       | No                                                                                                                                                         | `ACTIVE` (default), `ARCHIVED`. See [Archive a Lead Generation Form](#archive-a-lead-generation-form).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+
+### Form Field Properties
+
+Each element of `form_fields` can contain the following properties.
+
+| Attribute                       | Description                                                                                 | Required                                                                                                                                 | Possible Values                                                                                                                             |
+| ------------------------------- | ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| type                            | Type of the form field.                                                                     | Yes                                                                                                                                      | See `form_fields` in the [table above](#lead-generation-forms).                                                                             |
+| is\_required                    | Whether the user must answer this question before they can submit the form.                 | No                                                                                                                                       | `true` (default) or `false`.<br /><br />See [Form Requirements](#form-requirements) for the fields that must stay required.                 |
+| custom\_form\_field\_properties | Properties of a custom question.                                                            | Yes if `type` is `CUSTOM`                                                                                                                | A [Custom Form Field Properties](#custom-form-field-properties) object.                                                                     |
+| field\_id                       | An ID that you choose for the form field. Other questions use it to route to this question. | Yes if `logic_type` is `CONDITIONAL`.                                                                                                    | A text string. Must be unique within the form.                                                                                              |
+| default\_next\_node\_type       | What shows after the user answers this question.                                            | Yes for `CUSTOM` questions that are not `MULTIPLE_CHOICE_SINGLE_SELECTION`, if `logic_type` is `CONDITIONAL`. Must not be set otherwise. | `FORM_FIELD`, `PREFERRED_END_PAGE`, `NON_PREFERRED_END_PAGE`, `DISQUALIFIED_END_PAGE`. See [Conditional Questions](#conditional-questions). |
+| default\_next\_field\_id        | The `field_id` of the question that shows next.                                             | Yes if `default_next_node_type` is `FORM_FIELD`. Must not be set otherwise.                                                              | The `field_id` of another `CUSTOM` question in the form.                                                                                    |
 
 ### Custom Form Field Properties
 
-| Attribute                 | Description                                                    | Required                                                                               | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| type                      | Type of the form field.                                        | Yes                                                                                    | `TEXT`, `DATE`, `MULTIPLE_CHOICE_SINGLE_SELECTION`, `MULTIPLE_CHOICE_MULTI_SELECTION`                                                                                                                                                                                                                                                                                                                                                                                           |
-| description               | Description of the question being asked                        | Yes                                                                                    | A text string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| multiple\_choice\_options | List of multiple choice options available for users to answer. | Yes if type is `MULTIPLE_CHOICE_SINGLE_SELECTION` or `MULTIPLE_CHOICE_MULTI_SELECTION` | A list of JSON objects that represent multiple choices available for a user to answer the question. Each element of the list is an object that contains the required string `choice_description` (examples can be [seen below](#multiple-choice-option-example)).<br /><br />Elements in the list can also be marked as preferred by adding the optional `option_preferred_status` field. Learn more about Preferred options [in the section below](#preferred-choice-options). |
+| Attribute                 | Description                                                    | Required                                                                               | Possible Values                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| type                      | Type of the form field.                                        | Yes                                                                                    | `TEXT`, `DATE`, `MULTIPLE_CHOICE_SINGLE_SELECTION`, `MULTIPLE_CHOICE_MULTI_SELECTION`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| description               | Description of the question being asked                        | Yes                                                                                    | A text string.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| multiple\_choice\_options | List of multiple choice options available for users to answer. | Yes if type is `MULTIPLE_CHOICE_SINGLE_SELECTION` or `MULTIPLE_CHOICE_MULTI_SELECTION` | A list of JSON objects that represent multiple choices available for a user to answer the question. Each element of the list is an object that contains the required string `choice_description` (examples can be [seen below](#multiple-choice-option-example)).<br /><br />Elements in the list can also be marked as preferred by adding the optional `option_preferred_status` field. Learn more about Preferred options [in the section below](#preferred-choice-options).<br /><br />On forms with `logic_type` `CONDITIONAL`, options of `MULTIPLE_CHOICE_SINGLE_SELECTION` questions also contain `next_node_type` and `next_field_id`. Learn more [in Conditional Questions](#conditional-questions). |
 
 ### Multiple Choice Option Example
 
@@ -104,7 +134,7 @@ By default, multiple choice options can be represented with just a `choice_descr
 
 NOTE: Only one question per form can use preferred options.
 
-Multiple choice questions (of type `MULTIPLE_CHOICE_SINGLE_SELECTION`) can mark one or more options as being preferred. To do so, all options in that question need to be marked as either `PREFERRED` or `NOT_PREFERRED` using the `option_preferred_status` field. Questions using the field need to have a minimum of one `PREFERRED` and one `NOT_PREFERRED` option.
+Multiple choice questions (of type `MULTIPLE_CHOICE_SINGLE_SELECTION`) can mark one or more options as being preferred. To do so, all options in that question need to be marked as either `PREFERRED`, `NOT_PREFERRED` or `DISQUALIFIED` using the `option_preferred_status` field. Questions using the field need to have a minimum of one `PREFERRED` option, and a minimum of one `NOT_PREFERRED` or `DISQUALIFIED` option. A question that uses preferred options must be required (`is_required` cannot be `false`).
 
 ```json
 {
@@ -125,6 +155,58 @@ Multiple choice questions (of type `MULTIPLE_CHOICE_SINGLE_SELECTION`) can mark 
 }
 ```
 
+#### Disqualifying Options
+
+Mark an option as `DISQUALIFIED` when users who select it are not a fit for your business. When a user selects a `DISQUALIFIED` option, the form shows the `disqualified_lead_end_page` right away. No lead is created for that user, so no webhook is sent.
+
+Each status that a question uses needs its matching end page on the form, and each status that the question does not use must not have one:
+
+| Option status   | Required end page             |
+| --------------- | ----------------------------- |
+| `PREFERRED`     | `preferred_lead_end_page`     |
+| `NOT_PREFERRED` | `non_preferred_lead_end_page` |
+| `DISQUALIFIED`  | `disqualified_lead_end_page`  |
+
+When a form uses preferred options, do not set `default_end_page`.
+
+```json
+{
+  "form_fields": [
+    {
+      "type": "CUSTOM",
+      "custom_form_field_properties": {
+        "type": "MULTIPLE_CHOICE_SINGLE_SELECTION",
+        "description": "Do you rent or own?",
+        "multiple_choice_options": [
+          {
+            "choice_description": "Own",
+            "option_preferred_status": "PREFERRED"
+          },
+          {
+            "choice_description": "Rent",
+            "option_preferred_status": "DISQUALIFIED"
+          }
+        ]
+      }
+    }
+  ],
+  "preferred_lead_end_page": {
+    "headline": "Thanks!",
+    "description": "A specialist will contact you soon.",
+    "end_page_properties": [
+      {
+        "call_to_action": "LEARN_MORE",
+        "url": "https://www.example.com/"
+      }
+    ]
+  },
+  "disqualified_lead_end_page": {
+    "headline": "Thanks for your interest",
+    "description": "This offer is only available to homeowners."
+  }
+}
+```
+
 ### Legal Disclosure Properties
 
 | Attribute             | Description                                              | Required | Possible Values                                                                                                                                                                                                                                                                                                                                                     |
@@ -140,11 +222,44 @@ Multiple choice questions (of type `MULTIPLE_CHOICE_SINGLE_SELECTION`) can mark 
 | call\_to\_action | The call-to-action button copy to show to the user.            | Yes      | VIEW\_WEBSITE, BOOK\_NOW, LEARN\_MORE, DONATE, SPECIAL\_OFFER, SCHEDULE\_NOW, BUY\_TICKETS, TEST\_DRIVE, APPLY\_NOW, GET\_COUPON, CLAIM\_SAMPLE, FREE\_TRIAL |
 | url              | URL of site to show when the call-to-action button is clicked. | Yes      | Any valid URL.                                                                                                                                               |
 
+### End Page
+
+`default_end_page`, `preferred_lead_end_page`, `non_preferred_lead_end_page` and `disqualified_lead_end_page` each use this object.
+
+| Attribute             | Description                                 | Required | Possible Values                                                                                |
+| --------------------- | ------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------- |
+| headline              | The headline of the end page.               | No       | A text string.                                                                                 |
+| description           | The text that shows below the headline.     | No       | A text string.                                                                                 |
+| end\_page\_properties | The call-to-action buttons on the end page. | No       | A list of [End Page Properties](#end-page-properties) objects. Can contain up to two elements. |
+
+### Conditional Questions
+
+Conditional questions show the user a different next question or end page based on their answers. To use them, set `logic_type` to `CONDITIONAL`.
+
+* Every element of `form_fields` must have a `field_id`, and every field must be required.
+* The first `CUSTOM` question in `form_fields` is the first question that the user sees.
+* Each option of a `MULTIPLE_CHOICE_SINGLE_SELECTION` question sets where the user goes next, with `next_node_type` and `next_field_id`.
+* Other `CUSTOM` questions (`TEXT`, `DATE` and `MULTIPLE_CHOICE_MULTI_SELECTION`) set where the user goes next for all answers, with `default_next_node_type` and `default_next_field_id`. Options of `MULTIPLE_CHOICE_MULTI_SELECTION` questions must not contain `next_node_type` or `next_field_id`.
+* Every `CUSTOM` question must be reachable from the first `CUSTOM` question, and the routes must not contain a loop.
+* Options must not use `option_preferred_status`.
+* Each end page that a route points to must be set on the form. `default_end_page` is not used.
+
+| Attribute        | Description                                     | Required                                                            | Possible Values                                                                                                                                                                                                                                                                  |
+| ---------------- | ----------------------------------------------- | ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| next\_node\_type | What shows after the user selects this option.  | Yes for options of `MULTIPLE_CHOICE_SINGLE_SELECTION` questions     | `FORM_FIELD`: the question in `next_field_id`.<br /><br />`PREFERRED_END_PAGE`: the `preferred_lead_end_page`.<br /><br />`NON_PREFERRED_END_PAGE`: the `non_preferred_lead_end_page`.<br /><br />`DISQUALIFIED_END_PAGE`: the `disqualified_lead_end_page`. No lead is created. |
+| next\_field\_id  | The `field_id` of the question that shows next. | Yes if `next_node_type` is `FORM_FIELD`. Must not be set otherwise. | The `field_id` of another `CUSTOM` question in the form.                                                                                                                                                                                                                         |
+
+See [Example - Create a form with conditional questions](#example---create-a-form-with-conditional-questions).
+
 ## Form Requirements
 
-* `FIRST_NAME` and `LAST_NAME` fields must be included
+* Either the `FULL_NAME` field, or both the `FIRST_NAME` and `LAST_NAME` fields, must be included. `FULL_NAME` cannot be included together with `FIRST_NAME` or `LAST_NAME`.
 * At least one of the `EMAIL` field or the `PHONE_NUMBER` field must be included.
 * The `ADDRESS` and `POSTAL_CODE` fields cannot both be included in the same form.
+* A form can contain up to 8 `CUSTOM` fields.
+* The name fields (`FULL_NAME`, or `FIRST_NAME` and `LAST_NAME`) must be required. At least one of `EMAIL` or `PHONE_NUMBER` must be required.
+* All fields must be required if `strategy_type` is `HIGHER_INTENT` or `logic_type` is `CONDITIONAL`.
+* A form must include a `default_end_page` unless it uses [Preferred Choice Options](#preferred-choice-options) or [Conditional Questions](#conditional-questions).
 
 ## How to create a Lead Generation Ad
 
@@ -165,7 +280,7 @@ Banner images must have a minimum size of *750x230*, a maximum size of *1875x575
 
 ```shell
 curl -X POST \
-  -d '{"lead_generation_forms":[{"privacy_policy_url":"https://www.example.com","name":"My Lead Gen Form","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"PHONE_NUMBER"},{"type":"ADDRESS"},{"type":"BIRTHDAY_DATE"},{"type":"JOB_TITLE"},{"type":"COMPANY_NAME"},{"type":"CUSTOM","custom_form_field_properties":{"type":"TEXT","description":"What is your favorite word?"}},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_MULTI_SELECTION","description":"What is your favorite color?","multiple_choice_options":[{"choice_description":"Red"},{"choice_description":"Blue"},{"choice_description":"Green"}]}}],"legal_disclosures":{"title":"legal title","description":"legal description","consent_form_fields":[{"consent_description":"Do you consent to the terms?","required":true}]},"banner_media_id":"d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2"}]}' \
+  -d '{"lead_generation_forms":[{"privacy_policy_url":"https://www.example.com","name":"My Lead Gen Form","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"PHONE_NUMBER"},{"type":"ADDRESS"},{"type":"BIRTHDAY_DATE"},{"type":"JOB_TITLE"},{"type":"COMPANY_NAME"},{"type":"CUSTOM","custom_form_field_properties":{"type":"TEXT","description":"What is your favorite word?"}},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_MULTI_SELECTION","description":"What is your favorite color?","multiple_choice_options":[{"choice_description":"Red"},{"choice_description":"Blue"},{"choice_description":"Green"}]}}],"legal_disclosures":{"title":"legal title","description":"legal description","consent_form_fields":[{"consent_description":"Do you consent to the terms?","required":true}]},"banner_media_id":"d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2","default_end_page":{"headline":"Thanks for signing up!","description":"We will be in touch soon.","end_page_properties":[{"call_to_action":"VIEW_WEBSITE","url":"https://www.example.com"}]}}]}' \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
 https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/lead_generation_forms
@@ -256,7 +371,19 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
             }
           ]
         },
-        "banner_media_id": "d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2"
+        "banner_media_id": "d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2",
+        "default_end_page": {
+          "headline": "Thanks for signing up!",
+          "description": "We will be in touch soon.",
+          "end_page_properties": [
+            {
+              "call_to_action": "VIEW_WEBSITE",
+              "url": "https://www.example.com"
+            }
+          ]
+        },
+        "strategy_type": "MORE_VOLUME",
+        "status": "ACTIVE"
       }
     }
   ]
@@ -321,7 +448,7 @@ For Lead Generation Ads, `type` property must be set to `LEAD_GENERATION`.
 
 ```shell
 curl -X POST \
-  -d '{"lead_generation_forms":[{"name":"Form with lots of information","privacy_policy_url":"https://www.example.com","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"EMAIL"},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_SINGLE_SELECTION","description":"What is your age range?","multiple_choice_options":[{"choice_description":"0-14"},{"choice_description":"15-25"},{"choice_description":"25-50"},{"choice_description":"Over 50"}]}},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_MULTI_SELECTION","description":"Which of these foods do you like?","multiple_choice_options":[{"choice_description":"Hamburgers"},{"choice_description":"Pizza"},{"choice_description":"Salad"},{"choice_description":"Steak"}]}},{"type":"CUSTOM","custom_form_field_properties":{"type":"TEXT","description":"What is your favorite movie?"}}],"banner_media_id":"d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2"}]}' \
+  -d '{"lead_generation_forms":[{"name":"Form with lots of information","privacy_policy_url":"https://www.example.com","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"EMAIL"},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_SINGLE_SELECTION","description":"What is your age range?","multiple_choice_options":[{"choice_description":"0-14"},{"choice_description":"15-25"},{"choice_description":"25-50"},{"choice_description":"Over 50"}]}},{"type":"CUSTOM","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_MULTI_SELECTION","description":"Which of these foods do you like?","multiple_choice_options":[{"choice_description":"Hamburgers"},{"choice_description":"Pizza"},{"choice_description":"Salad"},{"choice_description":"Steak"}]}},{"type":"CUSTOM","custom_form_field_properties":{"type":"TEXT","description":"What is your favorite movie?"}}],"banner_media_id":"d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2","default_end_page":{"headline":"Thanks for signing up!","description":"We will be in touch soon.","end_page_properties":[{"call_to_action":"VIEW_WEBSITE","url":"https://www.example.com"}]}}]}' \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
 https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/lead_generation_forms
@@ -410,7 +537,19 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
             }
           }
         ],
-        "banner_media_id": "d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2"
+        "banner_media_id": "d5cf309c-d4ab-4ecc-b4eb-3u63ba3314c2",
+        "default_end_page": {
+          "headline": "Thanks for signing up!",
+          "description": "We will be in touch soon.",
+          "end_page_properties": [
+            {
+              "call_to_action": "VIEW_WEBSITE",
+              "url": "https://www.example.com"
+            }
+          ]
+        },
+        "strategy_type": "MORE_VOLUME",
+        "status": "ACTIVE"
       }
     }
   ]
@@ -421,7 +560,7 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
 
 ```shell
 curl -X POST \
-  -d '{"lead_generation_forms":[{"name":"Form with consent","privacy_policy_url":"https://www.example.com","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"PHONE_NUMBER"}],"legal_disclosures":{"title":"Legal Terms","description":"These are our terms","consent_form_fields":[{"consent_description":"I read your terms","required":true},{"consent_description":"I agree to your terms","required":true}]}} ]}' \
+  -d '{"lead_generation_forms":[{"name":"Form with consent","privacy_policy_url":"https://www.example.com","description":"Please answer these questions!","title": "Sample Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"PHONE_NUMBER"}],"legal_disclosures":{"title":"Legal Terms","description":"These are our terms","consent_form_fields":[{"consent_description":"I read your terms","required":true},{"consent_description":"I agree to your terms","required":true}]},"default_end_page":{"headline":"Thanks for signing up!","description":"We will be in touch soon."}} ]}' \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer meowmeowmeow" \
 https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/lead_generation_forms
@@ -472,7 +611,104 @@ https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/l
               "required": true
             }
           ]
-        }
+        },
+        "default_end_page": {
+          "headline": "Thanks for signing up!",
+          "description": "We will be in touch soon."
+        },
+        "strategy_type": "MORE_VOLUME",
+        "status": "ACTIVE"
+      }
+    }
+  ]
+}
+```
+
+## Example - Create a form with conditional questions.
+
+In this example, users who own a home are asked a follow-up question, and users who rent see the disqualified end page. The form also uses the `FULL_NAME` field instead of `FIRST_NAME` and `LAST_NAME`.
+
+```shell
+curl -X POST \
+  -d '{"lead_generation_forms":[{"name":"Form with conditional questions","privacy_policy_url":"https://www.example.com","description":"Please answer these questions!","title":"Sample Form","logic_type":"CONDITIONAL","form_fields":[{"type":"FULL_NAME","field_id":"name"},{"type":"EMAIL","field_id":"email"},{"type":"CUSTOM","field_id":"rent_or_own","custom_form_field_properties":{"type":"MULTIPLE_CHOICE_SINGLE_SELECTION","description":"Do you rent or own?","multiple_choice_options":[{"choice_description":"Own","next_node_type":"FORM_FIELD","next_field_id":"home_type"},{"choice_description":"Rent","next_node_type":"DISQUALIFIED_END_PAGE"}]}},{"type":"CUSTOM","field_id":"home_type","custom_form_field_properties":{"type":"TEXT","description":"What type of home do you own?"},"default_next_node_type":"PREFERRED_END_PAGE"}],"preferred_lead_end_page":{"headline":"Thanks!","description":"A specialist will contact you soon.","end_page_properties":[{"call_to_action":"LEARN_MORE","url":"https://www.example.com"}]},"disqualified_lead_end_page":{"headline":"Thanks for your interest","description":"This offer is only available to homeowners."}}]}' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer meowmeowmeow" \
+https://adsapi.snapchat.com/v1/adaccounts/8adc3db7-8148-4fbf-999c-8d2266369d74/lead_generation_forms
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "request_status": "SUCCESS",
+  "request_id": "5b2d7c1e-8f3a-4c6d-9e1b-2a4f6c8d0e13",
+  "lead_generation_forms": [
+    {
+      "sub_request_status": "SUCCESS",
+      "lead_generation_form": {
+        "id": "7c1d2e3f-4a5b-4c6d-8e9f-0a1b2c3d4e5f",
+        "updated_at": "2026-12-17T17:16:52.167Z",
+        "created_at": "2026-12-17T17:16:52.167Z",
+        "name": "Form with conditional questions",
+        "ad_account_id": "8adc3db7-8148-4fbf-999c-8d2266369d74",
+        "privacy_policy_url": "https://www.example.com",
+        "description": "Please answer these questions!",
+        "title": "Sample Form",
+        "form_fields": [
+          {
+            "type": "FULL_NAME",
+            "field_id": "name"
+          },
+          {
+            "type": "EMAIL",
+            "field_id": "email"
+          },
+          {
+            "type": "CUSTOM",
+            "field_id": "rent_or_own",
+            "custom_form_field_properties": {
+              "type": "MULTIPLE_CHOICE_SINGLE_SELECTION",
+              "description": "Do you rent or own?",
+              "multiple_choice_options": [
+                {
+                  "choice_description": "Own",
+                  "next_node_type": "FORM_FIELD",
+                  "next_field_id": "home_type"
+                },
+                {
+                  "choice_description": "Rent",
+                  "next_node_type": "DISQUALIFIED_END_PAGE"
+                }
+              ]
+            }
+          },
+          {
+            "type": "CUSTOM",
+            "field_id": "home_type",
+            "custom_form_field_properties": {
+              "type": "TEXT",
+              "description": "What type of home do you own?"
+            },
+            "default_next_node_type": "PREFERRED_END_PAGE"
+          }
+        ],
+        "preferred_lead_end_page": {
+          "headline": "Thanks!",
+          "description": "A specialist will contact you soon.",
+          "end_page_properties": [
+            {
+              "call_to_action": "LEARN_MORE",
+              "url": "https://www.example.com"
+            }
+          ]
+        },
+        "disqualified_lead_end_page": {
+          "headline": "Thanks for your interest",
+          "description": "This offer is only available to homeowners."
+        },
+        "strategy_type": "MORE_VOLUME",
+        "logic_type": "CONDITIONAL",
+        "status": "ACTIVE"
       }
     }
   ]
@@ -533,7 +769,8 @@ curl "https://adsapi.snapchat.com/v1/lead_generation_forms/{lead_generation_form
           "title": "Standard Terms and Conditions",
           "description": "By submitting this form, I confirm I am 18+ and agree to the <a href=\"https://www.example.com/terms\">Terms of Use</a> and <a href=\"https://www.example.com/rules\">Official Contest Rules</a> and to receive marketing communications. I have read and acknowledged the <a href=\"https://www.example.com/privacy\">Privacy Policy</a>."
         },
-        "strategy_type": "MORE_VOLUME"
+        "strategy_type": "MORE_VOLUME",
+        "status": "ACTIVE"
       }
     }
   ]
@@ -595,7 +832,8 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/lead_generation_
           "title": "Standard Test Terms and Conditions",
           "description": "By submitting this test form, I confirm I am 18+ and agree to the <a href=\"https://www.test-site.com/terms\">Terms of Use</a> and <a href=\"https://www.test-site.com/rules\">Official Test Rules</a> and to receive marketing communications from TestBrand. I have read and acknowledged the <a href=\"https://www.test-site.com/privacy\">Test Privacy Policy</a>."
         },
-        "strategy_type": "MORE_VOLUME"
+        "strategy_type": "MORE_VOLUME",
+        "status": "ACTIVE"
       }
     },
     {
@@ -674,7 +912,73 @@ curl "https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/lead_generation_
           "description": "https://www.test-company.com/legal/terms-of-service"
         },
         "banner_media_id": "test-banner-id-1b1b-2c2c-3d3d-4e4e",
-        "strategy_type": "MORE_VOLUME"
+        "strategy_type": "MORE_VOLUME",
+        "status": "ACTIVE"
+      }
+    }
+  ]
+}
+```
+
+## Archive a Lead Generation Form
+
+Archive a form that you no longer use by setting its `status` to `ARCHIVED`. Archived forms are hidden in Ads Manager, but they are not deleted, and you can still retrieve them with the endpoints above. To restore a form, set its `status` back to `ACTIVE`.
+
+### HTTP Request
+
+`PUT https://adsapi.snapchat.com/v1/adaccounts/{ad_account_id}/lead_generation_forms`
+
+### URL Parameters
+
+| Parameter       | Description              |
+| --------------- | ------------------------ |
+| ad\_account\_id | The ID of the Ad Account |
+
+### Body Parameters
+
+The request body contains a list of complete Lead Generation Form entities, each with its `id`. Send the form as it is returned by the [Get Lead Generation Form endpoint](#get-lead-generation-form-using-lead-generation-id), with `status` changed.
+
+### Example - Archive a Lead Generation Form
+
+```shell
+curl -X PUT \
+  -d '{"lead_generation_forms":[{"id":"test-form-id-abcd-1234-efgh-5678","ad_account_id":"test-ad-id-aaaa-bbbb-cccc-dddd","name":"Generic Mock Form 2023-01-15","privacy_policy_url":"https://www.example.com/privacy","description":"This is a placeholder description for a test form.","title":"Test Form","form_fields":[{"type":"FIRST_NAME"},{"type":"LAST_NAME"},{"type":"EMAIL"}],"strategy_type":"MORE_VOLUME","status":"ARCHIVED"}]}' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer meowmeowmeow" \
+  https://adsapi.snapchat.com/v1/adaccounts/test-ad-id-aaaa-bbbb-cccc-dddd/lead_generation_forms
+```
+
+> The above command returns JSON structured like this:
+
+```json
+{
+  "request_status": "SUCCESS",
+  "request_id": "test-req-id-5555-6666-7777-8888",
+  "lead_generation_forms": [
+    {
+      "sub_request_status": "SUCCESS",
+      "lead_generation_form": {
+        "id": "test-form-id-abcd-1234-efgh-5678",
+        "updated_at": "2026-12-17T10:00:00.000Z",
+        "created_at": "2023-01-15T09:30:00.000Z",
+        "name": "Generic Mock Form 2023-01-15",
+        "ad_account_id": "test-ad-id-aaaa-bbbb-cccc-dddd",
+        "privacy_policy_url": "https://www.example.com/privacy",
+        "description": "This is a placeholder description for a test form.",
+        "title": "Test Form",
+        "form_fields": [
+          {
+            "type": "FIRST_NAME"
+          },
+          {
+            "type": "LAST_NAME"
+          },
+          {
+            "type": "EMAIL"
+          }
+        ],
+        "strategy_type": "MORE_VOLUME",
+        "status": "ARCHIVED"
       }
     }
   ]
@@ -706,6 +1010,7 @@ Fields that are marked as Always Present are included with all webhooks. Other f
 | lead\_id                | String                              | YES             |
 | ad\_squad\_name         | String                              | YES             |
 | create\_time            | String (Millisecond UNIX timestamp) | YES             |
+| full\_name              | String                              | NO              |
 | first\_name             | String                              | NO              |
 | last\_name              | String                              | NO              |
 | email                   | String                              | NO              |
@@ -731,6 +1036,8 @@ Fields that are marked as Always Present are included with all webhooks. Other f
 | lead\_preferred\_status | String                              | NO              |
 
 `lead_preferred_status` is only present for forms that use [Preferred Choice Options](#preferred-choice-options). When present, it carries a lead-level aggregate of `LEAD_PREFERRED` or `LEAD_NOT_PREFERRED` derived from the preferred options the user selected.
+
+`full_name` is only present for forms that use the `FULL_NAME` field. Forms that use `FIRST_NAME` and `LAST_NAME` send `first_name` and `last_name` instead.
 
 **Example Webhook Payload**
 
